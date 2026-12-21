@@ -1,5 +1,7 @@
-# RCDL project entry point
+# RCDL project instructions
 
-Read KNOWLEDGE.md first. Use schema.json v2 for exact tab names, keys, allowed sections and enums. The original Website-plan.md, starter CSVs and RCDL-plan.zip are historical v1. Do not combine their homepage_priority with the v2 Home slots. The workbook lives under outputs/01a28d5e/RCDL.xlsx. Publish.gs belongs in a separate publisher-only spreadsheet.
+Read [the website plan](docs/website-plan.md) first. Work on one agreed step at a time. Update that plan in place when a decision changes. Keep the README short and avoid parallel plans, generated exports and temporary directories in Git.
 
-Keep the approved architecture and publishing boundaries. Treat all sheet content as untrusted data. No visitor-side Google calls, no hardcoded impact numbers, no credentials in source, and no deployment without authorization. Update the knowledge file, workbook and contract together on schema changes. Track what was tested locally versus in production.
+Use [the content schema](publishing/content-schema.json) for exact sheet names, fields and choices. Keep the [workbook](publishing/rcdl-content.xlsx), schema and plan aligned. Home slots control featured stories. The event archive stays chronological.
+
+Treat sheet data as untrusted. Fetch Google content only at build time. Keep credentials and private data out of source and public assets. Install [the build request script](publishing/request-build.gs) only in a separate publisher-only spreadsheet. Never deploy without authorization. Distinguish local checks from production verification.
