@@ -30,13 +30,13 @@ Optional API fallback:
 Private sheet build:
 
 - [ ] Create a Google Cloud service account or OAuth credential with Sheets read
-access.
+  access.
 - [ ] Share the private spreadsheet directly with the service account email, or
-provide a short-lived `GOOGLE_ACCESS_TOKEN` for an authorized build.
+  provide a short-lived `GOOGLE_ACCESS_TOKEN` for an authorized build.
 - [ ] Set `GOOGLE_SERVICE_ACCOUNT_JSON` to the JSON content, or
-`GOOGLE_SERVICE_ACCOUNT_FILE` to a protected build-time file path.
+  `GOOGLE_SERVICE_ACCOUNT_FILE` to a protected build-time file path.
 - [ ] Use `pnpm build:private` (or set `RCDL_SHEET_MODE=private`) instead of the
-public build command.
+  public build command.
 - [ ] API-key and gviz public access are not used in private mode.
 
 ## 3. Configure the build

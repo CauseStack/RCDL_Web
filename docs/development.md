@@ -33,12 +33,22 @@ Run all RCDL tests from the repository root:
 pnpm test
 ```
 
-Run Astro locally or validate/build the application:
+Run Astro locally or validate/build the application with the default mode
+configured in `.env`:
 
 ```sh
 pnpm dev
 pnpm check
 pnpm build
+```
+
+For explicit sheet modes, use:
+
+```sh
+pnpm content:public   # fetch public/Anyone-with-link tabs
+pnpm build:public     # public sheet + Astro check/build
+pnpm content:private  # fetch private tabs
+pnpm build:private    # private sheet + Astro check/build
 ```
 
 There is no nested template directory or `--dir` wrapper command.
@@ -49,13 +59,19 @@ Production content is maintained in Google Sheets and read only at build time.
 Repository CSVs are upload/export templates; they are not build inputs.
 Changing or committing them does not update a live sheet.
 
-Create the spreadsheet by importing/exporting the repository CSV tabs, confirm
-their headers match `publishing/content-schema.json`, and share it so the build
-can read it. Set `RCDL_SHEET_URL` to the normal Google Sheets edit URL and run
-`pnpm build`. The normal URL is enough for an “anyone with the link”/published
-sheet through Google Sheets’ CSV export. `GOOGLE_API_KEY` is optional for API
-key access. Private sheets require an authorized Sheets access setup; a URL
-alone cannot authenticate them.
+Create the spreadsheet by importing/exporting the repository CSV tabs and
+confirm their headers match `publishing/content-schema.json`. Set
+`RCDL_SHEET_URL` to the normal Google Sheets edit URL.
+
+Public mode: share as Anyone with the link: Viewer (or publish for public
+reading), set `RCDL_SHEET_MODE=public`, and run `pnpm build:public`. No token
+is required for gviz CSV reads; `GOOGLE_API_KEY` is optional API fallback.
+
+Private mode: share the sheet with the service account or provide an authorized
+short-lived access token, set `RCDL_SHEET_MODE=private`, and run
+`pnpm build:private`. Private builds use `GOOGLE_ACCESS_TOKEN`, or
+`GOOGLE_SERVICE_ACCOUNT_JSON` / `GOOGLE_SERVICE_ACCOUNT_FILE`; a URL alone
+cannot authenticate a private sheet.
 
 Repository CSV files are never read by the build. When `RCDL_SHEET_URL` is unset
 or a tab/read fails, the build fails instead of silently substituting local data.

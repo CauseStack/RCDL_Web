@@ -9,7 +9,7 @@ The website will showcase village farm products and document the nonprofit’s e
 - [Website plan](docs/website-plan.md) - decisions, page design, architecture and publishing workflow.
 - [Development guide](docs/development.md) - repository layout and local commands.
 - [Content schema](publishing/content-schema.json) - sheet names, fields and choices.
-- [Sheet templates](publishing/sheets/) - one CSV for each private spreadsheet tab.
+- [Sheet templates](publishing/sheets/) - one CSV for each Google spreadsheet tab.
 - [Supplied logo](assets/rcdl_logo.jpeg).
 - [Botly template README](TEMPLATE-README.md), [license](LICENSES.md) and [photo credits](PHOTO-CREDITS.md).
 
@@ -17,7 +17,13 @@ The repository root is the Astro application. Run RCDL tests with `pnpm test` an
 
 The interface uses a light “Original” theme and an accessible dark theme, with agriculture/island-inspired greens, sand and water tones. Footer SDG tiles reference Goals 2 (Zero Hunger) and 13 (Climate Action) as alignment cues, not endorsements.
 
-Follow the [Google Sheets setup](docs/website-plan.md#one-time-setup) before entering content. Use the repository CSV tabs to create/import the Google spreadsheet, share it for build-time read access, set `RCDL_SHEET_URL` to the spreadsheet URL, and run `pnpm build`. The build reads every tab directly from Google and generates `src/generated/content.json`; it does not read Google in the browser or fall back to repository CSV files. The [build request script](publishing/request-build.gs) belongs only in a separate publisher-only spreadsheet. Keep live data, original media and credentials outside Git.
+Follow the [Google Sheets setup](docs/website-plan.md#one-time-setup) before entering content. Use the repository CSV tabs to create/import the Google spreadsheet and set `RCDL_SHEET_URL` to the normal spreadsheet URL.
+
+- Public/Anyone-with-link: share Viewer and run `pnpm build:public`.
+- Private: authorize/share with a service account or access token and run `pnpm build:private`.
+- Default `pnpm build`/`pnpm dev` use `RCDL_SHEET_MODE` from `.env` (public when not set).
+
+The build reads every tab directly from Google and generates `src/generated/content.json`; it does not read Google in the browser or fall back to repository CSV files. The [build request script](publishing/request-build.gs) belongs only in a separate publisher-only spreadsheet. Keep live data, original media and credentials outside Git.
 
 Use the [Google Sheets build checklist](docs/google-sheets-checklist.md) for tab
 names, sharing, URL and token requirements.
