@@ -7,7 +7,12 @@ export function getStaticPaths() {
 }
 
 const { event } = Astro.props;
-const relatedPhotos = (content.public.Photos ?? []).filter(photo => photo.event_id === event.event_id);
+interface PublicPhoto {
+  event_id: string;
+  caption: string;
+  alt_text: string;
+}
+const relatedPhotos = ((content.public.Photos ?? []) as PublicPhoto[]).filter(photo => photo.event_id === event.event_id);
 const updates = (content.public.Updates ?? []).filter(update => update.event_id === event.event_id);
 ---
 

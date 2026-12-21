@@ -7,7 +7,12 @@ export function getStaticPaths() {
 }
 
 const { product } = Astro.props;
-const photos = (content.public.ProductPhotos ?? []).filter(photo => photo.product_id === product.product_id);
+interface PublicProductPhoto {
+  product_id: string;
+  caption: string;
+  alt_text: string;
+}
+const photos = ((content.public.ProductPhotos ?? []) as PublicProductPhoto[]).filter(photo => photo.product_id === product.product_id);
 ---
 
 <SiteLayout title={product.name} description={product.summary}>
