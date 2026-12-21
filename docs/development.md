@@ -82,6 +82,12 @@ anyone-with-the-link Viewer access (with optional `GOOGLE_API_KEY` fallback).
 Private builds use `pnpm build:private` and require `GOOGLE_ACCESS_TOKEN` or
 Google service-account JSON/file credentials shared on the spreadsheet.
 
+To create one Google upload instead of 20 CSV imports, install the Excel
+requirements and run
+`python -m pip install -r publishing/requirements-excel.txt`, then
+`python publishing/create-content-workbook.py`. Upload the generated
+`RCDL-content.xlsx` beside the repository to Google Sheets.
+
 Use [release verification](release-verification.md) for the final sheet,
 generated snapshot, static build and frontend review.
 

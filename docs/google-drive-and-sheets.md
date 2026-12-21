@@ -64,13 +64,17 @@ Private sheet:
 ## Creating the sheet tabs
 
 1. Create or copy `RCDL Production Content.gsheet`.
-2. Import each repository CSV from `publishing/sheets/` as a separate tab.
-3. Name every tab exactly as the CSV filename, for example `Site`, `Products`
+2. Preferred: run `python publishing/create-content-workbook.py`, then upload
+   `RCDL-content.xlsx` beside the repository to Google Drive and open/import it
+   as Google Sheets. This creates all 20 tabs in one upload.
+3. Manual alternative: import each repository CSV from `publishing/sheets/` as
+   a separate tab.
+4. Name every tab exactly as the CSV filename, for example `Site`, `Products`
    and `ProductPhotos`; remove extra blank tabs.
-4. Compare every header with `publishing/content-schema.json`.
-5. Do not rename, reorder, insert, merge or delete header/required columns.
-6. Keep IDs and slugs as plain text. Freeze the header row.
-7. Use a staging copy for structural changes before applying them to production.
+5. Compare every header with `publishing/content-schema.json`.
+6. Do not rename, reorder, insert, merge or delete header/required columns.
+7. Keep IDs and slugs as plain text. Freeze the header row.
+8. Use a staging copy for structural changes before applying them to production.
 
 ## Updating sheet content
 

@@ -27,6 +27,10 @@ The build reads every tab directly from Google and generates `src/generated/cont
 
 Use the [Google Sheets build checklist](docs/google-sheets-checklist.md) for tab
 names, sharing, URL and token requirements.
+For a faster setup, run `python publishing/create-content-workbook.py` to create
+one `RCDL-content.xlsx` outside the repository with all 20 tabs, then upload/open
+that workbook in Google Sheets instead of uploading 20 CSV files separately
+(first run `python -m pip install -r publishing/requirements-excel.txt`).
 Use [Google Drive and Sheets operations](docs/google-drive-and-sheets.md) for the
 recommended folder layout and ongoing sheet update/rollback process.
 Use [release verification](docs/release-verification.md) for the final sheet,

@@ -7,6 +7,19 @@ workflow, read [Google Drive and Sheets operations](google-drive-and-sheets.md).
 
 ## 1. Create the spreadsheet
 
+Recommended: create one workbook instead of uploading 20 CSV files separately:
+
+- [ ] Install Python Excel support with
+  `python -m pip install -r publishing/requirements-excel.txt`.
+- [ ] From the repository root run
+  `python publishing/create-content-workbook.py`.
+- [ ] Upload `../RCDL-content.xlsx` to Google Drive and open it with Google Sheets,
+  or in Google Sheets choose File > Import > Upload and import as a spreadsheet.
+- [ ] Confirm the converted spreadsheet has all 20 tabs with the exact names
+  below. The workbook generator preserves those names and header rows.
+
+Manual alternative:
+
 - [ ] Export/import each file in `publishing/sheets/` into a new Google tab.
 - [ ] Name every tab exactly as the filename (for example `Site`, `Products`,
   `ProductPhotos`); capitalization and spaces matter.
