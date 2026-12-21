@@ -56,12 +56,22 @@ const getSheetId = url => {
   return match[1]
 }
 
-const fetchTabCsv = async ({ id, tab, apiKey }) => {
+const validHeaders = (text, expected) => {
+  const rows = parseCsv(text)
+  const headers = rows[0] ?? []
+  return headers.length === expected.length &&
+    headers.every((header, index) => header === expected[index])
+}
+
+const fetchTabCsv = async ({ id, tab, apiKey, expected }) => {
   const gvizUrl =
     `https://docs.google.com/spreadsheets/d/${encodeURIComponent(id)}/gviz/tq` +
     `?tqx=out:csv&sheet=${encodeURIComponent(tab)}`
   let response = await fetch(gvizUrl)
-  if (response.ok) return response.text()
+  if (response.ok) {
+    const text = await response.text()
+    if (validHeaders(text, expected)) return text
+  }
 
   if (apiKey) {
     const apiUrl =
@@ -72,16 +82,23 @@ const fetchTabCsv = async ({ id, tab, apiKey }) => {
       const payload = await response.json()
       const values = payload.values
       if (!Array.isArray(values) || !values.length) throw new Error(`${tab}: Google Sheets API returned no values`)
-      return values.map(row => row.map(value => {
+      if (!validHeaders(values.map(row => row.map(value => '"' + String(value ?? '').replace(/"/g, '""') + '"').join(',')).join('\n'), expected)) {
+        throw new Error(`${tab}: Google Sheets API headers do not match publishing/content-schema.json`)
+      }
+      return values.map(row => {
+        const padded = [...row]
+        while (padded.length < expected.length) padded.push('')
+        return padded.slice(0, expected.length).map(value => {
         const text = String(value ?? '')
         return '"' + text.replace(/"/g, '""').replace(/\r?\n/g, ' ') + '"'
-      }).join(',')).join('\n')
+        }).join(',')
+      }).join('\n')
     }
   }
 
   throw new Error(
-    `${tab}: Google Sheets returned ${response.status} ${response.statusText}. ` +
-    'Share the sheet for anyone-with-the-link read access or configure authorized API access.'
+    `${tab}: the sheet URL did not return readable tab headers matching the CSV schema. ` +
+    'Share the sheet for anyone-with-the-link read access, use the exact tab names, or configure authorized API access.'
   )
 }
 
@@ -89,11 +106,11 @@ export const loadGoogleSheetTabs = async ({ url, tabNames, headers, apiKey }) =>
   const id = getSheetId(url)
   const tabs = {}
   for (const tab of tabNames) {
-    const text = await fetchTabCsv({ id, tab, apiKey })
+    const expected = headers[tab]
+    const text = await fetchTabCsv({ id, tab, apiKey, expected })
     const rows = parseCsv(text)
     if (!rows.length) throw new Error(`${tab}: Google Sheets returned no header row`)
     const returnedHeaders = rows.shift()
-    const expected = headers[tab]
     if (returnedHeaders.length !== expected.length ||
         returnedHeaders.some((header, index) => header !== expected[index])) {
       throw new Error(`${tab}: sheet headers do not match publishing/content-schema.json`)

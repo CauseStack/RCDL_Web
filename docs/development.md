@@ -60,6 +60,9 @@ alone cannot authenticate them.
 Repository CSV files are never read by the build. When `RCDL_SHEET_URL` is unset
 or a tab/read fails, the build fails instead of silently substituting local data.
 
+See [the Google Sheets build checklist](google-sheets-checklist.md) for setup,
+sharing, optional API-key and private-sheet limitations.
+
 When changing a sheet contract:
 
 1. Update `publishing/content-schema.json`.
