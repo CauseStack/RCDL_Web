@@ -1,0 +1,4 @@
+metric_id,label,mode,value,period_start,as_of,display_order,source_internal,status,visible
+people,People reached,manual,,,,10,,draft,FALSE
+events,Published events,event_count,,,,20,,draft,FALSE
+projects,Projects completed,manual,,,,30,,draft,FALSE

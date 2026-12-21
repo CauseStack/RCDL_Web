@@ -1,0 +1,5 @@
+link_id,area,display_order,label,destination_url,status,visible
+home,both,10,Home,/,draft,FALSE
+events,both,20,Events,/events/,draft,FALSE
+support,both,30,Support,/support/,draft,FALSE
+about,both,40,About,/about/,draft,FALSE

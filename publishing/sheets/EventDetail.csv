@@ -1,0 +1,6 @@
+block_id,section,display_order,item_id,heading,body,button_label,destination_url,item_limit,status,visible
+EventDetail_1,story,10,,What happened,,,,,draft,FALSE
+EventDetail_2,photos,20,,Photos,,,,,draft,FALSE
+EventDetail_3,contributions,30,,Contributions,,,,,draft,FALSE
+EventDetail_4,updates,40,,What changed,,,,,draft,FALSE
+EventDetail_5,action,50,,How to help,,Support us,/support/,,draft,FALSE
