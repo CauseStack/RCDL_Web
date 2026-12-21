@@ -22,6 +22,8 @@
     "build:private": "node --env-file-if-exists=.env publishing/build-content.mjs --mode private && astro check && astro build",
     "build:only": "node --env-file-if-exists=.env publishing/build-content.mjs && astro build",
     "preview": "node --env-file-if-exists=.env publishing/build-content.mjs && astro preview",
+    "build-preview:public": "node publishing/build-preview.mjs --mode public",
+    "build-preview:private": "node publishing/build-preview.mjs --mode private",
     "test": "node --test",
     "test:content": "node --test"
   },
