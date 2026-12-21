@@ -1,0 +1,12 @@
+{
+  "name": "rcdl-web",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.22.0",
+  "scripts": {
+    "test": "node --test",
+    "test:content": "node --test",
+    "build": "pnpm --dir botly-1.0.1 run build",
+    "dev": "pnpm --dir botly-1.0.1 run dev"
+  }
+}
