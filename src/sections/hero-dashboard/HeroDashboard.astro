@@ -124,10 +124,20 @@ const Heading = headingLevel;
         </div>
       )
     }
-    <div class:list={['mt-24 max-[809px]:mt-[60px]', lift]} data-lift>
-      <Dashboard data={dashboard} avatars={avatars} />
+    <div class="mx-auto mt-16 grid max-w-[920px] grid-cols-3 gap-4 text-left max-[809px]:mt-10 max-[809px]:grid-cols-1" aria-label="RCDL paths">
+      <a href="/#work" class="rounded-[20px] bg-white/90 p-6 text-(--color-ink,#090c1c) no-underline">
+        <span class="block text-sm font-semibold uppercase tracking-[0.12em] text-(--color-ink-muted,#484d67)">Community</span>
+        <strong class="mt-2 block text-xl">See village work</strong>
+      </a>
+      <a href="/products/" class="rounded-[20px] bg-white/90 p-6 text-(--color-ink,#090c1c) no-underline">
+        <span class="block text-sm font-semibold uppercase tracking-[0.12em] text-(--color-ink-muted,#484d67)">Livelihoods</span>
+        <strong class="mt-2 block text-xl">Explore local products</strong>
+      </a>
+      <a href="/support/" class="rounded-[20px] bg-white/90 p-6 text-(--color-ink,#090c1c) no-underline">
+        <span class="block text-sm font-semibold uppercase tracking-[0.12em] text-(--color-ink-muted,#484d67)">Support</span>
+        <strong class="mt-2 block text-xl">Help a current need</strong>
+      </a>
     </div>
   </div>
   <SectionMotion client:load />
-  <DashboardLift client:load />
 </section>

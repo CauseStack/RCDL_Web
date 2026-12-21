@@ -1,10 +1,15 @@
 ---
-// 404 page. Copy: src/content/not-found.ts.
 import SiteLayout from '../layouts/SiteLayout.astro';
-import NotFound from '../sections/not-found/NotFound.astro';
-import { notFound } from '../content/not-found';
 ---
 
-<SiteLayout title="Page not found" description="The page you were looking for could not be found." noindex>
-  <NotFound {...notFound} />
+<SiteLayout title="Page not found" description="This RCDL page could not be found." noindex>
+  <section class="mx-auto max-w-[760px] px-5 py-24 text-center">
+    <p class="text-sm font-semibold uppercase tracking-[0.15em] text-(--color-ink-muted,#484d67)">404</p>
+    <h1 class="mt-4 text-5xl font-medium">This page could not be found</h1>
+    <p class="mt-5 text-lg text-(--color-ink-muted,#484d67)">Return to the RCDL homepage or explore the village products and support paths.</p>
+    <div class="mt-8 flex justify-center gap-4">
+      <a class="rounded-full bg-(--color-accent,#4f46e5) px-6 py-3 font-semibold text-white no-underline" href="/">RCDL home</a>
+      <a class="rounded-full border border-(--color-line,#eaedf0) px-6 py-3 font-semibold no-underline" href="/support/">Support</a>
+    </div>
+  </section>
 </SiteLayout>

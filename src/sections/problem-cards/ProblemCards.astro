@@ -102,9 +102,12 @@ const SubHeading = subHeading;
         {
           features.map((feature, i) => (
             <li class:list={[enter.fade]} data-enter data-stagger="columns" data-item="feature">
-              {i === 0 && <MockInsights data={mockups.insights} />}
-              {i === 1 && <MockRevenue data={mockups.revenue} />}
-              {i === 2 && <MockBoard data={mockups.board} avatars={avatars} />}
+              <div
+                class="flex h-28 items-center justify-center rounded-[20px] bg-white/80 text-center text-sm font-semibold uppercase tracking-[0.12em] text-(--color-ink-muted,#484d67)"
+                aria-hidden="true"
+              >
+                {['Projects', 'Livelihoods', 'Updates'][i] ?? 'RCDL'}
+              </div>
               <FeatureIcon name={feature.icon} class="mt-[55px] block size-14 max-[809px]:mt-14" />
               <SubHeading class="m-0 mt-8 font-(family-name:--font-display,ui-sans-serif,system-ui,sans-serif) text-[24px] leading-[36px] font-medium tracking-[-1px]">
                 {feature.title}

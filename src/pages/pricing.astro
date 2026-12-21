@@ -1,16 +1,3 @@
 ---
-// Pricing page. Copy: src/content/pricing.ts and src/content/shared.ts.
-import SiteLayout from '../layouts/SiteLayout.astro';
-import PricingPlans from '../sections/pricing-plans/PricingPlans.astro';
-import CompareTable from '../sections/compare-table/CompareTable.astro';
-import FaqAccordion from '../sections/faq-accordion/FaqAccordion.astro';
-import { pricingPage } from '../content/pricing';
-import { compare } from '../content/pricing';
-import { faq } from '../content/shared';
+return Astro.redirect('/support/', 307);
 ---
-
-<SiteLayout title="Pricing" description="Botly plans and prices: compare Starter, Growth and Scale, monthly or yearly.">
-  <PricingPlans {...pricingPage} />
-  <CompareTable {...compare} />
-  <FaqAccordion {...faq} />
-</SiteLayout>

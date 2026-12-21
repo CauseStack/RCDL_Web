@@ -4,8 +4,7 @@ import tailwindcss from '@tailwindcss/vite';
 import react from '@astrojs/react';
 
 export default defineConfig({
-  // Replace with your production URL. It is used for canonical links and
-  // absolute Open Graph URLs.
+  // Set this to the confirmed public RCDL production URL before launch.
   site: 'https://www.example.com',
   output: 'static',
   // React powers the interactive islands (menus, toggles, marquees, scroll effects).

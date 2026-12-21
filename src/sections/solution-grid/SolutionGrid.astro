@@ -118,14 +118,9 @@ const reveals = [enter.rise, enter.rise, enter.fade, enter.fade];
             data-stagger="cards"
             data-item="feature"
           >
-            {i === 0 && <MockEmail data={mockups.email} />}
-            {i === 1 && (
-              <div class="py-[1.47%]">
-                <MockLead data={mockups.lead} avatars={avatars.slice(0, 3)} />
-              </div>
-            )}
-            {i === 2 && <MockCrm data={mockups.crm} avatars={avatars.slice(3)} />}
-            {i === 3 && <MockApps data={mockups.apps} />}
+            <div class="flex h-32 items-center justify-center rounded-[16px] bg-white text-sm font-semibold uppercase tracking-[0.12em] text-(--color-ink-muted,#484d67)">
+              {['Produce', 'Farm goods', 'Enquiry', 'Livelihoods'][i] ?? 'RCDL'}
+            </div>
             <SubHeading class="m-0 mt-6 font-(family-name:--font-display,ui-sans-serif,system-ui,sans-serif) text-[24px] leading-[36px] font-medium tracking-[-1px]">
               {card.title}
             </SubHeading>

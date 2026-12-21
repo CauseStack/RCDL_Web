@@ -10,10 +10,10 @@
  */
 @theme static {
   /* Page and text */
-  --color-bg: #ffffff;
-  --color-ink: #090c1c;          /* headings, labels */
-  --color-ink-muted: #484d67;    /* body copy */
-  --color-ink-soft: #7c8094;     /* captions inside the mockups */
+  --color-bg: #fdfcf8;
+  --color-ink: #18332b;          /* headings, labels */
+  --color-ink-muted: #4d625b;    /* body copy */
+  --color-ink-soft: #718078;     /* captions */
   /* Surfaces (separated by tone, never by borders or shadows) */
   --color-surface: #f4f5f8;      /* cards on white: rgba(241,242,246,.5) flattened */
   --color-surface-2: #f8f9fb;    /* lighter cards (blog, testimonial) */
@@ -24,7 +24,7 @@
   --color-chip-from: #eef3fc;
   --color-chip-to: #ffecf3;
   /* Brand */
-  --color-accent: #4f46e5;       /* logo mark, toggle, links in mockups */
+  --color-accent: #2f7658;       /* village growth and actions */
   --color-accent-ink: #ffffff;
   --color-accent-2: #ff8600;     /* discount pills */
   --color-pink: #f2a5d9;         /* bar-chart highlight */

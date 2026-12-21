@@ -1,13 +1,3 @@
 ---
-// Case studies index. Studies: src/content/case-studies.ts.
-import SiteLayout from '../../layouts/SiteLayout.astro';
-import PageTitle from '../../sections/page-title/PageTitle.astro';
-import CaseGrid from '../../sections/case-grid/CaseGrid.astro';
-import { caseStudyTitle } from '../../content/case-studies';
-import { caseGrid } from '../../content/case-studies';
+return Astro.redirect('/#work', 307);
 ---
-
-<SiteLayout title="Case Studies" description="How teams use Botly to automate their marketing: nine customer stories.">
-  <PageTitle {...caseStudyTitle} />
-  <CaseGrid {...caseGrid} />
-</SiteLayout>
