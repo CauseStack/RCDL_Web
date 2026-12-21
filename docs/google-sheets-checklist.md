@@ -68,6 +68,16 @@ Private sheet build:
 
 ## 4. Validate and build
 
+- [ ] Node.js and pnpm are installed. Open a new PowerShell window if PATH
+  changed during installation.
+- [ ] If `pnpm` is not found in an existing PowerShell window, set it for that
+  session:
+
+  ```powershell
+  $env:PATH = "C:\Program Files\nodejs;$env:APPDATA\npm;" + $env:PATH
+  pnpm --version
+  ```
+
 - [ ] Public: run `pnpm content:public` or `pnpm build:public`.
 - [ ] Private: run `pnpm content:private` or `pnpm build:private`.
 - [ ] The content command fetches and validates the Google tabs and writes
