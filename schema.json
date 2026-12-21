@@ -1,0 +1,237 @@
+{
+  "version": 2,
+  "choices": {
+    "status": [
+      "draft",
+      "review",
+      "approved",
+      "archived"
+    ],
+    "type": [
+      "money",
+      "equipment",
+      "wish"
+    ],
+    "mode": [
+      "manual",
+      "event_count"
+    ],
+    "area": [
+      "header",
+      "footer",
+      "both"
+    ],
+    "visible": [
+      "FALSE",
+      "TRUE"
+    ],
+    "credit_approved": [
+      "FALSE",
+      "TRUE"
+    ],
+    "permission_confirmed": [
+      "FALSE",
+      "TRUE"
+    ]
+  },
+  "pages": {
+    "Home": "intro featured metrics card card card updates needs action",
+    "EventList": "intro metrics archive",
+    "EventDetail": "story photos contributions updates action",
+    "Support": "intro money equipment wish volunteer needs",
+    "About": "intro mission team metrics contact privacy reports",
+    "Gallery": "intro photos",
+    "Reports": "intro documents"
+  },
+  "headers": {
+    "Site": [
+      "site_id",
+      "public_name",
+      "timezone",
+      "locale",
+      "email",
+      "donate_url",
+      "donate_label",
+      "privacy_url",
+      "status",
+      "visible"
+    ],
+    "Navigation": [
+      "link_id",
+      "area",
+      "display_order",
+      "label",
+      "destination_url",
+      "status",
+      "visible"
+    ],
+    "Home": [
+      "block_id",
+      "section",
+      "display_order",
+      "item_id",
+      "heading",
+      "body",
+      "button_label",
+      "destination_url",
+      "item_limit",
+      "status",
+      "visible"
+    ],
+    "EventList": [
+      "block_id",
+      "section",
+      "display_order",
+      "item_id",
+      "heading",
+      "body",
+      "button_label",
+      "destination_url",
+      "item_limit",
+      "status",
+      "visible"
+    ],
+    "EventDetail": [
+      "block_id",
+      "section",
+      "display_order",
+      "item_id",
+      "heading",
+      "body",
+      "button_label",
+      "destination_url",
+      "item_limit",
+      "status",
+      "visible"
+    ],
+    "Support": [
+      "block_id",
+      "section",
+      "display_order",
+      "item_id",
+      "heading",
+      "body",
+      "button_label",
+      "destination_url",
+      "item_limit",
+      "status",
+      "visible"
+    ],
+    "About": [
+      "block_id",
+      "section",
+      "display_order",
+      "item_id",
+      "heading",
+      "body",
+      "button_label",
+      "destination_url",
+      "item_limit",
+      "status",
+      "visible"
+    ],
+    "Gallery": [
+      "block_id",
+      "section",
+      "display_order",
+      "item_id",
+      "heading",
+      "body",
+      "button_label",
+      "destination_url",
+      "item_limit",
+      "status",
+      "visible"
+    ],
+    "Reports": [
+      "block_id",
+      "section",
+      "display_order",
+      "item_id",
+      "heading",
+      "body",
+      "button_label",
+      "destination_url",
+      "item_limit",
+      "status",
+      "visible"
+    ],
+    "Metrics": [
+      "metric_id",
+      "label",
+      "mode",
+      "value",
+      "period_start",
+      "as_of",
+      "display_order",
+      "source_internal",
+      "status",
+      "visible"
+    ],
+    "Events": [
+      "event_id",
+      "title",
+      "slug",
+      "event_date",
+      "local_time",
+      "public_place",
+      "summary",
+      "description",
+      "impact_value",
+      "impact_unit",
+      "impact_source_internal",
+      "uploaded_by",
+      "status",
+      "visible"
+    ],
+    "Photos": [
+      "photo_id",
+      "event_id",
+      "display_order",
+      "drive_file_id",
+      "alt_text",
+      "caption",
+      "permission_confirmed",
+      "status",
+      "visible"
+    ],
+    "Contributions": [
+      "contribution_id",
+      "event_id",
+      "type",
+      "public_description",
+      "public_credit",
+      "credit_approved",
+      "status",
+      "visible"
+    ],
+    "Updates": [
+      "update_id",
+      "event_id",
+      "update_date",
+      "impact_summary",
+      "status",
+      "visible"
+    ],
+    "Needs": [
+      "need_id",
+      "event_id",
+      "title",
+      "type",
+      "description",
+      "destination_url",
+      "review_by",
+      "display_order",
+      "status",
+      "visible"
+    ],
+    "Documents": [
+      "document_id",
+      "title",
+      "report_year",
+      "destination_url",
+      "status",
+      "visible"
+    ]
+  }
+}

@@ -1,0 +1,11 @@
+.build/
+node_modules/
+dist/
+.astro/
+.env*
+!.env.example
+*.inspect.ndjson
+*.zip
+*.pem
+*credentials*.json
+*service-account*.json
