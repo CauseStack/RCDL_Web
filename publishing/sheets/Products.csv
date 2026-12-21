@@ -1,1 +1,4 @@
 product_id,slug,name,category,summary,description,season,producer_credit,credit_approved,display_order,review_by,status,visible
+P001,seasonal-rice,Seasonal rice,farm_produce,A local seasonal rice listing.,Approved demo listing for seasonal rice from Ravi Chettu Dibba Lanka.,June to September,,FALSE,10,2027-12-31,approved,TRUE
+P002,groundnuts,Groundnuts,farm_produce,A village groundnut listing.,Approved demo listing for locally grown groundnuts.,October to January,,FALSE,20,2027-12-31,approved,TRUE
+P003,farm-tools,Farm tools,agricultural_product,A local agricultural equipment listing.,Approved demo listing for useful farm tools supplied through an organization enquiry.,Year round,,FALSE,30,2027-12-31,approved,TRUE

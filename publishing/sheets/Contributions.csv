@@ -1,1 +1,4 @@
 contribution_id,event_id,type,public_description,public_credit,credit_approved,status,visible
+C001,E001,equipment,Learning tables and chairs were provided.,,FALSE,approved,TRUE
+C002,E001,wish,Community volunteers supported setup.,,FALSE,approved,TRUE
+C003,E003,money,A verified local partner supported the outreach.,,FALSE,approved,TRUE

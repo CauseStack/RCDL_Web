@@ -1,6 +1,6 @@
 link_id,area,display_order,label,destination_url,status,visible
-home,both,10,Home,/,draft,FALSE
-events,both,20,Events,/events/,draft,FALSE
-products,both,25,Village products,/products/,draft,FALSE
-support,both,30,Support,/support/,draft,FALSE
-about,both,40,About,/about/,draft,FALSE
+nav_work,header,10,Our work,/#work,approved,TRUE
+nav_products,header,20,Village products,/products/,approved,TRUE
+nav_support,header,30,Support,/support/,approved,TRUE
+nav_about,header,40,About,/about/,approved,TRUE
+nav_support_footer,footer,10,Support,/support/,approved,TRUE

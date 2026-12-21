@@ -1,8 +1,8 @@
 block_id,section,display_order,item_id,heading,body,button_label,destination_url,item_limit,status,visible
-About_1,intro,10,,,,,,,draft,FALSE
-About_2,mission,20,,Our mission,,,,,draft,FALSE
-About_3,team,30,,Our team,,,,,draft,FALSE
-About_4,metrics,40,,Our impact,,,,3,draft,FALSE
-About_5,contact,50,,Contact us,,,,,draft,FALSE
-About_6,privacy,60,,Privacy,,,,,draft,FALSE
-About_7,reports,70,,Annual reports,,,,,draft,FALSE
+A_1,intro,10,,About RCDL,RCDL connects village livelihoods with transparent community work.,,,,approved,TRUE
+A_2,mission,20,,Our purpose,Together we grow. Together we give.,,,,approved,TRUE
+A_3,team,30,,Community responsibility,The organization publishes responsibility and review contacts here.,,,,approved,TRUE
+A_4,metrics,40,,Community measures,,,,,approved,TRUE
+A_5,contact,50,,Contact,Use the official RCDL contact for organizational enquiries.,Email RCDL,mailto:hello@rcdl.example,,approved,TRUE
+A_6,privacy,60,,Privacy,,Read privacy,https://example.org/privacy,,approved,TRUE
+A_7,reports,70,,Reports,,,,,approved,TRUE

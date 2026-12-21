@@ -1,4 +1,4 @@
 block_id,section,display_order,item_id,heading,body,button_label,destination_url,item_limit,status,visible
-EventList_1,intro,10,,,,,,,draft,FALSE
-EventList_2,metrics,20,,Our impact,,,,3,draft,FALSE
-EventList_3,archive,30,,Events and impact,,,,12,draft,FALSE
+EL_1,intro,10,,Community work,Approved projects and updates from Ravi Chettu Dibba Lanka.,,,,approved,TRUE
+EL_2,metrics,20,,Community measures,,,,,approved,TRUE
+EL_3,archive,30,,Project archive,,,,12,approved,TRUE

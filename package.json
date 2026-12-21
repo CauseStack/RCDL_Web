@@ -10,12 +10,13 @@
     "node": ">=22.23.4"
   },
   "scripts": {
-    "dev": "astro dev",
-    "check": "astro check",
-    "build": "astro check && astro build",
-    "build:only": "astro build",
-    "preview": "astro preview",
-    "test": "node --test",
+    "content": "node --env-file-if-exists=.env publishing/build-content.mjs",
+    "dev": "node --env-file-if-exists=.env publishing/build-content.mjs && astro dev",
+    "check": "node --env-file-if-exists=.env publishing/build-content.mjs && astro check",
+    "build": "node --env-file-if-exists=.env publishing/build-content.mjs && astro check && astro build",
+    "build:only": "node --env-file-if-exists=.env publishing/build-content.mjs && astro build",
+    "preview": "node --env-file-if-exists=.env publishing/build-content.mjs && astro preview",
+    "test": "node --env-file-if-exists=.env publishing/build-content.mjs && node --test",
     "test:content": "node --test"
   },
   "dependencies": {

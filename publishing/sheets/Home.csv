@@ -1,11 +1,11 @@
 block_id,section,display_order,item_id,heading,body,button_label,destination_url,item_limit,status,visible
-Home_1,intro,10,,,"Meet our farmers, explore local products and see how donations support village projects.",,,,draft,FALSE
-Home_2,featured,20,,Featured story,,,,1,draft,FALSE
-Home_3,metrics,30,,Our impact,,,,3,draft,FALSE
-Home_4,card,40,,,,,,1,draft,FALSE
-Home_5,card,50,,,,,,1,draft,FALSE
-Home_6,card,60,,,,,,1,draft,FALSE
-Home_10,products,65,,From our farms,,Explore village products,/products/,3,draft,FALSE
-Home_7,updates,70,,What changed,,,,,draft,FALSE
-Home_8,needs,80,,Current needs,,,,3,draft,FALSE
-Home_9,action,90,,How to help,,Support us,/support/,,draft,FALSE
+Home_1,intro,10,,Together we grow. Together we give.,"Meet our farmers, explore local products and see how community projects move forward.",Explore our work,/#work,,approved,TRUE
+Home_2,featured,20,E001,A village learning space,The community completed a shared learning-space project.,See what happened,/events/,1,approved,TRUE
+Home_3,metrics,30,,Our impact,Verified community measures,See updates,/events/,3,approved,TRUE
+Home_4,card,40,E002,,,,,1,approved,TRUE
+Home_5,card,50,E003,,,,,1,approved,TRUE
+Home_6,card,60,,,,,,1,approved,TRUE
+Home_10,products,65,,From our farms,Explore approved produce and agricultural products.,Explore village products,/products/,3,approved,TRUE
+Home_7,updates,70,,Latest updates,,,,,approved,TRUE
+Home_8,needs,80,,Current needs,,Support a need,/support/,3,approved,TRUE
+Home_9,action,90,,How to help,,Support RCDL,/support/,,approved,TRUE

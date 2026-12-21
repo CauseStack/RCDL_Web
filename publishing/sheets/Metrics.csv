@@ -1,4 +1,4 @@
 metric_id,label,mode,value,period_start,as_of,display_order,source_internal,status,visible
-people,People reached,manual,,,,10,,draft,FALSE
-events,Published events,event_count,,,,20,,draft,FALSE
-projects,Projects completed,manual,,,,30,,draft,FALSE
+people,People reached,manual,120,2026-01-01,2026-06-30,10,Demo fixture: verified count,approved,TRUE
+event_count,Community activities,event_count,,,,20,,approved,TRUE
+projects,Approved projects,manual,3,2026-01-01,2026-06-30,30,Demo fixture: project register,approved,TRUE

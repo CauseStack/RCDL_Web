@@ -1,3 +1,3 @@
 block_id,section,display_order,item_id,heading,body,button_label,destination_url,item_limit,status,visible
-Gallery_1,intro,10,,,,,,,draft,FALSE
-Gallery_2,photos,20,,Photos,,,,,draft,FALSE
+G_1,intro,10,,Community gallery,Approved photos and captions will appear here.,,,,approved,FALSE
+G_2,photos,20,,,,,,,approved,FALSE

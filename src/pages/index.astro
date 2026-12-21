@@ -3,54 +3,57 @@ import SiteLayout from '../layouts/SiteLayout.astro';
 import HeroDashboard from '../sections/hero-dashboard/HeroDashboard.astro';
 import ProblemCards from '../sections/problem-cards/ProblemCards.astro';
 import SolutionGrid from '../sections/solution-grid/SolutionGrid.astro';
+import content from '../generated/content.json';
+
+const sheet = content.site;
+const home = content.public.Home ?? [];
+const intro = home.find(row => row.section === 'intro');
+const work = content.public.Events ?? [];
+const products = content.public.Products ?? [];
+const productBlock = home.find(row => row.section === 'products');
 ---
 
-<SiteLayout
-  title="Ravi Chettu Dibba Lanka"
-  description="Together we grow. Together we give. Meet village farmers, community work and ways to support Ravi Chettu Dibba Lanka."
->
+<SiteLayout title={sheet.village_name} description={`${sheet.motto} ${intro?.body ?? ''}`}>
   <HeroDashboard
     id="home"
-    badge="Ravi Chettu Dibba Lanka"
+    badge={sheet.village_name}
     headingLevel="h1"
-    title={['Together we grow.', 'Together we give.']}
-    text="Meet our farmers, explore local products and see how community projects move forward."
-    primary={{ label: 'Our work', href: '/#work' }}
-    secondary={{ label: 'Village products', href: '/products/' }}
+    title={[sheet.motto]}
+    text={intro?.body ?? ''}
+    primary={{ label: intro?.button_label || 'Our work', href: intro?.destination_url || '/events/' }}
+    secondary={{ label: productBlock?.button_label || 'Village products', href: '/products/' }}
   />
 
   <ProblemCards
     id="work"
-    badge="Community work"
+    badge={home.find(row => row.section === 'featured')?.heading ?? 'Community work'}
     title={['Shared needs,', 'visible progress']}
     features={[
       {
         icon: 'insight',
-        title: 'Village projects',
-        text: 'Follow practical work led for the village and the verified needs behind each project.',
+        title: work[0]?.title ?? 'Village projects',
+        text: work[0]?.summary ?? 'Approved community work from the RCDL sheet.',
       },
       {
         icon: 'rocket',
         title: 'Local livelihoods',
-        text: 'Learn about farmers and producers and support them through responsible product enquiries.',
+        text: 'Explore approved producers and products maintained in the publishing sheet.',
       },
       {
         icon: 'megaphone',
         title: 'Community updates',
-        text: 'See what was given, what happened and what the village needs next.',
+        text: 'Follow approved project updates and current needs without mixing sales and donations.',
       },
     ]}
   />
 
   <SolutionGrid
     id="products"
-    badge="Village products"
-    title={['Discover local produce', 'and farm-made goods']}
-    cards={[
-      { title: 'Farm produce', text: 'Seasonal crops and other approved produce from Ravi Chettu Dibba Lanka.' },
-      { title: 'Agricultural products', text: 'Useful local goods made or grown with village knowledge.' },
-      { title: 'Ask about a product', text: 'Product enquiries are separate from donations and go to the organization.' },
-      { title: 'Community livelihoods', text: 'Support local livelihoods while keeping sales and nonprofit support clearly distinct.' },
-    ]}
+    badge={productBlock?.heading || 'Village products'}
+    title={[productBlock?.heading || 'Discover local produce', productBlock?.body || 'and farm-made goods']}
+    cards={products.slice(0, 4).map(product => ({
+      title: product.name,
+      text: product.summary,
+    }))}
   />
 </SiteLayout>
