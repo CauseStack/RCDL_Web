@@ -25,27 +25,38 @@ Optional API fallback:
 
 - [ ] If desired, create a Google API key and set `GOOGLE_API_KEY`.
 - [ ] Confirm the Sheets API is enabled for the Google Cloud project.
-- [ ] An API key does not make a private spreadsheet public. Private/authenticated
-  sheet access is not supported by the current URL-only importer.
+- [ ] An API key does not make a private spreadsheet public.
 
-If the sheet must remain private, do not assume the URL alone will work. The
-current implementation needs an authorized OAuth/service-account integration;
-it is not implemented here.
+Private sheet build:
+
+- [ ] Create a Google Cloud service account or OAuth credential with Sheets read
+access.
+- [ ] Share the private spreadsheet directly with the service account email, or
+provide a short-lived `GOOGLE_ACCESS_TOKEN` for an authorized build.
+- [ ] Set `GOOGLE_SERVICE_ACCOUNT_JSON` to the JSON content, or
+`GOOGLE_SERVICE_ACCOUNT_FILE` to a protected build-time file path.
+- [ ] Use `pnpm build:private` (or set `RCDL_SHEET_MODE=private`) instead of the
+public build command.
+- [ ] API-key and gviz public access are not used in private mode.
 
 ## 3. Configure the build
 
 - [ ] Copy `.env.example` to `.env`.
 - [ ] Set `RCDL_SHEET_URL=https://docs.google.com/spreadsheets/d/<SHEET_ID>/edit`
-- [ ] Optionally set `GOOGLE_API_KEY=<key>` for public API fallback.
+- [ ] Set `RCDL_SHEET_MODE=public` or `RCDL_SHEET_MODE=private`, or use the
+  `:public`/`:private` scripts.
+- [ ] For public mode, optionally set `GOOGLE_API_KEY=<key>` for API fallback.
+- [ ] For private mode, set `GOOGLE_ACCESS_TOKEN`, or service-account JSON/file.
 - [ ] Never commit `.env` or credentials.
 - [ ] Do not put `RCDL_SHEET_URL` in Astro/browser code; it is build-only.
 
 ## 4. Validate and build
 
-- [ ] Run `pnpm content` to fetch and validate the Google tabs and write
+- [ ] Public: run `pnpm content:public` or `pnpm build:public`.
+- [ ] Private: run `pnpm content:private` or `pnpm build:private`.
+- [ ] The content command fetches and validates the Google tabs and writes
   `src/generated/content.json`.
-- [ ] Run `pnpm check`.
-- [ ] Run `pnpm build`.
+- [ ] Run the matching public/private build command for the full Astro output.
 - [ ] Confirm the build is static; Astro output should contain no build-time
   Google API requests.
 - [ ] If a tab/read/header fails, fix the sheet and rerun; repository CSV files

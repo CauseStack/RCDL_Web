@@ -1,3 +1,6 @@
+import { readFile } from 'node:fs/promises'
+import { createSign } from 'node:crypto'
+
 const parseCsv = text => {
   const rows = []
   let row = []
@@ -63,7 +66,84 @@ const validHeaders = (text, expected) => {
     headers.every((header, index) => header === expected[index])
 }
 
-const fetchTabCsv = async ({ id, tab, apiKey, expected }) => {
+const encodeJson = value => Buffer.from(JSON.stringify(value)).toString('base64url')
+const signJwt = (credentials, now = Math.floor(Date.now() / 1000)) => {
+  const header = encodeJson({ alg: 'RS256', typ: 'JWT' })
+  const payload = encodeJson({
+    iss: credentials.client_email,
+    scope: 'https://www.googleapis.com/auth/spreadsheets.readonly',
+    aud: 'https://oauth2.googleapis.com/token',
+    iat: now,
+    exp: now + 3600,
+  })
+  const unsigned = `${header}.${payload}`
+  const sign = createSign('RSA-SHA256')
+  sign.update(unsigned)
+  sign.end()
+  return `${unsigned}.${sign.sign(credentials.private_key).toString('base64url')}`
+}
+
+let serviceAccountToken
+const getPrivateAccessToken = async ({ accessToken, credentialsJson, credentialsFile }) => {
+  if (accessToken) return accessToken
+  if (serviceAccountToken) return serviceAccountToken
+
+  let credentials
+  if (credentialsJson) {
+    credentials = JSON.parse(credentialsJson)
+  } else if (credentialsFile) {
+    credentials = JSON.parse(await readFile(credentialsFile, 'utf8'))
+  } else {
+    throw new Error('Private sheet builds require GOOGLE_ACCESS_TOKEN or GOOGLE_SERVICE_ACCOUNT_JSON (or GOOGLE_SERVICE_ACCOUNT_FILE).')
+  }
+  if (!credentials.client_email || !credentials.private_key) {
+    throw new Error('Google service-account credentials need client_email and private_key.')
+  }
+
+  const assertion = signJwt(credentials)
+  const response = await fetch('https://oauth2.googleapis.com/token', {
+    method: 'POST',
+    headers: { 'content-type': 'application/x-www-form-urlencoded' },
+    body: new URLSearchParams({
+      grant_type: 'urn:ietf:params:oauth:grant-type:jwt-bearer',
+      assertion,
+    }),
+  })
+  const payload = await response.json()
+  if (!response.ok || !payload.access_token) {
+    throw new Error(`Google service-account token request failed: ${payload.error_description || payload.error || response.status}`)
+  }
+  serviceAccountToken = payload.access_token
+  return serviceAccountToken
+}
+
+const apiValuesToCsv = (values, expected) => values.map(row => {
+  const padded = [...row]
+  while (padded.length < expected.length) padded.push('')
+  return padded.slice(0, expected.length).map(value => {
+    const text = String(value ?? '')
+    return '"' + text.replace(/"/g, '""').replace(/\r?\n/g, ' ') + '"'
+  }).join(',')
+}).join('\n')
+
+const fetchPrivateTabCsv = async ({ id, tab, expected, auth }) => {
+  const accessToken = await getPrivateAccessToken(auth)
+  const url =
+    `https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(id)}/values/` +
+    `${encodeURIComponent(tab)}?majorDimension=ROWS`
+  const response = await fetch(url, { headers: { Authorization: `Bearer ${accessToken}` } })
+  const payload = await response.json()
+  if (!response.ok) {
+    throw new Error(`${tab}: Google Sheets API returned ${response.status}: ${payload.error?.message || response.statusText}`)
+  }
+  const values = payload.values
+  if (!Array.isArray(values) || !values.length) throw new Error(`${tab}: Google Sheets API returned no values`)
+  const text = apiValuesToCsv(values, expected)
+  if (!validHeaders(text, expected)) throw new Error(`${tab}: sheet headers do not match publishing/content-schema.json`)
+  return text
+}
+
+const fetchPublicTabCsv = async ({ id, tab, apiKey, expected }) => {
   const gvizUrl =
     `https://docs.google.com/spreadsheets/d/${encodeURIComponent(id)}/gviz/tq` +
     `?tqx=out:csv&sheet=${encodeURIComponent(tab)}`
@@ -76,41 +156,48 @@ const fetchTabCsv = async ({ id, tab, apiKey, expected }) => {
   if (apiKey) {
     const apiUrl =
       `https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(id)}/values/` +
-      `${encodeURIComponent(tab)}?key=${encodeURIComponent(apiKey)}`
+      `${encodeURIComponent(tab)}?key=${encodeURIComponent(apiKey)}&majorDimension=ROWS`
     response = await fetch(apiUrl)
     if (response.ok) {
       const payload = await response.json()
       const values = payload.values
       if (!Array.isArray(values) || !values.length) throw new Error(`${tab}: Google Sheets API returned no values`)
-      if (!validHeaders(values.map(row => row.map(value => '"' + String(value ?? '').replace(/"/g, '""') + '"').join(',')).join('\n'), expected)) {
-        throw new Error(`${tab}: Google Sheets API headers do not match publishing/content-schema.json`)
-      }
-      return values.map(row => {
-        const padded = [...row]
-        while (padded.length < expected.length) padded.push('')
-        return padded.slice(0, expected.length).map(value => {
-        const text = String(value ?? '')
-        return '"' + text.replace(/"/g, '""').replace(/\r?\n/g, ' ') + '"'
-        }).join(',')
-      }).join('\n')
+      const text = apiValuesToCsv(values, expected)
+      if (!validHeaders(text, expected)) throw new Error(`${tab}: Google Sheets API headers do not match publishing/content-schema.json`)
+      return text
     }
   }
 
   throw new Error(
-    `${tab}: the sheet URL did not return readable tab headers matching the CSV schema. ` +
-    'Share the sheet for anyone-with-the-link read access, use the exact tab names, or configure authorized API access.'
+    `${tab}: the public sheet URL did not return readable tab headers. ` +
+    'Set sharing to Anyone with the link: Viewer, use exact tab names, or provide GOOGLE_API_KEY.'
   )
 }
 
-export const loadGoogleSheetTabs = async ({ url, tabNames, headers, apiKey }) => {
+export const loadGoogleSheetTabs = async ({
+  url,
+  tabNames,
+  headers,
+  mode = 'public',
+  apiKey,
+  accessToken,
+  serviceAccountJson,
+  serviceAccountFile,
+}) => {
   const id = getSheetId(url)
   const tabs = {}
   for (const tab of tabNames) {
     const expected = headers[tab]
-    const text = await fetchTabCsv({ id, tab, apiKey, expected })
+    const text = mode === 'private'
+      ? await fetchPrivateTabCsv({
+          id,
+          tab,
+          expected,
+          auth: { accessToken, credentialsJson: serviceAccountJson, credentialsFile: serviceAccountFile },
+        })
+      : await fetchPublicTabCsv({ id, tab, apiKey, expected })
     const rows = parseCsv(text)
-    if (!rows.length) throw new Error(`${tab}: Google Sheets returned no header row`)
-    const returnedHeaders = rows.shift()
+    const returnedHeaders = rows.shift() ?? []
     if (returnedHeaders.length !== expected.length ||
         returnedHeaders.some((header, index) => header !== expected[index])) {
       throw new Error(`${tab}: sheet headers do not match publishing/content-schema.json`)

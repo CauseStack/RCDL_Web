@@ -8,6 +8,13 @@ const schemaPath = path.join(root, 'publishing', 'content-schema.json')
 const outputPath = path.join(root, 'src', 'generated', 'content.json')
 const sheetUrl = process.env.RCDL_SHEET_URL || process.env.GOOGLE_SHEET_URL ||
   process.env.SHEET_URL || process.env.SPREADSHEET_URL
+const modeArgIndex = process.argv.indexOf('--mode')
+const mode = modeArgIndex >= 0 ? process.argv[modeArgIndex + 1] :
+  process.env.RCDL_SHEET_MODE || 'public'
+
+if (!['public', 'private'].includes(mode)) {
+  throw new Error(`RCDL_SHEET_MODE must be public or private; received ${mode}`)
+}
 
 if (!sheetUrl) {
   throw new Error('Set RCDL_SHEET_URL to the Google Sheets URL. Repository CSV files are upload/export templates, not build inputs.')
@@ -20,7 +27,11 @@ const tabs = await loadGoogleSheetTabs({
   url: sheetUrl,
   tabNames: Object.keys(schema.headers),
   headers: schema.headers,
+  mode,
   apiKey: process.env.GOOGLE_API_KEY,
+  accessToken: process.env.GOOGLE_ACCESS_TOKEN,
+  serviceAccountJson: process.env.GOOGLE_SERVICE_ACCOUNT_JSON,
+  serviceAccountFile: process.env.GOOGLE_SERVICE_ACCOUNT_FILE,
 })
 
 const active = row => row?.status === 'approved' && row?.visible === 'TRUE'
@@ -70,11 +81,11 @@ const sanitizedSite = siteRows[0]
 
 const output = {
   source: 'google-sheets',
-  sheetUrl,
+  mode,
   public: publicTabs,
   site: sanitizedSite,
 }
 
 await mkdir(path.dirname(outputPath), { recursive: true })
 await writeFile(outputPath, `${JSON.stringify(output, null, 2)}\n`)
-console.log(`Built content snapshot from Google Sheets: ${Object.keys(tabs).length} tabs`)
+console.log(`Built ${mode} Google Sheets snapshot: ${Object.keys(tabs).length} tabs`)

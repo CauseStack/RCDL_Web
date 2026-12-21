@@ -61,7 +61,10 @@ Repository CSV files are never read by the build. When `RCDL_SHEET_URL` is unset
 or a tab/read fails, the build fails instead of silently substituting local data.
 
 See [the Google Sheets build checklist](google-sheets-checklist.md) for setup,
-sharing, optional API-key and private-sheet limitations.
+sharing and credentials. Public builds use `pnpm build:public` and require
+anyone-with-the-link Viewer access (with optional `GOOGLE_API_KEY` fallback).
+Private builds use `pnpm build:private` and require `GOOGLE_ACCESS_TOKEN` or
+Google service-account JSON/file credentials shared on the spreadsheet.
 
 When changing a sheet contract:
 
