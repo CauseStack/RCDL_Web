@@ -15,4 +15,6 @@ The website will showcase village farm products and document the nonprofit’s e
 
 The repository root is the Astro application. Run RCDL tests with `pnpm test` and Astro commands such as `pnpm dev`, `pnpm check` and `pnpm build` from the repository root.
 
+The interface uses a light “Original” theme and an accessible dark theme, with agriculture/island-inspired greens, sand and water tones. Footer SDG tiles reference Goals 2 (Zero Hunger) and 13 (Climate Action) as alignment cues, not endorsements.
+
 Follow the [Google Sheets setup](docs/website-plan.md#one-time-setup) before entering content. Use the repository CSV tabs to create/import the Google spreadsheet, share it for build-time read access, set `RCDL_SHEET_URL` to the spreadsheet URL, and run `pnpm build`. The build reads every tab directly from Google and generates `src/generated/content.json`; it does not read Google in the browser or fall back to repository CSV files. The [build request script](publishing/request-build.gs) belongs only in a separate publisher-only spreadsheet. Keep live data, original media and credentials outside Git.

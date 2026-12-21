@@ -86,6 +86,15 @@ const focusRing = 'focus-visible:outline-2 focus-visible:outline-offset-3 focus-
       </ul>
     </nav>
     <div class="flex items-center justify-self-end gap-[25px]">
+      <button
+        id="theme-toggle"
+        type="button"
+        class="inline-flex h-10 items-center gap-2 rounded-full border border-(--color-line,#d9dfd7) bg-(--color-surface,#f4f5f8) px-3 text-sm font-semibold text-(--color-ink,#18332b)"
+        aria-label="Switch to dark mode"
+      >
+        <span aria-hidden="true" data-theme-icon>☀</span>
+        <span data-theme-label>Original</span>
+      </button>
       {
         cta && (
           <a
@@ -108,4 +117,26 @@ const focusRing = 'focus-visible:outline-2 focus-visible:outline-offset-3 focus-
       </div>
     </div>
   </div>
+  <script>
+    const root = document.documentElement;
+    const button = document.querySelector<HTMLButtonElement>('#theme-toggle');
+    const label = button?.querySelector<HTMLElement>('[data-theme-label]');
+    const icon = button?.querySelector<HTMLElement>('[data-theme-icon]');
+
+    const syncTheme = () => {
+      const dark = root.dataset.theme === 'dark';
+      if (label) label.textContent = dark ? 'Dark' : 'Original';
+      if (icon) icon.textContent = dark ? '◐' : '☀';
+      button?.setAttribute('aria-label', dark ? 'Switch to original mode' : 'Switch to dark mode');
+    };
+
+    button?.addEventListener('click', () => {
+      root.dataset.theme = root.dataset.theme === 'dark' ? 'original' : 'dark';
+      try {
+        localStorage.setItem('rcdl-theme', root.dataset.theme);
+      } catch {}
+      syncTheme();
+    });
+    syncTheme();
+  </script>
 </header>

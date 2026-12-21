@@ -3,6 +3,10 @@
 The repository root is the Astro application. RCDL project files live alongside the
 application rather than in a nested template project.
 
+The RCDL theme has an “Original” light mode and dark mode. The header toggle stores
+the visitor preference locally. The palette uses agricultural greens, sand and water
+tones and should remain readable in both modes.
+
 ## Repository map
 
 - `assets/` - approved shared brand assets.

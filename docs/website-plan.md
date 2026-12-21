@@ -8,6 +8,11 @@ This proposed motto connects two parts of life in Ravi Chettu Dibba Lanka. Farme
 
 **Owner-supplied branding** — The supplied logo is [rcdl_logo.jpeg](../assets/rcdl_logo.jpeg). Confirm any additional variants before wiring them into Astro. Keep original farm and event photographs in restricted Drive storage.
 
+**Visual direction** — Use an agriculture/island palette with readable greens, sand,
+water and warm harvest accents. The default is an “Original” light theme; provide
+a persistent dark mode. Where shown, SDG references should be limited to relevant
+Goals 2 (Zero Hunger) and 13 (Climate Action), with clear non-endorsement wording.
+
 **Current stage** — The upload/export CSV contract, schema and build-time Google Sheets importer are available. The supplied Astro application is flattened into the repository root. RCDL pages consume the generated spreadsheet snapshot; production Google import, image processing and live deployment still require final credentials and media setup. Repository-wide RCDL tests and Astro commands run from the root; setup is documented in the [development guide](development.md).
 
 **Next decision** — Confirm the motto and the public contact for product enquiries. Pilot one real product and one event with permission before launch. All supplied rows are hidden drafts.

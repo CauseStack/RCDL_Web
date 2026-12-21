@@ -10,19 +10,19 @@
  */
 @theme static {
   /* Page and text */
-  --color-bg: #fdfcf8;
+  --color-bg: #fbfaf4;
   --color-ink: #18332b;          /* headings, labels */
   --color-ink-muted: #4d625b;    /* body copy */
   --color-ink-soft: #718078;     /* captions */
   /* Surfaces (separated by tone, never by borders or shadows) */
   --color-surface: #f4f5f8;      /* cards on white: rgba(241,242,246,.5) flattened */
   --color-surface-2: #f8f9fb;    /* lighter cards (blog, testimonial) */
-  --color-line: #eaedf0;         /* row dividers and form-field borders only */
+  --color-line: #dfe5dc;         /* row dividers and form-field borders only */
   /* Soft pastel panels (hero, problem, CTA, footer) */
-  --color-panel-from: #fdece6;
-  --color-panel-to: #f9e9fd;
-  --color-chip-from: #eef3fc;
-  --color-chip-to: #ffecf3;
+  --color-panel-from: #e8f1dc;
+  --color-panel-to: #d8edef;
+  --color-chip-from: #f3edcf;
+  --color-chip-to: #dcefdc;
   /* Brand */
   --color-accent: #2f7658;       /* village growth and actions */
   --color-accent-ink: #ffffff;
@@ -39,4 +39,24 @@
   --radius-panel: 6rem;          /* 96px pastel panels */
   --radius-pill: 999px;
   --container-site: 76.5rem;     /* 1224px content width */
+}
+
+:root[data-theme='dark'] {
+  --color-bg: #0d201d;
+  --color-ink: #f5f1df;
+  --color-ink-muted: #bdd0c7;
+  --color-ink-soft: #91aaa0;
+  --color-surface: #17352e;
+  --color-surface-2: #203e36;
+  --color-line: #35564d;
+  --color-panel-from: #17372f;
+  --color-panel-to: #17434a;
+  --color-chip-from: #2d4d3f;
+  --color-chip-to: #28505a;
+  --color-accent: #77c69a;
+  --color-accent-ink: #10231f;
+  --color-accent-2: #e0ad50;
+  --color-pink: #86c9ce;
+  --color-btn-from: #315a50;
+  --color-btn-to: #10231f;
 }
