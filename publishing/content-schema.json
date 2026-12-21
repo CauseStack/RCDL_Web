@@ -1,5 +1,5 @@
 {
-  "version": 2,
+  "version": 3,
   "choices": {
     "status": [
       "draft",
@@ -32,21 +32,29 @@
     "permission_confirmed": [
       "FALSE",
       "TRUE"
+    ],
+    "category": [
+      "farm_produce",
+      "agricultural_product"
     ]
   },
   "pages": {
-    "Home": "intro featured metrics card card card updates needs action",
+    "Home": "intro featured metrics card card card products updates needs action",
     "EventList": "intro metrics archive",
     "EventDetail": "story photos contributions updates action",
     "Support": "intro money equipment wish volunteer needs",
     "About": "intro mission team metrics contact privacy reports",
     "Gallery": "intro photos",
-    "Reports": "intro documents"
+    "Reports": "intro documents",
+    "ProductList": "intro catalog",
+    "ProductDetail": "overview photos enquiry"
   },
   "headers": {
     "Site": [
       "site_id",
       "public_name",
+      "village_name",
+      "motto",
       "timezone",
       "locale",
       "email",
@@ -230,6 +238,58 @@
       "title",
       "report_year",
       "destination_url",
+      "status",
+      "visible"
+    ],
+    "ProductList": [
+      "block_id",
+      "section",
+      "display_order",
+      "item_id",
+      "heading",
+      "body",
+      "button_label",
+      "destination_url",
+      "item_limit",
+      "status",
+      "visible"
+    ],
+    "ProductDetail": [
+      "block_id",
+      "section",
+      "display_order",
+      "item_id",
+      "heading",
+      "body",
+      "button_label",
+      "destination_url",
+      "item_limit",
+      "status",
+      "visible"
+    ],
+    "Products": [
+      "product_id",
+      "slug",
+      "name",
+      "category",
+      "summary",
+      "description",
+      "season",
+      "producer_credit",
+      "credit_approved",
+      "display_order",
+      "review_by",
+      "status",
+      "visible"
+    ],
+    "ProductPhotos": [
+      "photo_id",
+      "product_id",
+      "display_order",
+      "drive_file_id",
+      "alt_text",
+      "caption",
+      "permission_confirmed",
       "status",
       "visible"
     ]

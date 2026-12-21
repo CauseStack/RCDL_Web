@@ -2,6 +2,8 @@
 
 Read [the website plan](docs/website-plan.md) first. Work on one agreed step at a time. Update that plan in place when a decision changes. Keep the README short and avoid parallel plans, generated exports and temporary directories in Git.
 
+Keep the village name and proposed motto editable in Site.csv. Read them at build time. Use only owner-supplied logos. Keep product enquiries separate from donations and exclude product records from impact totals. Verify catalog selection with `node --test`.
+
 Use [the content schema](publishing/content-schema.json) for exact sheet names, fields and choices. Keep the [CSV files](publishing/sheets/), schema and plan aligned. Each schema tab has one UTF-8 CSV named exactly after it. Preserve header order, blank fields and draft visibility. Check every CSV against the schema after changes. Keep editor guidance in the plan and avoid duplicate spreadsheet formats.
 
 Google Sheets holds production content. Never replace live tabs with repository CSVs or commit populated exports. Home slots control featured stories. The event archive stays chronological.

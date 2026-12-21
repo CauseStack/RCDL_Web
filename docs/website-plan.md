@@ -1,10 +1,16 @@
-# RCDL website plan
+# Ravi Chettu Dibba Lanka website plan
 
-RCDL wants visitors to see what happened, what changed for people and how they can help. Staff should be able to publish a story, reorder the homepage and correct an impact figure without editing website code.
+> Together we grow. Together we give.
 
-**Current stage — content planning.** The 16 CSV files match the schema and preserve all 42 draft rows. All drafts are hidden. The build request script has passed simulated tests. Google Sheets import, Astro development and live publishing still need testing or implementation. No real events or impact figures have been supplied.
+This proposed motto connects two parts of life in Ravi Chettu Dibba Lanka. Farmers can show what they grow and make. The nonprofit can show what supporters helped accomplish, how donations were used and what the village needs next.
 
-**Next decision — homepage content.** Confirm the public name, one-sentence mission, region, first story and official support destination before designing the first screen. Keep drafts private until reviewed.
+**Homepage introduction** — Show the village name above the motto, followed by “Meet our farmers, explore local products and see how donations support village projects.” Offer “Our work” and “Village products” alongside a separate Donate action. Editors can change the village name and motto in Site and the introduction in Home. Keep RCDL as the working organization name until confirmed.
+
+**Owner-supplied branding** — The owner will add the official logos to the repository. Use a text heading until those files arrive. Confirm the correct variants before wiring them into Astro. Keep original farm and event photographs in restricted Drive storage.
+
+**Current stage** — The CSV contract and product selection logic are available. The publishing script has simulated tests only. Google import, Astro pages, image processing and live deployment remain pending.
+
+**Next decision** — Confirm the motto and the public contact for product enquiries. Pilot one real product and one event with permission before launch. All supplied rows are hidden drafts.
 
 [Visitor experience](#visitor-experience) · [Architecture](#architecture) · [CSV and Google Sheets](#csv-and-google-sheets) · [Publishing](#staff-publishing-and-operations) · [Costs](#budget-and-alternatives) · [Implementation](#implementation-sequence-and-acceptance)
 
@@ -12,15 +18,24 @@ RCDL wants visitors to see what happened, what changed for people and how they c
 
 | Route | Content and action |
 |---|---|
-| / | Organization name, one sentence about mission and region, and a persistent Donate link. A single featured story pairs a real photo with date, place, headline, one verified result and "See what happened". Follow with three selected stories, defaulting to the newest remaining events, an open need, and a link to volunteer. |
+| / | Village name, motto, introduction and both paths above. Include up to three products by default. A single featured story pairs a real photo with date, place, headline, one verified result and "See what happened". Follow with three selected stories, defaulting to the newest remaining events, an open need, and a link to volunteer. |
 | /events/ | Latest first, 12 per page. Cards show a small photo, date, place, title, a two-line summary and optional measured result. Add year and donation type filters as the archive grows. Use linkable filtered pages with a clear reset. |
 | /events/{slug}/ | Start with the result and main photo. Explain the need, what was given, and what happened. Add an ordered gallery with captions, dated follow-ups, approved acknowledgments and a relevant next action. Make the URL easy to share. |
+| /products/ | Browse approved farm produce and related agricultural products by category. Cards show a photo when available, name, short summary and optional season. |
+| /products/{slug}/ | Read the description, see approved photos and optionally ask the organization about the product. Include a link back to the catalog. |
 | /support/ | Separate Give money, Give equipment, Fulfil a wish and Volunteer. Explain the process, link to verified hosted checkout or an official contact, and show only current needs. |
 | /about/ | Mission, people responsible, region, official contact, available reports, registration details if applicable, privacy and photo removal contact. |
 
 Use a light background, dark text and one accent for actions. On desktop, place the feature text beside the photo. On mobile, put the headline and action near the top and stack the cards. Avoid autoplay and carousels. Preserve keyboard navigation and visible focus. Use a text-first layout when photos cannot be published. Never invent statistics or use a past donation as evidence that a need is still open.
 
 **Illustrative story only** — "The library received 24 books in June." An August update could say "The librarian recorded 61 loans in the first eight weeks." Keep those measures distinct. Do not present loans as unique readers. Link to a current book request only if one exists.
+
+### From the farm to a visitor
+
+1. A reviewer confirms that the product comes from Ravi Chettu Dibba Lanka. Record its description, category and review date in Products. Use ProductPhotos for images and confirm permission separately for each one.
+2. Once approved, a listing appears in the catalog. Home can feature a specific product through item_id or show the first eligible products by display_order. Event selections and impact totals are independent.
+3. A visitor can open a product directly from Home or the catalog. When the enquiry section is enabled, link to the verified Site email with the product name in the encoded subject. Never expose private farmer contact details.
+4. A product enquiry is separate from a gift. This release has no cart, payment for goods, order tracking or real-time stock. Season describes a usual growing period. Ask the organization to confirm current availability. Never imply product sales fund the nonprofit without verification.
 
 ## Architecture
 
@@ -37,9 +52,10 @@ The [CSV files](../publishing/sheets/) define the initial structure for one priv
 
 | Task | Tabs to use |
 |---|---|
-| Set the organization name, contact and menu | Site, Navigation |
+| Set the village name, motto, organization name, contact and menu | Site, Navigation |
 | Choose the lead story and order cards | Home |
 | Edit the archive and individual story layout | EventList, EventDetail |
+| Publish farm listings and photos | Products, ProductPhotos, ProductList, ProductDetail |
 | Configure other pages | Support, About, Gallery, Reports |
 | Change shared counts | Metrics |
 | Record an event and its results | Events, Photos, Contributions, Updates |
@@ -48,10 +64,10 @@ The [CSV files](../publishing/sheets/) define the initial structure for one priv
 ### One-time setup
 
 1. Create a restricted Google spreadsheet. Import each UTF-8 CSV with a comma separator into a new sheet. Use the exact filename without `.csv` as the tab name, including capitalization. Remove the unused blank tab. For a first pilot, fill in Site, Home, Events and Metrics before working through the remaining pages.
-2. Check all 16 headers against [schema version 2](../publishing/content-schema.json). Keep IDs and slugs as plain text. Freeze the first row and first column. Use filter views. CSV preserves values only, so configure the following rules in Sheets for all data rows.
+2. Check headers for all 20 tabs against [schema version 3](../publishing/content-schema.json). Keep IDs and slugs as plain text. Freeze the first row and first column. Use filter views. CSV preserves values only, so configure the following rules in Sheets for all data rows.
 3. Use the schema’s `choices` for dropdowns and the unique section names in `pages` for each page’s section dropdown. Use standard TRUE/FALSE checkboxes for visible, permission_confirmed and credit_approved. Require positive whole numbers for ranks and limits, and nonnegative whole numbers for counts. Apply date and time formats as described below.
 4. Protect headers, existing IDs, approval fields, permissions, destinations and Site. Restrict production edits to trusted publishers. Collect volunteer drafts separately and copy only reviewed values. Keep consent records, private donor data and evidence outside build access.
-5. Verify Home has nine section rows and Metrics has three entries. Confirm every imported draft is hidden. Use a private test copy to check one pinned event, one automatic slot and a zero count before connecting production.
+5. Verify Home has ten section rows and Metrics has three entries. Confirm every imported draft is hidden. Use a private test copy to check one pinned event, one automatic slot, a zero count and a product whose review date has passed before connecting production.
 
 ### Maintaining the schema
 
@@ -59,72 +75,11 @@ Use UTF-8 CSV with a header row, comma separators and consistent column counts. 
 
 For a schema change, update the schema, affected CSVs and this plan together. Back up the private spreadsheet, test the migration on a copy and apply only the necessary changes to production. Never reimport a template over a populated tab. Validate both sources with the same rules. A failed Google read must leave the last live site in place.
 
-### Common rules
-
-- Match headers by name. Reject missing, extra or duplicate headers and unsupported schema versions. Ignore wholly empty rows. Every other row needs a permanent first-column ID matching `^[A-Za-z][A-Za-z0-9_-]{0,63}# RCDL website plan
-
-RCDL wants visitors to see what happened, what changed for people and how they can help. Staff should be able to publish a story, reorder the homepage and correct an impact figure without editing website code.
-
-**Current stage — content planning.** The 16 CSV files match the schema and preserve all 42 draft rows. All drafts are hidden. The build request script has passed simulated tests. Google Sheets import, Astro development and live publishing still need testing or implementation. No real events or impact figures have been supplied.
-
-**Next decision — homepage content.** Confirm the public name, one-sentence mission, region, first story and official support destination before designing the first screen. Keep drafts private until reviewed.
-
-[Visitor experience](#visitor-experience) · [Architecture](#architecture) · [CSV and Google Sheets](#csv-and-google-sheets) · [Publishing](#staff-publishing-and-operations) · [Costs](#budget-and-alternatives) · [Implementation](#implementation-sequence-and-acceptance)
-
-## Visitor experience
-
-| Route | Content and action |
-|---|---|
-| / | Organization name, one sentence about mission and region, and a persistent Donate link. A single featured story pairs a real photo with date, place, headline, one verified result and "See what happened". Follow with three selected stories, defaulting to the newest remaining events, an open need, and a link to volunteer. |
-| /events/ | Latest first, 12 per page. Cards show a small photo, date, place, title, a two-line summary and optional measured result. Add year and donation type filters as the archive grows. Use linkable filtered pages with a clear reset. |
-| /events/{slug}/ | Start with the result and main photo. Explain the need, what was given, and what happened. Add an ordered gallery with captions, dated follow-ups, approved acknowledgments and a relevant next action. Make the URL easy to share. |
-| /support/ | Separate Give money, Give equipment, Fulfil a wish and Volunteer. Explain the process, link to verified hosted checkout or an official contact, and show only current needs. |
-| /about/ | Mission, people responsible, region, official contact, available reports, registration details if applicable, privacy and photo removal contact. |
-
-Use a light background, dark text and one accent for actions. On desktop, place the feature text beside the photo. On mobile, put the headline and action near the top and stack the cards. Avoid autoplay and carousels. Preserve keyboard navigation and visible focus. Use a text-first layout when photos cannot be published. Never invent statistics or use a past donation as evidence that a need is still open.
-
-**Illustrative story only** — "The library received 24 books in June." An August update could say "The librarian recorded 61 loans in the first eight weeks." Keep those measures distinct. Do not present loans as unique readers. Link to a current book request only if one exists.
-
-## Architecture
-
-Editors maintain a private Google Sheet and Drive media folder. A publisher requests a build. Astro generates static pages and responsive images for Cloudflare Pages. The deployed files are the public snapshot. Visitors never need Google access. Edits become visible after a successful deployment.
-
-1. A TypeScript prebuild script uses a read-only Google identity shared only on the publishing spreadsheet and media folder. Keep credentials in protected build secrets, away from browser code and untrusted previews. Read tabs with Sheets values.batchGet. Normalize dates, validate with Zod, reject duplicate IDs and broken references, restrict link domains and render plain text safely.
-2. Map only explicitly public fields into Astro. Never ship raw rows, uploader details, source links, internal notes or hidden assets in HTML, JSON, search indexes, metadata or sitemaps. Fetch approved Drive images as binary files. Cache derivatives by file ID, revision and size when build caching permits. Strip GPS and other metadata, correct orientation and create responsive WebP files at up to 480, 960 and 1600 pixels using Sharp. Use content-hashed public filenames. Rebuild output from the current approved list each time.
-3. Generate static HTML with Astro and minimal CSS and JavaScript. Include image dimensions and responsive sizes, prioritize the first visible image and lazy-load gallery photos. Link to normal pages so the core site works without JavaScript. Deploy the successful output to Cloudflare Pages. Visitor requests go to the CDN with no Google API requests.
-4. Retry temporary Google failures with bounded backoff. On invalid core data or source outage, alert the maintainer and keep the previous deployment. Skip individual unavailable photos with a warning. For urgent takedowns, remove affected pages and images immediately via a clean emergency deployment, purge cached URLs, restrict old previews and verify direct links. A failed rebuild leaves previous content online. Copies downloaded by others cannot be recalled.
-
-## CSV and Google Sheets
-
-The [CSV files](../publishing/sheets/) define the initial structure for one private Google spreadsheet. Each file represents one tab. After setup, editors work only in Google Sheets. The build reads the production spreadsheet. Changes to the CSVs in Git do not overwrite live content.
-
-| Task | Tabs to use |
-|---|---|
-| Set the organization name, contact and menu | Site, Navigation |
-| Choose the lead story and order cards | Home |
-| Edit the archive and individual story layout | EventList, EventDetail |
-| Configure other pages | Support, About, Gallery, Reports |
-| Change shared counts | Metrics |
-| Record an event and its results | Events, Photos, Contributions, Updates |
-| Manage open requests and public reports | Needs, Documents |
-
-### One-time setup
-
-1. Create a restricted Google spreadsheet. Import each UTF-8 CSV with a comma separator into a new sheet. Use the exact filename without `.csv` as the tab name, including capitalization. Remove the unused blank tab. For a first pilot, fill in Site, Home, Events and Metrics before working through the remaining pages.
-2. Check all 16 headers against [schema version 2](../publishing/content-schema.json). Keep IDs and slugs as plain text. Freeze the first row and first column. Use filter views. CSV preserves values only, so configure the following rules in Sheets for all data rows.
-3. Use the schema’s `choices` for dropdowns and the unique section names in `pages` for each page’s section dropdown. Use standard TRUE/FALSE checkboxes for visible, permission_confirmed and credit_approved. Require positive whole numbers for ranks and limits, and nonnegative whole numbers for counts. Apply date and time formats as described below.
-4. Protect headers, existing IDs, approval fields, permissions, destinations and Site. Restrict production edits to trusted publishers. Collect volunteer drafts separately and copy only reviewed values. Keep consent records, private donor data and evidence outside build access.
-5. Verify Home has nine section rows and Metrics has three entries. Confirm every imported draft is hidden. Use a private test copy to check one pinned event, one automatic slot and a zero count before connecting production.
-
-### Maintaining the schema
-
-Use UTF-8 CSV with a header row, comma separators and consistent column counts. Quote fields containing commas, quotes or line breaks and double embedded quotes. Preserve empty trailing fields. Read all rows with a CSV parser. Keep empty content tables as headers only.
-
-For a schema change, update the schema, affected CSVs and this plan together. Back up the private spreadsheet, test the migration on a copy and apply only the necessary changes to production. Never reimport a template over a populated tab. Validate both sources with the same rules. A failed Google read must leave the last live site in place.
+**Existing version 2 sheets.** Add village_name and motto after public_name in Site. Copy the new Home_10 and products navigation rows without changing existing IDs. Add ProductList, ProductDetail, Products and ProductPhotos as new tabs. Extend Home section choices with products and apply category validation to Products. Review the existing Home introduction before changing it. Test on a private copy before switching the importer to version 3.
 
 ### Common rules
 
-- Match headers by name. Reject missing, extra or duplicate headers and unsupported schema versions. Ignore wholly empty rows. Every other row needs a permanent first-column ID . Require uniqueness ignoring case per tab. References use exact case. Never generate keys from row numbers.
+- Match headers by name. Reject missing, extra or duplicate headers and unsupported schema versions. Ignore wholly empty rows. Every other row needs a permanent first-column ID matching `^[A-Za-z][A-Za-z0-9_-]{0,63}$`. Require uniqueness ignoring case per tab. References use exact case. Never generate keys from row numbers.
 - An eligible record has status approved AND visible TRUE. Other statuses are draft, review and archived. Blank flags mean false. Parse only real booleans and exact TRUE/FALSE strings. Reject unknown nonempty values. Validate required content for eligible rows. Warn on incomplete drafts without publishing them. Omit inactive sections and their children. Ignore spreadsheet filtering and hidden row formatting.
 - All columns are required for eligible records unless optional below. Use typed dates displayed as YYYY-MM-DD and local times as HH:mm. Fetch unformatted serials, convert calendar days from the Sheets epoch 1899-12-30 and time fractions to minutes. Accept strictly validated ISO date strings and HH:mm as alternatives. Evaluate today once in Site.timezone. Do not use server-local midnight.
 - Use plain text with escaped output. Reject formulas and active markup. Set title and heading limits of 120 characters, summaries 280, button labels 40, alt text 250 and descriptions or body 10000. Use positive integer display_order, smaller first, then stable ID. Use spaced ranks such as 10, 20, 30. Block duplicate active ranks within a page. Other ties use ID. Never sort by physical row.
@@ -136,9 +91,11 @@ One row represents a section or individual homepage slot. block_id is stable, se
 
 | Tab | Route and binding |
 |---|---|
-| Home | / uses intro for mission, featured for the lead event and one card per additional event. metrics, updates and needs pull approved lists. action links to support. |
+| Home | / uses intro for Site village_name, motto and Home body, products for catalog highlights, featured for the lead event and one card per additional event. metrics, updates and needs pull approved lists. action links to support. |
 | EventList | /events/ uses intro, metrics and archive. Sort by descending date, descending local time (missing times last), then event_id. Years and contribution types filter the full eligible collection before pagination. |
 | EventDetail | /events/{slug}/ uses one reusable template. story gets the current Events record. photos, contributions and updates join by event_id. action supplies the shared support link. Never create a new sheet per event. |
+| ProductList | /products/ uses intro and catalog. Apply category filters before pagination. The default page size is 12. |
+| ProductDetail | /products/{slug}/ uses overview, photos and optional enquiry. Join only by product_id. Use the product name, summary and first permitted image for social previews. |
 | Support | /support/ uses intro, money, equipment, wish, volunteer and needs. Give each action clear instructions and a verified destination. The money button defaults to Site donation settings. |
 | About | /about/ uses intro, mission, team, metrics, contact, privacy and reports. Contact and privacy use Site defaults. Repeat team rows for individual approved biographies. |
 | Gallery | Optional /gallery/ uses intro and photos from eligible events in archive order then photo order. |
@@ -148,21 +105,25 @@ Use seeded section names exactly. Allow one instance per section except card and
 
 **Homepage example with fictional IDs.** Enter E017 in Home D3 (featured), E004 in D5 (first card) and leave D6 and D7 blank. Check the section column first if rows have moved. Approve and show these rows and the linked events. Reserve all eligible explicit picks first. Fill blanks with the newest remaining eligible events, featured first then cards in display order. Skip hidden or unavailable picks with a warning and fill from the same pool. Reject duplicate explicit IDs and unknown IDs. With fewer events than slots, omit unfilled slots. With no events, retain the mission and support link. Hiding a slot removes that slot. Hiding an event removes it everywhere. Neither changes the dates of other stories.
 
-For metrics, needs, updates, gallery photos and document lists, item_id can select a single corresponding record. Suppress a hidden selection. Otherwise use the list order. Leave item_id blank for all other sections including event-specific children. Home updates use the newest eligible follow-ups across events. About reports uses Documents.
+For Home products, metrics, needs, updates, gallery photos and document lists, item_id can select a single corresponding record. Suppress a hidden selection. Otherwise use the list order. Leave item_id blank for all other sections including event-specific children. Home updates use the newest eligible follow-ups across events. About reports uses Documents.
 
 ### Shared data dictionary
 
 | Tab | Required information, exceptions and behavior |
 |---|---|
-| Site | Exactly one approved main row. public_name, IANA timezone, BCP 47 locale, public email, donate_url, donate_label and privacy_url. Confirm ownership. No secrets. |
+| Site | Exactly one approved main row. public_name, village_name, motto (up to 120 characters), IANA timezone, BCP 47 locale, public email, donate_url, donate_label and privacy_url. Confirm ownership. No secrets. |
 | Navigation | link_id, area header/footer/both, display_order, label and destination_url. Sort each area independently. Persistent Donate uses Site. |
 | Metrics | metric_id, label, mode and display_order. Manual counts require nonnegative integer value, as_of and source_internal. Optional period_start must precede or equal as_of. Display period and label with count. Never treat blank as zero. |
 | Events | event_id, title, permanent unique lowercase slug with single internal hyphens, event_date, safe public_place, summary, description and internal uploaded_by. local_time optional. Optional nonnegative whole impact_value requires impact_unit and impact_source_internal together. Never publish a future activity as complete. Keep redirect history if a slug changes. |
 | Photos | photo_id, event_id, display_order, drive_file_id, alt_text and permission_confirmed TRUE. caption optional. Check file membership in the approved folder and accepted raster image type. Lowest rank is cover. Reject duplicate files within one event. Keep a text-only fallback. |
+| Products | Permanent product_id, unique lowercase hyphenated slug, name, category (farm_produce or agricultural_product), summary, description, display_order and review_by. Optional season and producer_credit. Only publish the latter with credit_approved TRUE. |
+| ProductPhotos | Same rules as Photos with product_id in place of event_id. No cross-posting to event galleries. |
 | Contributions | contribution_id, event_id, type money/equipment/wish, public_description. Optional public_credit requires credit_approved TRUE to display. Otherwise strip the name everywhere. Review description for accidental disclosures. Sort by ID. |
 | Updates | update_id, event_id, update_date between event date and today, impact_summary. Newest date first then ID. Each update adds history. |
 | Needs | need_id, title, type money/equipment/wish, description, destination_url, review_by and display_order. Optional event_id links to a public event. Hide expired needs after review_by and omit links to hidden events. Review standalone text separately. |
 | Documents | document_id, title, four-digit report_year, verified public destination_url. Check reports for sensitive information before release. |
+
+**Product visibility.** Use [the catalog selector](../src/content/products.mjs) after row validation and image processing. Require visible approved ProductList intro and catalog and ProductDetail overview. Omit listings after review_by in the village time zone. Refresh daily while listings are live. A failed build can leave stale information online. Remove inactive products from cards, routes, search, metadata, sitemap and asset output on the next successful build. Hide empty product navigation and links. Keep the village mission and nonprofit actions visible.
 
 **Counts.** To revise people reached, use Metrics row people. Enter the verified deduplicated figure in D, optional start in E, through date in F and private evidence reference in H. Keep evidence outside the spreadsheet. Check status and visibility on both the metric and the page section. Do not add overlapping attendance totals. For event_count leave value, dates and source blank. Compute the number of distinct eligible completed events at build time before pagination. To publish an independently verified historical total, switch to manual and relabel the scope. Never substitute attendance for unique people. Event-specific results belong on Events and later outcomes on Updates.
 
@@ -185,11 +146,11 @@ For metrics, needs, updates, gallery photos and document lists, item_id can sele
 ## Implementation sequence and acceptance
 
 1. **Content pilot.** Confirm public name, mission, region, time zone, official donation URL, contact and approver. Enter three real events including a photo-free story, mixed contributions and a follow-up. Validate the editorial workflow with a volunteer.
-2. **Prototype.** Build the homepage, archive, event detail, support and about templates against local fixtures. Test on a small phone, with keyboard only and with JavaScript disabled. A visitor should reach a story or donation destination in one click from home.
+2. **Prototype.** Build the homepage, archive, event detail, product list, product detail, support and about templates against local fixtures. Test on a small phone, with keyboard only and with JavaScript disabled. A visitor should reach a story or donation destination in one click from home.
 3. **Connect and test.** Implement ingestion, image processing, preview and publication. Test photo order ties, hidden parents, withdrawn credits, missing images, expired needs and failed API reads. Search generated files for private test markers. Confirm no Google calls in the browser. Verify a correction reaches production and a removed image URL stops working.
 4. **Launch.** Test on throttled mobile with a cold cache. Aim for under 500 KB initial homepage transfer, under 30 KB compressed JavaScript, largest contentful paint within 2.5 seconds and layout shift at most 0.1. Verify links, previews, sitemap, accessibility and donation handoff. Record actual publish delay. Train a backup editor and rehearse rollback without restoring withdrawn material.
 5. **Review monthly.** Check open requests, broken links, build failures, storage and mobile performance. If using analytics, measure story opens and donation handoffs separately from completed gifts. Only the payment provider can confirm receipt in this design.
 
 ### Additional release tests
 
-Use fictional fixtures outside production. Check that a blank slot before a pinned card cannot steal that card, a hidden parent suppresses every derivative and social preview, a zero manual count displays while a blank blocks approval, and changing one count updates all linked pages. Test midnight expiry, duplicate slugs, consent withdrawal, blocked checkout URLs, repeated publish requests, failed builds and corrected releases. Confirm an editor can complete the cycle without repository access. Record observed latency. No instant updates are promised.
+Use fictional fixtures outside production. Check that a blank slot before a pinned card cannot steal that card, a hidden parent suppresses every derivative and social preview, a zero manual count displays while a blank blocks approval, and changing one count updates all linked pages. Test product expiry, producer anonymity, missing imagery, disabled catalog links and midnight expiry, duplicate slugs, consent withdrawal, blocked checkout URLs, repeated publish requests, failed builds and corrected releases. Confirm an editor can complete the cycle without repository access. Record observed latency. No instant updates are promised.
