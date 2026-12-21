@@ -42,10 +42,10 @@ There is no nested template directory or `--dir` wrapper command.
 ## Content changes
 
 Production content is maintained in Google Sheets and read only at build time.
-Repository CSVs are upload-ready editorial fixtures and local fallback content;
-changing or committing them does not update a live sheet.
+Repository CSVs are upload/export templates; they are not build inputs.
+Changing or committing them does not update a live sheet.
 
-Create the spreadsheet by uploading/copying the repository CSV tabs, confirm
+Create the spreadsheet by importing/exporting the repository CSV tabs, confirm
 their headers match `publishing/content-schema.json`, and share it so the build
 can read it. Set `RCDL_SHEET_URL` to the normal Google Sheets edit URL and run
 `pnpm build`. The normal URL is enough for an “anyone with the link”/published
@@ -53,9 +53,8 @@ sheet through Google Sheets’ CSV export. `GOOGLE_API_KEY` is optional for API
 key access. Private sheets require an authorized Sheets access setup; a URL
 alone cannot authenticate them.
 
-When `RCDL_SHEET_URL` is unset, builds use `publishing/sheets/`. When it is set,
-the build does not silently fall back to repository CSVs: a sheet/read failure
-fails the build and preserves the previous deployment in normal hosting workflows.
+Repository CSV files are never read by the build. When `RCDL_SHEET_URL` is unset
+or a tab/read fails, the build fails instead of silently substituting local data.
 
 When changing a sheet contract:
 

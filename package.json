@@ -16,7 +16,7 @@
     "build": "node --env-file-if-exists=.env publishing/build-content.mjs && astro check && astro build",
     "build:only": "node --env-file-if-exists=.env publishing/build-content.mjs && astro build",
     "preview": "node --env-file-if-exists=.env publishing/build-content.mjs && astro preview",
-    "test": "node --env-file-if-exists=.env publishing/build-content.mjs && node --test",
+    "test": "node --test",
     "test:content": "node --test"
   },
   "dependencies": {

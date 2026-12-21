@@ -8,7 +8,7 @@ This proposed motto connects two parts of life in Ravi Chettu Dibba Lanka. Farme
 
 **Owner-supplied branding** — The supplied logo is [rcdl_logo.jpeg](../assets/rcdl_logo.jpeg). Confirm any additional variants before wiring them into Astro. Keep original farm and event photographs in restricted Drive storage.
 
-**Current stage** — The CSV contract and product selection logic are available. The publishing script has simulated tests only. The supplied Botly Astro application is flattened into the repository root and remains locally buildable. Its demonstration pages still contain sample content. Adapt the templates for RCDL before publishing. Google import, RCDL pages, image processing and live deployment remain pending. Repository-wide RCDL tests and Astro commands run from the root; setup is documented in the [development guide](development.md).
+**Current stage** — The upload/export CSV contract, schema and build-time Google Sheets importer are available. The supplied Astro application is flattened into the repository root. RCDL pages consume the generated spreadsheet snapshot; production Google import, image processing and live deployment still require final credentials and media setup. Repository-wide RCDL tests and Astro commands run from the root; setup is documented in the [development guide](development.md).
 
 **Next decision** — Confirm the motto and the public contact for product enquiries. Pilot one real product and one event with permission before launch. All supplied rows are hidden drafts.
 
@@ -48,7 +48,7 @@ Editors maintain a private Google Sheet and Drive media folder. A publisher requ
 
 ## CSV and Google Sheets
 
-The [CSV files](../publishing/sheets/) define the initial structure for one private Google spreadsheet. Each file represents one tab. After setup, editors work only in Google Sheets. The build reads the production spreadsheet. Changes to the CSVs in Git do not overwrite live content.
+The [CSV files](../publishing/sheets/) are upload/export templates for creating the Google spreadsheet. Each file represents one tab. After setup, editors work only in Google Sheets. The build reads the production spreadsheet URL directly and never reads repository CSV files. Changes to the CSVs in Git do not overwrite live content.
 
 | Task | Tabs to use |
 |---|---|
