@@ -1,0 +1,119 @@
+---
+/**
+ * Blog page heading with a featured post: a centred chip and title, then a
+ * wide card on a soft lavender gradient with the cover on the left and the
+ * date pill, title and excerpt on the right. The whole card is one link.
+ *
+ * Styling is Tailwind utilities only; colours and fonts read the theme tokens
+ * with a fallback. SectionMotion.tsx (a React island) rises the chip, title
+ * and card on load; reveal.ts holds the reveal classes.
+ */
+import SectionMotion from './SectionMotion';
+import { reveal } from './reveal';
+import { samplePost, type FeaturedPost } from './content';
+
+export interface Props {
+  /** Optional id on the root element. */
+  id?: string;
+  /** Heading element for the page title. */
+  headingLevel?: 'h1' | 'h2';
+  /** Small chip above the title; empty hides it. */
+  badge?: string;
+  /** Page title. */
+  title?: string;
+  /** The featured post. */
+  post?: FeaturedPost;
+  /** Extra classes on the root element (layout only). */
+  class?: string;
+}
+
+const {
+  id,
+  headingLevel = 'h1',
+  badge = 'Journal',
+  title = 'Stories & Notes',
+  post = samplePost,
+  class: className,
+} = Astro.props;
+
+const Heading = headingLevel;
+/** The post title sits one level below the page title. */
+const PostHeading = headingLevel === 'h1' ? 'h2' : 'h3';
+---
+
+<section
+  class:list={[
+    'bg-(--color-bg,#ffffff) px-5 pt-[60px] pb-[31px] text-center font-(family-name:--font-sans,ui-sans-serif,system-ui,sans-serif) text-(--color-ink,#090c1c) min-[810px]:px-6 min-[810px]:pt-[123px] min-[810px]:pb-12',
+    className,
+  ]}
+  data-section="botly-blog-featured"
+  id={id}
+>
+  {
+    badge && (
+      <p
+        class:list={[
+          'm-0 mx-auto w-fit rounded-[32px] bg-[linear-gradient(300deg,var(--color-chip-from,#eef3fc)_0%,var(--color-chip-to,#ffecf3)_100%)] px-5 py-1.5 text-[1rem] leading-[1.7rem] font-medium tracking-[-0.3px]',
+          reveal.rise,
+        ]}
+        data-enter
+        data-stagger="intro"
+      >
+        {badge}
+      </p>
+    )
+  }
+  <Heading
+    class:list={[
+      'm-0 mt-8 font-(family-name:--font-display,ui-sans-serif,system-ui,sans-serif) text-[2.25rem] leading-[2.7rem] font-medium tracking-[-2px] min-[810px]:text-[4rem] min-[810px]:leading-[4.8rem] min-[810px]:tracking-[-4px]',
+      reveal.rise,
+    ]}
+    data-enter
+    data-stagger="intro"
+  >
+    {title}
+  </Heading>
+
+  <article
+    class:list={[
+      'group relative mx-auto mt-[30px] grid max-w-(--container-site,76.5rem) gap-[30px] rounded-(--radius-card,1rem) bg-[linear-gradient(-40deg,#f8f4f2_0%,var(--color-panel-to,#f9e9fd)_100%)] p-6 text-left min-[810px]:mt-[117px] min-[810px]:grid-cols-[minmax(0,682px)_minmax(0,1fr)] min-[810px]:gap-10',
+      reveal.rise,
+    ]}
+    data-enter
+    data-stagger="intro"
+    data-item="post"
+  >
+    <div class="h-[215px] overflow-hidden rounded-xl bg-(--color-surface,#f4f5f8) min-[810px]:h-[373px]">
+      {
+        post.image && (
+          <img
+            class="size-full object-cover transition-[scale] duration-500 group-hover:scale-[1.03] motion-reduce:transition-none"
+            src={post.image}
+            alt={post.imageAlt ?? ''}
+            width="682"
+            height="373"
+            loading="eager"
+            decoding="async"
+          />
+        )
+      }
+    </div>
+    <div>
+      <p class="m-0 w-fit rounded-3xl bg-(--color-bg,#ffffff) px-4 py-1.5 text-[0.875rem] leading-[1.4875rem] font-medium tracking-[-0.3px]">
+        {post.date}
+      </p>
+      <PostHeading class="m-0 mt-3 font-(family-name:--font-display,ui-sans-serif,system-ui,sans-serif) text-[1.5rem] leading-[2.25rem] font-medium tracking-[-1px] min-[810px]:text-[2.25rem] min-[810px]:leading-[2.925rem] min-[810px]:tracking-[-1.5px]">
+        <a
+          class="rounded-sm after:absolute after:inset-0 after:rounded-(--radius-card,1rem) after:content-[''] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-(--color-accent,#4f46e5)"
+          href={post.href}
+        >
+          {post.title}
+        </a>
+      </PostHeading>
+      <p class="m-0 mt-2 text-[1rem] leading-[1.7rem] tracking-[-0.3px] text-(--color-ink-muted,#484d67) min-[810px]:mt-[7px] min-[810px]:text-[1.125rem] min-[810px]:leading-[1.9125rem]">
+        {post.excerpt}
+      </p>
+    </div>
+  </article>
+  <SectionMotion client:load />
+</section>

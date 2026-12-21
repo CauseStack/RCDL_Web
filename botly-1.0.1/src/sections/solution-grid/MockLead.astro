@@ -1,0 +1,32 @@
+---
+/**
+ * Lead mockup (338 × 207 canvas): a social post task with a thumbnail, a
+ * two-line title, a tag and a time, and a pill with avatars and a note.
+ */
+import MockFrame from './MockFrame.astro';
+import AvatarStack from './AvatarStack.astro';
+import PostThumb from './PostThumb.astro';
+import type { GridMockups } from './content';
+
+export interface Props {
+  data: GridMockups['lead'];
+  avatars?: string[];
+}
+
+const { data, avatars } = Astro.props;
+---
+
+<MockFrame width={338} height={207} class="rounded-(--radius-card,1rem) bg-white">
+  <PostThumb class="absolute top-18 left-16 size-64 rounded-[calc(var(--spacing)*12)]" />
+  <p class="absolute top-19 left-100 m-0 text-[calc(var(--spacing)*20)] leading-[1.65] font-medium">
+    {data.title.map((line) => <span class="block">{line}</span>)}
+  </p>
+  <div class="absolute top-101 left-16 flex w-306 justify-between text-(--color-ink-muted,#484d67)">
+    <span class="text-(--color-ink,#090c1c)">{data.tag}</span>
+    <span>{data.time}</span>
+  </div>
+  <div class="absolute top-143 left-16 flex h-40 w-306 items-center gap-12 rounded-full bg-[linear-gradient(90deg,#f8f0f1,#f6eafb)] px-16">
+    <AvatarStack photos={avatars} item="size-22 -ml-5 first:ml-0" />
+    <span class="text-[calc(var(--spacing)*14)] text-(--color-ink-muted,#484d67)">{data.note}</span>
+  </div>
+</MockFrame>

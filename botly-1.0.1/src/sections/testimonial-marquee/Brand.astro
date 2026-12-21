@@ -1,0 +1,86 @@
+---
+/**
+ * An invented brand mark: a small original glyph and a lowercase wordmark,
+ * in a 100×38 box at the top right of a card. Colours are fixed per glyph
+ * (brand colours, like a real logo), several read the theme tokens.
+ */
+import type { Brand } from './content';
+
+export interface Props {
+  brand: Brand;
+}
+
+const { brand } = Astro.props;
+
+/** Wordmark colour per glyph (the 'word' glyph is a coloured wordmark alone). */
+const wordColor = {
+  tiles: 'text-(--color-ink,#090c1c)',
+  dots: 'text-(--color-ink,#090c1c)',
+  word: 'text-[#f45d48]',
+  arrow: 'text-(--color-ink,#090c1c)',
+  burst: 'text-(--color-ink,#090c1c)',
+  chevron: 'text-(--color-ink,#090c1c)',
+  ring: 'text-(--color-ink,#090c1c)',
+  leaf: 'text-(--color-ink,#090c1c)',
+} as const;
+---
+
+<span class="mt-[13px] flex h-[38px] min-w-[100px] flex-none items-center justify-end gap-1.5" aria-label={brand.name} role="img">
+  {
+    brand.glyph === 'tiles' && (
+      <svg class="size-[22px] flex-none" viewBox="0 0 22 22" aria-hidden="true">
+        <rect x="1" y="1" width="9" height="9" rx="2.5" fill="#36c5f0" />
+        <rect x="12" y="1" width="9" height="9" rx="4.5" fill="#2eb67d" />
+        <rect x="1" y="12" width="9" height="9" rx="4.5" fill="#e01e5a" />
+        <rect x="12" y="12" width="9" height="9" rx="2.5" fill="#ecb22e" />
+      </svg>
+    )
+  }
+  {
+    brand.glyph === 'dots' && (
+      <svg class="size-[22px] flex-none" viewBox="0 0 22 22" fill="#f06a6a" aria-hidden="true">
+        <circle cx="11" cy="6" r="4.5" />
+        <circle cx="5" cy="15.5" r="4.5" />
+        <circle cx="17" cy="15.5" r="4.5" />
+      </svg>
+    )
+  }
+  {
+    brand.glyph === 'burst' && (
+      <svg class="size-[22px] flex-none text-(--color-accent,#4f46e5)" viewBox="0 0 22 22" fill="currentColor" aria-hidden="true">
+        <path d="M10 1h2v6.5l4.6-4.6 1.4 1.4-4.6 4.7H20v2h-6.6l4.6 4.6-1.4 1.4-4.6-4.6V21h-2v-6.5L5.4 19.1 4 17.7l4.6-4.7H2v-2h6.6L4 6.3l1.4-1.4L10 9.5z" />
+      </svg>
+    )
+  }
+  {
+    brand.glyph === 'chevron' && (
+      <svg class="size-[22px] flex-none text-(--color-accent-2,#ff8600)" viewBox="0 0 22 22" fill="currentColor" aria-hidden="true">
+        <path d="M3 4h7l9 7-9 7H3l9-7z" />
+      </svg>
+    )
+  }
+  {
+    brand.glyph === 'ring' && (
+      <svg class="size-[20px] flex-none text-(--color-accent,#4f46e5)" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+        <circle cx="10" cy="10" r="7" stroke="currentColor" stroke-width="3.5" />
+      </svg>
+    )
+  }
+  {
+    brand.glyph === 'leaf' && (
+      <svg class="size-[22px] flex-none text-[#22c55e]" viewBox="0 0 22 22" fill="currentColor" aria-hidden="true">
+        <path d="M3 19C3 9 9 3 20 2c-.5 11-6.5 17-17 17zm2.5-2.5l9-9-1-1-9 9z" />
+      </svg>
+    )
+  }
+  <span class:list={['text-[1.3125rem] leading-none font-bold tracking-[-0.04em] whitespace-nowrap', wordColor[brand.glyph]]} aria-hidden="true">
+    {brand.name}
+  </span>
+  {
+    brand.glyph === 'arrow' && (
+      <svg class="h-[14px] w-[18px] flex-none text-(--color-ink,#090c1c)" viewBox="0 0 18 14" fill="none" aria-hidden="true">
+        <path d="M1 7h14M10 2l5 5-5 5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    )
+  }
+</span>

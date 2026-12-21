@@ -1,0 +1,27 @@
+---
+/**
+ * Every page: the shell (BaseLayout), the header, the page sections (slot),
+ * the "Join Botly" call to action and the footer. Header and footer content
+ * come from src/data/site.ts, the call to action from src/content/shared.ts.
+ * Pass `cta={false}` to leave the call to action out.
+ */
+import BaseLayout from './BaseLayout.astro';
+import type { Props as BaseProps } from './BaseLayout.astro';
+import SiteHeader from '../sections/site-header/SiteHeader.astro';
+import CtaDashboard from '../sections/cta-dashboard/CtaDashboard.astro';
+import SiteFooter from '../sections/site-footer/SiteFooter.astro';
+import { footer, header, site } from '../data/site';
+
+export interface Props extends BaseProps {
+  cta?: boolean;
+}
+
+const { cta = true, ...seo } = Astro.props;
+---
+
+<BaseLayout {...seo}>
+  <SiteHeader slot="header" brand={site.name} {...header} />
+  <slot />
+  {cta && <CtaDashboard />}
+  <SiteFooter slot="footer" brand={site.name} homeHref={header.homeHref} {...footer} />
+</BaseLayout>

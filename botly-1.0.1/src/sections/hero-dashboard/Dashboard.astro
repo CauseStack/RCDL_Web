@@ -1,0 +1,149 @@
+---
+/**
+ * Dashboard mockup, built in markup at the product's real density: an ad-spend
+ * bar chart and a revenue line chart on the left; a campaign summary panel on
+ * the right with three stat cards, an engaged-users gauge, a channel revenue
+ * list and a campaign board (clipped by the panel bottom).
+ *
+ * Scaling: the mockup is drawn on a 1224 × 704 canvas. The root is a size
+ * container, and the canvas sets Tailwind's --spacing to one canvas pixel
+ * (100cqw / 1224), so `w-391`, `p-24`, `top-96` … are canvas pixels and the
+ * whole mockup scales with its width like an image (393px wide on a phone).
+ * Font sizes and radii use calc(var(--spacing) * n) for the same reason.
+ */
+import AppGlyph from './AppGlyph.astro';
+import AvatarStack from './AvatarStack.astro';
+import BarChart from './BarChart.astro';
+import LineChart from './LineChart.astro';
+import { uid } from './chart';
+import type { DashboardData } from './dashboard-data';
+
+export interface Props {
+  data: DashboardData;
+  /** Avatar photo URLs for the campaign board (three per card, reused in order). */
+  avatars?: string[];
+  class?: string;
+}
+
+const { data, avatars = [], class: className } = Astro.props;
+
+/** Gauge geometry in canvas pixels: outer radius 140, stroke 28. */
+const GAUGE_R = 126;
+const GAUGE_STROKE = 28;
+const gaugeEnd = Math.PI * (1 - data.users.share);
+const gaugeX = 140 + GAUGE_R * Math.cos(gaugeEnd);
+const gaugeY = 140 - GAUGE_R * Math.sin(gaugeEnd);
+const gaugeId = uid('gauge');
+
+const card = 'rounded-[calc(var(--spacing)*20)] bg-(--color-surface-2,#f8f9fb)';
+const inner = 'rounded-[calc(var(--spacing)*16)] bg-white';
+const cardTitle = 'm-0 text-[calc(var(--spacing)*20)] leading-[1.4] font-semibold tracking-[-0.01em] text-(--color-ink,#090c1c)';
+const boxTitle = 'm-0 text-[calc(var(--spacing)*18)] leading-[1.4] font-medium text-(--color-ink,#090c1c)';
+const caption = 'm-0 text-[calc(var(--spacing)*16)] leading-[1.4] text-(--color-ink-soft,#7c8094)';
+const small = 'text-[calc(var(--spacing)*14)] leading-[1.4]';
+---
+
+<div class:list={['@container relative aspect-[1224/704] w-full', className]} aria-hidden="true">
+  <div
+    class="absolute inset-0 text-left font-(family-name:--font-sans,ui-sans-serif,system-ui,sans-serif) text-[calc(var(--spacing)*16)] leading-[1.4] tracking-normal text-(--color-ink,#090c1c) [--spacing:calc(100cqw/1224)]"
+  >
+    <!-- Left column: ad spend bars and revenue line -->
+    <div class:list={['absolute top-0 left-0 h-334 w-391 px-24 pt-37', card]}>
+      <p class={cardTitle}>{data.spend.title}</p>
+      <p class:list={[caption, 'mt-4']}>{data.spend.text}</p>
+      <BarChart bars={data.spend.bars} highlight={data.spend.highlight} class="absolute bottom-33 left-10 h-200 w-372 grid-cols-6" />
+    </div>
+    <div class:list={['absolute top-357 left-0 h-346 w-391 px-24 pt-35', card]}>
+      <p class={cardTitle}>{data.trend.title}</p>
+      <p class:list={[caption, 'mt-4']}>{data.trend.text}</p>
+      <LineChart months={data.trend.months} width={391} height={168} plotHeight={132} inset={34} class="absolute top-138 left-0 w-391" />
+    </div>
+
+    <!-- Right panel: campaign summary -->
+    <div class:list={['absolute top-0 left-416 h-704 w-808 overflow-hidden', card]}>
+      <p class:list={[cardTitle, 'h-71 px-32 pt-21']}>{data.overview}</p>
+      <div class="h-px w-full bg-(--color-line,#eaedf0)"></div>
+
+      <dl class="absolute top-96 left-32 m-0 grid h-123 w-737 grid-cols-3 gap-17">
+        {
+          data.stats.map((stat) => (
+            <div class:list={['flex flex-col px-24 pt-18', inner]} data-item="stat">
+              <dt class:list={[small, 'text-(--color-ink,#090c1c)']}>{stat.label}</dt>
+              <dd class="m-0 mt-6 text-[calc(var(--spacing)*24)] leading-[1.4] font-medium tracking-[-0.02em]">{stat.value}</dd>
+              <dd class:list={[small, 'm-0 mt-8 text-(--color-ink-soft,#7c8094)']}>{stat.note}</dd>
+            </div>
+          ))
+        }
+      </dl>
+
+      <div class:list={['absolute top-236 left-32 h-287 w-359 pt-23 pr-20 pl-24', inner]}>
+        <div class="flex items-baseline justify-between">
+          <p class={boxTitle}>{data.users.title}</p>
+          <span class:list={[small, 'text-(--color-ink-muted,#484d67)']}>{data.users.link}</span>
+        </div>
+        <svg class="absolute top-85 left-40 w-280" viewBox="0 0 280 154">
+          <defs>
+            <linearGradient id={gaugeId} x1="0" y1="1" x2="0.6" y2="0">
+              <stop offset="0" stop-color="#eba9f8" />
+              <stop offset="0.6" stop-color="var(--color-pink,#f2a5d9)" />
+              <stop offset="1" stop-color="#fdbca4" />
+            </linearGradient>
+          </defs>
+          <path d={`M14 140 A${GAUGE_R} ${GAUGE_R} 0 0 1 266 140`} fill="none" stroke="#f2f3f7" stroke-width={GAUGE_STROKE} stroke-linecap="round" />
+          <path
+            d={`M14 140 A${GAUGE_R} ${GAUGE_R} 0 0 1 ${gaugeX.toFixed(1)} ${gaugeY.toFixed(1)}`}
+            fill="none"
+            stroke={`url(#${gaugeId})`}
+            stroke-width={GAUGE_STROKE}
+            stroke-linecap="round"
+          />
+        </svg>
+        <p class="absolute top-156 left-0 m-0 w-full text-center text-(--color-ink-muted,#484d67)">{data.users.label}</p>
+        <p class="absolute top-189 left-0 m-0 w-full text-center text-[calc(var(--spacing)*44)] leading-[1.1] font-medium tracking-[-0.04em]">
+          {data.users.value}
+        </p>
+      </div>
+
+      <div class:list={['absolute top-236 left-411 h-287 w-358 px-24 pt-23', inner]}>
+        <div class="flex items-baseline justify-between">
+          <p class={boxTitle}>{data.channels.title}</p>
+          <span class:list={[small, 'text-(--color-ink-muted,#484d67)']}>{data.channels.link}</span>
+        </div>
+        <ul class="m-0 mt-10 list-none divide-y divide-(--color-line,#eaedf0) p-0">
+          {
+            data.channels.items.map((item) => (
+              <li class="flex items-center gap-16 py-13" data-item="channel">
+                <span class="grid size-48 shrink-0 place-items-center rounded-full bg-[#eef5fe]">
+                  <AppGlyph name={item.app} class="size-28" />
+                </span>
+                <span class="flex min-w-0 flex-1 flex-col">
+                  <span class="font-medium">{item.name}</span>
+                  <span class:list={[small, 'text-(--color-ink-soft,#7c8094)']}>{item.dates}</span>
+                </span>
+                <span class="font-medium">{item.amount}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <div class:list={['absolute top-542 left-32 h-200 w-737 px-24 pt-23', inner]}>
+        <p class={boxTitle}>{data.campaigns.title}</p>
+        <ul class="m-0 mt-24 grid w-695 list-none grid-cols-3 gap-37 p-0">
+          {
+            data.campaigns.columns.map((column, i) => (
+              <li data-item="campaign">
+                <span class:list={[small, 'block text-(--color-ink-soft,#7c8094)']}>{column.label}</span>
+                <span class="mt-15 flex h-75 items-start gap-9 rounded-[calc(var(--spacing)*12)] bg-(--color-surface-2,#f8f9fb) pt-17 pr-19 pl-17">
+                  <AppGlyph name={column.task.app} class="size-20 shrink-0" />
+                  <span class="flex-1 leading-[1.25] text-(--color-ink-muted,#484d67)">{column.task.name}</span>
+                  <AvatarStack photos={avatars.slice(i * 3, i * 3 + 3).length ? avatars.slice(i * 3, i * 3 + 3) : avatars} item="size-24 -ml-6 first:ml-0" />
+                </span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>

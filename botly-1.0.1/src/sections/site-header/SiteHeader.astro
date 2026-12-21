@@ -1,0 +1,111 @@
+---
+/**
+ * Site header: the Botly logo on the left, the "All Pages" menu and three
+ * links centred, a dark gradient pill button on the right. It sits in the page
+ * flow (not sticky, like the source). Below 1024px the links make way for a
+ * burger that opens a drawer from the right (the button stays beside the
+ * burger from 810px up and moves into the drawer below that).
+ *
+ * Styling is Tailwind utilities only; colours and fonts read the theme tokens
+ * with a fallback.
+ * - PagesMenu.tsx (React island): the "All Pages" trigger and its morphing dark panel.
+ * - MobileMenu.tsx (React island): the burger and the right-hand drawer.
+ * Logo.astro draws the mark; content.ts holds the types and sample links.
+ */
+import Logo from './Logo.astro';
+import MobileMenu from './MobileMenu';
+import PagesMenu from './PagesMenu';
+import { defaultCta, defaultLinks, defaultMenu, type Link, type PagesMenu as Menu } from './content';
+
+export interface Props {
+  /** Optional id on the root element. */
+  id?: string;
+  /** Brand name next to the logo mark. */
+  brand?: string;
+  /** Where the logo links to. */
+  homeHref?: string;
+  /** The "All Pages" menu: its label and up to three columns of links. */
+  menu?: Menu;
+  /** Plain links next to the menu. */
+  links?: Link[];
+  /** The dark pill button; null hides it. */
+  cta?: Link | null;
+  /** Extra classes on the root element (layout only). */
+  class?: string;
+}
+
+const {
+  id,
+  brand = 'Botly',
+  homeHref = '/',
+  menu = defaultMenu,
+  links = defaultLinks,
+  cta = defaultCta,
+  class: className,
+} = Astro.props;
+
+const uid = id ?? 'botly-hd';
+const focusRing = 'focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-(--color-accent,#4f46e5)';
+---
+
+<header
+  class:list={[
+    'relative z-50 bg-(--color-bg,#ffffff) font-(family-name:--font-sans,ui-sans-serif,system-ui,sans-serif) text-(--color-ink,#090c1c)',
+    className,
+  ]}
+  data-section="botly-site-header"
+  id={id}
+>
+  <!-- The row is its own stacking context: the drawer (-z-1 inside it) slides under the logo and burger. -->
+  <div
+    class="relative z-0 mx-auto mt-[18px] grid h-[72px] max-w-[1284px] pt-1.5 grid-cols-[1fr_auto_1fr] items-center px-[30px] max-[1023.98px]:mt-2.5 max-[1023.98px]:pt-0 max-[1023.98px]:flex max-[1023.98px]:h-[84px] max-[809.98px]:mt-0 max-[809.98px]:h-20 max-[809.98px]:px-5"
+  >
+    <a class:list={['justify-self-start no-underline max-[1023.98px]:mr-auto', focusRing]} href={homeHref} aria-label={`${brand} home`}>
+      <Logo brand={brand} size={36} />
+    </a>
+    <nav class="relative max-[1023.98px]:hidden" aria-label="Main">
+      <ul class="m-0 flex list-none items-center gap-[27px] p-0 min-[1200px]:gap-8" role="list">
+        <li>
+          <PagesMenu client:load menuId={`${uid}-pages`} menu={menu} />
+        </li>
+        {
+          links.map((link) => (
+            <li>
+              <a
+                class:list={[
+                  'text-base leading-[1.7] tracking-[-0.3px] text-(--color-ink,#090c1c) no-underline transition-colors duration-200 hover:text-(--color-accent,#4f46e5)',
+                  focusRing,
+                ]}
+                href={link.href}
+              >
+                {link.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+    <div class="flex items-center justify-self-end gap-[25px]">
+      {
+        cta && (
+          <a
+            class:list={[
+              'group/cta inline-flex h-[54px] items-center overflow-hidden rounded-[28px] bg-[linear-gradient(180deg,var(--color-btn-from,#4c5064)_0%,var(--color-btn-to,#07080e)_100%)] px-8 text-base leading-[1.7] font-medium tracking-[-0.3px] whitespace-nowrap text-white no-underline max-[809.98px]:hidden',
+              focusRing,
+            ]}
+            href={cta.href}
+          >
+            <!-- Text roll: the label slides up and an identical copy follows it in on hover (as on the source). -->
+            <span class="grid h-[1.7em] overflow-hidden">
+              <span class="transition-transform duration-[450ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/cta:-translate-y-full motion-reduce:transition-none">{cta.label}</span>
+              <span class="transition-transform duration-[450ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/cta:-translate-y-full motion-reduce:transition-none" aria-hidden="true">{cta.label}</span>
+            </span>
+          </a>
+        )
+      }
+      <div class="lg:hidden">
+        <MobileMenu client:load drawerId={`${uid}-drawer`} menu={menu} links={links} cta={cta} />
+      </div>
+    </div>
+  </div>
+</header>

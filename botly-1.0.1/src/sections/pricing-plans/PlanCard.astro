@@ -1,0 +1,87 @@
+---
+/**
+ * One plan card: name, text, monthly and yearly price (the root's
+ * `data-billing` picks one), unit line, dark trial button, then the
+ * included features with check icons. `featured` swaps the grey card for the
+ * lavender gradient.
+ */
+import type { BillingLabels, Plan } from './content';
+import { reveal } from './reveal';
+
+export interface Props {
+  plan: Plan;
+  featuresLabel: string;
+  billing: BillingLabels;
+}
+
+const { plan, featuresLabel, billing } = Astro.props;
+
+/** Card fills: grey surface, or the soft peach-to-lavender gradient for the featured plan. */
+const fills = {
+  plain: 'bg-(--color-surface,#f4f5f8)',
+  featured: 'bg-[linear-gradient(108.69deg,#f8f4f2_0%,var(--color-panel-to,#f9e9fd)_100%)]',
+} as const;
+
+/** Shown only in one billing mode (the section root is `group/plans`). */
+const only = {
+  monthly: 'group-data-[billing=yearly]/plans:hidden',
+  yearly: 'hidden group-data-[billing=yearly]/plans:inline-flex',
+} as const;
+
+const pill =
+  'h-7 items-center rounded-[24px] bg-(--color-accent-2,#ff8600) px-3 text-[0.875rem] leading-[1.7] font-medium text-(--color-accent-ink,#ffffff)';
+---
+
+<li
+  class:list={['flex flex-col rounded-(--radius-card,1rem) px-6 pt-8 pb-8', fills[plan.featured ? 'featured' : 'plain'], reveal.rise]}
+  data-item="plan"
+  data-enter
+  data-stagger="plans"
+>
+  <h3 class="m-0 text-[1.125rem] leading-[1.7] font-medium text-(--color-ink,#090c1c)">{plan.name}</h3>
+  <p class="mt-2 mb-0 text-[1rem] leading-[1.7] text-(--color-ink-muted,#484d67)">{plan.text}</p>
+
+  <p class="mt-6 mb-0 flex items-center gap-2">
+    {
+      (['monthly', 'yearly'] as const).map((mode) => (
+        <span class:list={['items-center gap-2', mode === 'monthly' ? 'inline-flex' : '', only[mode]]}>
+          <span class="font-(family-name:--font-display,ui-sans-serif,system-ui,sans-serif) text-[2.25rem] leading-[1.3] font-medium tracking-[-1.5px] text-(--color-ink,#090c1c)">
+            {plan[mode].amount}
+          </span>
+          {plan[mode].discount && <span class:list={['inline-flex', pill]}>{plan[mode].discount}</span>}
+        </span>
+      ))
+    }
+  </p>
+  <p class="mt-[5px] mb-0 text-[0.875rem] leading-[1.7] text-(--color-ink,#090c1c)">
+    {billing.unit}<span class={only.monthly}>{billing.monthlyPeriod}</span><span class={only.yearly}>{billing.yearlyPeriod}</span>
+  </p>
+
+  <a
+    class="group/btn relative mt-10 flex h-[3.375rem] items-center justify-center overflow-hidden rounded-[28px] bg-[linear-gradient(var(--color-btn-from,#4c5064)_0%,var(--color-btn-to,#07080e)_100%)] text-[1rem] leading-[1.7] font-medium text-(--color-accent-ink,#ffffff) no-underline before:absolute before:inset-0 before:bg-[color-mix(in_srgb,var(--color-btn-from,#4c5064)_70%,var(--color-btn-to,#07080e))] before:opacity-0 before:[transition:opacity_0.4s_ease] before:content-[''] hover:before:opacity-100 focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-(--color-accent,#4f46e5) motion-reduce:before:transition-none"
+    href={plan.cta.href}
+  >
+    <!-- The label rolls up on hover: a second copy (aria-hidden) slides in from below. -->
+    <span class="relative block h-[1.7em] overflow-hidden">
+      <span class="block [transition:translate_0.4s_cubic-bezier(0.22,1,0.36,1)] group-hover/btn:-translate-y-1/2 motion-reduce:transition-none">
+        <span class="block">{plan.cta.label}</span>
+        <span class="block" aria-hidden="true">{plan.cta.label}</span>
+      </span>
+    </span>
+  </a>
+
+  <p class="mt-10 mb-0 text-[1.125rem] leading-[1.7] font-medium text-(--color-ink,#090c1c)">{featuresLabel}</p>
+  <ul class="m-0 mt-4 grid list-none gap-3 p-0" role="list">
+    {
+      plan.features.map((feature) => (
+        <li class="flex gap-3 text-[1rem] leading-[1.7] text-(--color-ink-muted,#484d67)">
+          <svg class="mt-[3px] size-5 flex-none text-(--color-ink,#090c1c)" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <circle cx="10" cy="10" r="8.25" stroke="currentColor" stroke-width="1.25" />
+            <path d="M6.75 10.25l2.25 2.25 4.25-4.5" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          {feature}
+        </li>
+      ))
+    }
+  </ul>
+</li>

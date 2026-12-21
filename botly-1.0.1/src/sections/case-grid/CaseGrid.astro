@@ -1,0 +1,48 @@
+---
+/**
+ * Case-study grid: cards in three columns (two on tablets, one on phones),
+ * each with square artwork, a two-line title and a short excerpt. Sits under
+ * a page title, so it has no heading of its own.
+ *
+ * Styling is Tailwind utilities only; colours and fonts read the theme tokens
+ * with a fallback. SectionMotion.tsx (a React island) fades the cards up row
+ * by row as they scroll into view; reveal.ts holds the reveal classes.
+ */
+import SectionMotion from './SectionMotion';
+import CaseCardItem from './CaseCard.astro';
+import { sampleCases, type CaseCard } from './content';
+
+export interface Props {
+  /** Optional id on the root element. */
+  id?: string;
+  /** Heading element for the card titles. */
+  headingLevel?: 'h2' | 'h3';
+  /** Case studies, in order. */
+  cases?: CaseCard[];
+  /** Extra classes on the root element (layout only). */
+  class?: string;
+}
+
+const { id, headingLevel = 'h2', cases = sampleCases, class: className } = Astro.props;
+
+/** Cards per row on desktop; each row reveals as one staggered group. */
+const COLUMNS = 3;
+---
+
+<section
+  class:list={[
+    'bg-(--color-bg,#ffffff) px-5 pb-16 font-(family-name:--font-sans,ui-sans-serif,system-ui,sans-serif) text-(--color-ink,#090c1c) min-[810px]:px-6',
+    className,
+  ]}
+  data-section="botly-case-grid"
+  id={id}
+>
+  <ul class="m-0 mx-auto grid max-w-(--container-site,76.5rem) list-none items-start gap-6 p-0 min-[810px]:grid-cols-2 min-[1200px]:grid-cols-3">
+    {
+      cases.map((item, index) => (
+        <CaseCardItem item={item} headingLevel={headingLevel} stagger={`row-${Math.floor(index / COLUMNS)}`} />
+      ))
+    }
+  </ul>
+  <SectionMotion client:idle />
+</section>

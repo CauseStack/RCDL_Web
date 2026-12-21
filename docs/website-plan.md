@@ -6,9 +6,9 @@ This proposed motto connects two parts of life in Ravi Chettu Dibba Lanka. Farme
 
 **Homepage introduction** — Show the village name above the motto, followed by “Meet our farmers, explore local products and see how donations support village projects.” Offer “Our work” and “Village products” alongside a separate Donate action. Editors can change the village name and motto in Site and the introduction in Home. Keep RCDL as the working organization name until confirmed.
 
-**Owner-supplied branding** — The owner will add the official logos to the repository. Use a text heading until those files arrive. Confirm the correct variants before wiring them into Astro. Keep original farm and event photographs in restricted Drive storage.
+**Owner-supplied branding** — The supplied logo is [rcdl_logo.jpeg](../assets/rcdl_logo.jpeg). Confirm any additional variants before wiring them into Astro. Keep original farm and event photographs in restricted Drive storage.
 
-**Current stage** — The CSV contract and product selection logic are available. The publishing script has simulated tests only. Google import, Astro pages, image processing and live deployment remain pending.
+**Current stage** — The CSV contract and product selection logic are available. The publishing script has simulated tests only. The supplied [Botly Astro template](../botly-1.0.1/) builds locally with its own pnpm lockfile. Its 23 demonstration pages still contain sample content. Adapt the templates for RCDL before publishing. Google import, RCDL pages, image processing and live deployment remain pending.
 
 **Next decision** — Confirm the motto and the public contact for product enquiries. Pilot one real product and one event with permission before launch. All supplied rows are hidden drafts.
 

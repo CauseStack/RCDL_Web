@@ -1,0 +1,141 @@
+---
+/**
+ * Case-study hero: a soft pastel panel with a white chip, a centred two-line
+ * title, a short intro and two buttons (dark and white), and wide cover art
+ * that overlaps the bottom of the panel.
+ *
+ * Styling is Tailwind utilities only; colours and fonts read the theme tokens
+ * with a fallback. SectionMotion.tsx (a React island) rises the copy and
+ * buttons on load and settles the tilted cover (tilt.ts); reveal.ts holds the
+ * reveal classes.
+ */
+import SectionMotion from './SectionMotion';
+import { reveal } from './reveal';
+import { tilt } from './tilt';
+import { samplePrimary, sampleSecondary, type HeroLink } from './content';
+
+export interface Props {
+  /** Optional id on the root element. */
+  id?: string;
+  /** Heading element for the title. */
+  headingLevel?: 'h1' | 'h2';
+  /** Small chip above the title; empty hides it. */
+  badge?: string;
+  /** Title, one item per desktop line. */
+  title?: string[];
+  /** Intro under the title; empty hides it. */
+  text?: string;
+  /** Dark button; null hides it. */
+  primary?: HeroLink | null;
+  /** White button; null hides it. */
+  secondary?: HeroLink | null;
+  /** Cover art URL; without it a neutral tinted slot keeps the layout. */
+  image?: string;
+  imageAlt?: string;
+  /** Extra classes on the root element (layout only). */
+  class?: string;
+}
+
+const {
+  id,
+  headingLevel = 'h1',
+  badge = 'Customer Story',
+  title = ['How a Ten-Person Team', 'Automated Its Follow-Ups'],
+  text = 'A short story about lead capture, steady nurturing and clearer reports.',
+  primary = samplePrimary,
+  secondary = sampleSecondary,
+  image,
+  imageAlt = '',
+  class: className,
+} = Astro.props;
+
+const Heading = headingLevel;
+
+/** Shared button shape: 54px pill, 16px medium label. */
+const button =
+  'inline-flex h-[54px] items-center rounded-[28px] px-8 text-[1rem] leading-[1.7rem] font-medium tracking-[-0.3px] transition-[background-color,filter] duration-200 focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-(--color-accent,#4f46e5) motion-reduce:transition-none';
+---
+
+<section
+  class:list={[
+    'relative bg-(--color-bg,#ffffff) px-5 pt-[60px] pb-[30px] text-center font-(family-name:--font-sans,ui-sans-serif,system-ui,sans-serif) text-(--color-ink,#090c1c) min-[810px]:pt-[117px] min-[810px]:pb-[90px]',
+    className,
+  ]}
+  data-section="botly-case-hero"
+  id={id}
+>
+  <!-- Pastel panel; on desktop it ends partway down the cover art. -->
+  <div
+    class="absolute inset-x-2 top-[30px] bottom-0 rounded-[30px] bg-[linear-gradient(-47deg,var(--color-panel-from,#fdece6)_0%,var(--color-panel-to,#f9e9fd)_100%)] min-[810px]:inset-x-5 min-[810px]:bottom-[291px] min-[810px]:rounded-(--radius-panel,6rem)"
+    aria-hidden="true"
+  >
+  </div>
+
+  <div class="relative">
+    {
+      badge && (
+        <p
+          class:list={['m-0 mx-auto w-fit rounded-[32px] bg-(--color-bg,#ffffff) px-5 py-1.5 text-[1rem] leading-[1.7rem] font-medium tracking-[-0.3px]', reveal.rise]}
+          data-enter
+          data-stagger="intro"
+        >
+          {badge}
+        </p>
+      )
+    }
+    <Heading
+      class:list={[
+        'm-0 mx-auto mt-8 max-w-[62.75rem] font-(family-name:--font-display,ui-sans-serif,system-ui,sans-serif) text-[2.25rem] leading-[2.7rem] font-medium tracking-[-2px] min-[810px]:text-[4rem] min-[810px]:leading-[4.8rem] min-[810px]:tracking-[-4px]',
+        reveal.rise,
+      ]}
+      data-enter
+      data-stagger="intro"
+    >
+      {title.map((line, index) => <span class="min-[810px]:block">{index > 0 ? ' ' : ''}{line}</span>)}
+    </Heading>
+    {
+      text && (
+        <p
+          class:list={['m-0 mx-auto mt-[15px] max-w-[37.625rem] text-[1.25rem] leading-[2.125rem] tracking-[-0.3px] text-(--color-ink-muted,#484d67)', reveal.rise]}
+          data-enter
+          data-stagger="intro"
+        >
+          {text}
+        </p>
+      )
+    }
+    {
+      (primary || secondary) && (
+        <div
+          class:list={['mt-[30px] flex flex-col items-center justify-center gap-4 min-[810px]:flex-row', reveal.rise]}
+          data-enter
+          data-stagger="intro"
+        >
+          {primary && (
+            <a
+              class:list={[button, 'bg-[linear-gradient(180deg,var(--color-btn-from,#4c5064)_0%,var(--color-btn-to,#07080e)_100%)] text-(--color-accent-ink,#ffffff) hover:brightness-125']}
+              href={primary.href}
+            >
+              {primary.label}
+            </a>
+          )}
+          {secondary && (
+            <a class:list={[button, 'bg-(--color-bg,#ffffff) hover:bg-(--color-surface,#f4f5f8)']} href={secondary.href}>
+              {secondary.label}
+            </a>
+          )}
+        </div>
+      )
+    }
+    <div
+      class:list={[
+        'mx-auto mt-[60px] h-[189px] max-w-[63.5rem] overflow-hidden rounded-[20px] bg-(--color-surface,#f4f5f8) min-[810px]:mt-[117px] min-[810px]:h-[550px]',
+        tilt,
+      ]}
+      data-enter
+    >
+      {image && <img class="size-full object-cover" src={image} alt={imageAlt} width="1016" height="550" loading="eager" decoding="async" />}
+    </div>
+  </div>
+  <SectionMotion client:load />
+</section>

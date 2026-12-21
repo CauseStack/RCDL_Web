@@ -1,0 +1,36 @@
+---
+/**
+ * Bar chart: rounded pastel bars with month labels; the highlighted bar is a
+ * stronger peach-to-lilac gradient. A bar's height is its value in mockup
+ * pixels (set through the --bar custom property).
+ */
+import type { Bar } from './dashboard-data';
+
+export interface Props {
+  bars: Bar[];
+  /** Index of the highlighted bar. */
+  highlight: number;
+  class?: string;
+}
+
+const { bars, highlight, class: className } = Astro.props;
+---
+
+<ul class:list={['m-0 grid list-none grid-flow-col p-0', className]}>
+  {
+    bars.map((bar, i) => (
+      <li class="flex flex-col items-center justify-end gap-9" data-item="bar">
+        <span
+          class:list={[
+            'block h-(--bar) w-34 rounded-[calc(var(--spacing)*8)]',
+            i === highlight
+              ? 'bg-[linear-gradient(200deg,#fdbca4,var(--color-pink,#f2a5d9)_55%,#eba9f8)]'
+              : 'bg-[linear-gradient(200deg,var(--color-panel-from,#fdece6),var(--color-panel-to,#f9e9fd))]',
+          ]}
+          style={{ '--bar': `calc(var(--spacing) * ${bar.value})` }}
+        />
+        <span class="text-[calc(var(--spacing)*16)] leading-[1.25] text-(--color-ink-muted,#484d67)">{bar.label}</span>
+      </li>
+    ))
+  }
+</ul>

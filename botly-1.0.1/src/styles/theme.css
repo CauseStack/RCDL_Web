@@ -1,0 +1,42 @@
+/*
+ * Botly theme tokens (Tailwind v4, `@theme static`).
+ *
+ * How to customise: change the values below, keep the names. `@theme static`
+ * emits each token as a Tailwind utility (bg-panel-from, text-ink, rounded-card,
+ * font-display, ...) and as a :root custom property. Every section reads the
+ * same custom properties with its default as a fallback, e.g.
+ * `text-(--color-ink,#090c1c)`, so a section installed on its own still renders,
+ * and follows your site when your project defines the same names.
+ */
+@theme static {
+  /* Page and text */
+  --color-bg: #ffffff;
+  --color-ink: #090c1c;          /* headings, labels */
+  --color-ink-muted: #484d67;    /* body copy */
+  --color-ink-soft: #7c8094;     /* captions inside the mockups */
+  /* Surfaces (separated by tone, never by borders or shadows) */
+  --color-surface: #f4f5f8;      /* cards on white: rgba(241,242,246,.5) flattened */
+  --color-surface-2: #f8f9fb;    /* lighter cards (blog, testimonial) */
+  --color-line: #eaedf0;         /* row dividers and form-field borders only */
+  /* Soft pastel panels (hero, problem, CTA, footer) */
+  --color-panel-from: #fdece6;
+  --color-panel-to: #f9e9fd;
+  --color-chip-from: #eef3fc;
+  --color-chip-to: #ffecf3;
+  /* Brand */
+  --color-accent: #4f46e5;       /* logo mark, toggle, links in mockups */
+  --color-accent-ink: #ffffff;
+  --color-accent-2: #ff8600;     /* discount pills */
+  --color-pink: #f2a5d9;         /* bar-chart highlight */
+  --color-btn-from: #4c5064;     /* dark button gradient */
+  --color-btn-to: #07080e;
+  /* Type */
+  --font-display: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  /* Shape */
+  --radius-card: 1rem;           /* 16px cards */
+  --radius-panel: 6rem;          /* 96px pastel panels */
+  --radius-pill: 999px;
+  --container-site: 76.5rem;     /* 1224px content width */
+}

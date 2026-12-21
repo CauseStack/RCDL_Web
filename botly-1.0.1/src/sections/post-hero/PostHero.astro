@@ -1,0 +1,108 @@
+---
+/**
+ * Article hero: a soft pastel panel with the publish date, a centred
+ * two-line title and the author, and a wide cover image that overlaps the
+ * bottom of the panel.
+ *
+ * Styling is Tailwind utilities only; colours and fonts read the theme tokens
+ * with a fallback. SectionMotion.tsx (a React island) rises the date, title
+ * and author on load and settles the tilted cover (tilt.ts); reveal.ts holds
+ * the reveal classes.
+ */
+import SectionMotion from './SectionMotion';
+import { reveal } from './reveal';
+import { tilt } from './tilt';
+import { sampleAuthor, type Author } from './content';
+
+export interface Props {
+  /** Optional id on the root element. */
+  id?: string;
+  /** Heading element for the title. */
+  headingLevel?: 'h1' | 'h2';
+  /** Label before the date pill; empty hides it. */
+  dateLabel?: string;
+  /** Publish date as shown, e.g. "19 Dec, 2023". */
+  date?: string;
+  /** Title, one item per desktop line. */
+  title?: string[];
+  /** Author chip under the title; null hides it. */
+  author?: Author | null;
+  /** Cover image URL; without it a neutral tinted slot keeps the layout. */
+  image?: string;
+  imageAlt?: string;
+  /** Extra classes on the root element (layout only). */
+  class?: string;
+}
+
+const {
+  id,
+  headingLevel = 'h1',
+  dateLabel = 'Published',
+  date = '12 Mar, 2024',
+  title = ['A Calm Guide to Planning', 'Your Next Campaign'],
+  author = sampleAuthor,
+  image,
+  imageAlt = '',
+  class: className,
+} = Astro.props;
+
+const Heading = headingLevel;
+---
+
+<section
+  class:list={[
+    'relative bg-(--color-bg,#ffffff) px-5 pt-[60px] pb-[41px] text-center font-(family-name:--font-sans,ui-sans-serif,system-ui,sans-serif) text-(--color-ink,#090c1c) min-[810px]:pt-[117px] min-[810px]:pb-14',
+    className,
+  ]}
+  data-section="botly-post-hero"
+  id={id}
+>
+  <!-- Pastel panel; it ends partway down the cover image. -->
+  <div
+    class="absolute inset-x-2 top-[30px] bottom-[93px] rounded-[30px] bg-[linear-gradient(-47deg,var(--color-panel-from,#fdece6)_0%,var(--color-panel-to,#f9e9fd)_100%)] min-[810px]:inset-x-5 min-[810px]:bottom-[261px] min-[810px]:rounded-(--radius-panel,6rem)"
+    aria-hidden="true"
+  >
+  </div>
+
+  <div class="relative">
+    <p class:list={['m-0 flex items-center justify-center gap-2 text-[0.875rem] leading-[1.4875rem] font-medium tracking-[-0.3px]', reveal.rise]} data-enter data-stagger="intro">
+      {dateLabel && <span>{dateLabel}</span>}
+      <span class="rounded-3xl bg-(--color-bg,#ffffff) px-4 py-1.5">{date}</span>
+    </p>
+    <Heading
+      class:list={[
+        'm-0 mx-auto mt-[15px] max-w-[62.75rem] font-(family-name:--font-display,ui-sans-serif,system-ui,sans-serif) text-[2.25rem] leading-[2.7rem] font-medium tracking-[-2px] min-[810px]:text-[4rem] min-[810px]:leading-[4.8rem] min-[810px]:tracking-[-4px]',
+        reveal.rise,
+      ]}
+      data-enter
+      data-stagger="intro"
+    >
+      {title.map((line, index) => <span class="min-[810px]:block">{index > 0 ? ' ' : ''}{line}</span>)}
+    </Heading>
+    {
+      author && (
+        <div class:list={['mt-[23px] flex items-center justify-center gap-4 text-left', reveal.rise]} data-enter data-stagger="intro">
+          <div class="size-16 shrink-0 overflow-hidden rounded-full bg-(--color-chip-from,#eef3fc)">
+            {author.photo && (
+              <img class="size-full object-cover" src={author.photo} alt={author.photoAlt ?? ''} width="64" height="64" decoding="async" />
+            )}
+          </div>
+          <div>
+            <p class="m-0 text-[1rem] leading-[1.7rem] font-medium tracking-[-0.3px]">{author.name}</p>
+            <p class="m-0 text-[0.875rem] leading-[1.4875rem] tracking-[-0.3px] text-(--color-ink-muted,#484d67)">{author.role}</p>
+          </div>
+        </div>
+      )
+    }
+    <div
+      class:list={[
+        'mx-auto mt-[35px] h-[172px] max-w-[63.5rem] overflow-hidden rounded-[20px] bg-(--color-surface,#f4f5f8) min-[810px]:mt-[83px] min-[810px]:h-[500px]',
+        tilt,
+      ]}
+      data-enter
+    >
+      {image && <img class="size-full object-cover" src={image} alt={imageAlt} width="1016" height="500" loading="eager" decoding="async" />}
+    </div>
+  </div>
+  <SectionMotion client:load />
+</section>

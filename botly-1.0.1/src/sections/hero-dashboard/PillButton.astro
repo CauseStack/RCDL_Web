@@ -1,0 +1,32 @@
+---
+/**
+ * Pill link button. On hover its label rolls up and an identical copy rolls in
+ * from below (as on the source); the dark button also lightens a little.
+ */
+import { pillTones, type PillTone } from './buttons';
+
+export interface Props {
+  href: string;
+  label: string;
+  tone?: PillTone;
+}
+
+const { href, label, tone = 'dark' } = Astro.props;
+---
+
+<a
+  href={href}
+  class:list={[
+    'group/pill inline-flex h-[54px] items-center rounded-[28px] px-8 text-[16px] leading-[27.2px] font-medium tracking-[-0.3px] no-underline [transition:filter_0.2s_ease,background-color_0.2s_ease] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-(--color-accent,#4f46e5)',
+    pillTones[tone],
+  ]}
+>
+  <span class="relative block h-[27.2px] overflow-hidden">
+    <span class="block [transition:translate_0.35s_cubic-bezier(0.22,1,0.36,1)] group-hover/pill:-translate-y-full motion-reduce:transition-none">
+      {label}
+    </span>
+    <span class="absolute top-full left-0 block [transition:translate_0.35s_cubic-bezier(0.22,1,0.36,1)] group-hover/pill:-translate-y-full motion-reduce:transition-none" aria-hidden="true">
+      {label}
+    </span>
+  </span>
+</a>

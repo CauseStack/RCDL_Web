@@ -1,0 +1,34 @@
+---
+/**
+ * Client rows for the CRM mockups: avatar, name, last seen and a status pill,
+ * one white row each. Sizes are canvas pixels (see MockFrame.astro).
+ */
+import AvatarStack from './AvatarStack.astro';
+import type { Client } from './content';
+
+export interface Props {
+  rows: Client[];
+  /** One photo URL per row. */
+  avatars?: string[];
+  /** Row background classes. */
+  rowClass?: string;
+  /** Status pill background classes. */
+  pillClass?: string;
+  class?: string;
+}
+
+const { rows, avatars = [], rowClass = 'bg-white', pillClass = 'bg-(--color-surface,#f4f5f8)', class: className } = Astro.props;
+---
+
+<ul class:list={['m-0 flex list-none flex-col gap-5 p-0', className]}>
+  {
+    rows.map((row, i) => (
+      <li class:list={['flex h-57 items-center rounded-[calc(var(--spacing)*12)] px-17 text-[calc(var(--spacing)*14)] text-(--color-ink-muted,#484d67)', rowClass]} data-item="client">
+        <AvatarStack photos={avatars[i] ? [avatars[i]] : []} count={1} item="size-32" />
+        <span class="ml-9 w-128 shrink-0">{row.name}</span>
+        <span>{row.seen}</span>
+        <span class:list={['ml-auto grid h-38 w-94 place-items-center rounded-full text-(--color-ink,#090c1c)', pillClass]}>{row.status}</span>
+      </li>
+    ))
+  }
+</ul>

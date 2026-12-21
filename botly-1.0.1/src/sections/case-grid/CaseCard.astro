@@ -1,0 +1,53 @@
+---
+/**
+ * One case-study card: square artwork, a two-line title and a short excerpt.
+ * The title link covers the whole card.
+ */
+import type { CaseCard } from './content';
+import { reveal } from './reveal';
+
+export interface Props {
+  item: CaseCard;
+  /** Heading element for the card title. */
+  headingLevel: 'h2' | 'h3';
+  /** Stagger group name: cards of one row reveal one after another. */
+  stagger: string;
+}
+
+const { item, headingLevel, stagger } = Astro.props;
+const Heading = headingLevel;
+---
+
+<li
+  class:list={['group relative rounded-(--radius-card,1rem) bg-(--color-surface,#f4f5f8) p-6 pb-[25px]', reveal.rise]}
+  data-enter
+  data-stagger={stagger}
+  data-item="card"
+>
+  <div class="aspect-square overflow-hidden rounded-xl bg-(--color-surface-2,#f8f9fb)">
+    {
+      item.image && (
+        <img
+          class="size-full object-cover transition-[scale] duration-500 group-hover:scale-[1.03] motion-reduce:transition-none"
+          src={item.image}
+          alt={item.imageAlt ?? ''}
+          width="344"
+          height="344"
+          loading="lazy"
+          decoding="async"
+        />
+      )
+    }
+  </div>
+  <Heading class="m-0 mt-6 text-[1.125rem] leading-[1.9125rem] font-medium tracking-[-0.3px]">
+    <a
+      class="rounded-sm after:absolute after:inset-0 after:rounded-(--radius-card,1rem) after:content-[''] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-(--color-accent,#4f46e5)"
+      href={item.href}
+    >
+      {item.title}
+    </a>
+  </Heading>
+  <p class="m-0 mt-3 text-[1rem] leading-[1.7rem] tracking-[-0.3px] text-(--color-ink-muted,#484d67)">
+    {item.excerpt}
+  </p>
+</li>

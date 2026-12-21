@@ -1,0 +1,69 @@
+---
+/**
+ * Page title: a small gradient badge and a large centred title that open an
+ * inner page (careers, case studies). It is usually the page's h1.
+ *
+ * Styling is Tailwind utilities only; colours and fonts read the theme tokens
+ * with a fallback.
+ * - SectionMotion.tsx (React island, client:load): the badge and the title rise
+ *   in one after the other as the page opens.
+ * content.ts holds the sample copy.
+ */
+import SectionMotion from './SectionMotion';
+import { reveal } from './reveal';
+import { defaultBadge, defaultTitle } from './content';
+
+export interface Props {
+  /** Optional id on the root element. */
+  id?: string;
+  /** Heading element for the title (h1 when it opens the page). */
+  headingLevel?: 'h1' | 'h2';
+  /** Small gradient badge above the title; empty hides it. */
+  badge?: string;
+  /** The title (one line). */
+  title?: string;
+  /** Extra classes on the root element (layout only). */
+  class?: string;
+}
+
+const { id, headingLevel = 'h1', badge = defaultBadge, title = defaultTitle, class: className } = Astro.props;
+
+const Heading = headingLevel;
+---
+
+<section
+  class:list={[
+    'bg-(--color-bg,#ffffff) px-5 py-[123px] text-center font-(family-name:--font-sans,ui-sans-serif,system-ui,sans-serif) text-(--color-ink,#090c1c) max-[809.98px]:pt-14 max-[809.98px]:pb-[30px]',
+    className,
+  ]}
+  data-section="botly-page-title"
+  id={id}
+>
+  <div class="mx-auto grid max-w-(--container-site,76.5rem) justify-items-center">
+    {
+      badge && (
+        <p
+          class:list={[
+            'm-0 rounded-[32px] bg-[linear-gradient(300deg,var(--color-chip-from,#eef3fc)_0%,var(--color-chip-to,#ffecf3)_100%)] px-5 py-1.5 text-base leading-[1.7] font-medium tracking-[-0.3px]',
+            reveal.rise,
+          ]}
+          data-enter
+          data-stagger="title"
+        >
+          {badge}
+        </p>
+      )
+    }
+    <Heading
+      class:list={[
+        'm-0 mt-8 font-(family-name:--font-display,ui-sans-serif,system-ui,sans-serif) text-[4rem] leading-[1.2] font-medium tracking-[-4px] max-[809.98px]:text-[2.25rem] max-[809.98px]:tracking-[-2px]',
+        reveal.rise,
+      ]}
+      data-enter
+      data-stagger="title"
+    >
+      {title}
+    </Heading>
+  </div>
+  <SectionMotion client:load />
+</section>

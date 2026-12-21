@@ -1,0 +1,50 @@
+---
+/**
+ * One post card, a single link: cover image (zooms in slightly on hover), a
+ * gradient date pill, the title and a short text.
+ */
+import type { InsightPost } from './content';
+import { reveal } from './reveal';
+
+export interface Props {
+  post: InsightPost;
+  /** Heading element for the post title (one level below the section title). */
+  headingLevel: 'h2' | 'h3';
+}
+
+const { post, headingLevel } = Astro.props;
+const Heading = headingLevel;
+---
+
+<li class:list={['flex', reveal.rise]} data-item="post" data-enter data-stagger="posts">
+  <a
+    class="group/post flex w-full flex-col rounded-(--radius-card,1rem) bg-(--color-surface,#f4f5f8) p-6 text-(--color-ink,#090c1c) no-underline focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-(--color-accent,#4f46e5)"
+    href={post.href}
+  >
+    <span class="block aspect-[302/215] overflow-hidden rounded-[12px] bg-(--color-line,#eaedf0) min-[810px]:aspect-[344/240]">
+      {
+        post.cover && (
+          <img
+            class="size-full object-cover [transition:scale_0.5s_cubic-bezier(0.22,1,0.36,1)] group-hover/post:scale-106 motion-reduce:transition-none"
+            src={post.cover}
+            alt={post.coverAlt ?? ''}
+            width="688"
+            height="480"
+            loading="eager"
+            decoding="async"
+          />
+        )
+      }
+    </span>
+    <time
+      class="mt-6 self-start rounded-[24px] bg-[linear-gradient(-55.11deg,var(--color-chip-from,#eef3fc)_0%,var(--color-chip-to,#ffecf3)_100%)] px-4 py-1.5 text-[0.875rem] leading-[1.7] font-medium"
+      datetime={post.dateTime}
+    >
+      {post.date}
+    </time>
+    <Heading class="mt-[11px] mb-0 font-(family-name:--font-display,ui-sans-serif,system-ui,sans-serif) text-[1.5rem] leading-[1.5] font-medium tracking-[-1px]">
+      {post.title}
+    </Heading>
+    <p class="mt-2 mb-0 text-[1rem] leading-[1.7] text-[#333333]">{post.text}</p>
+  </a>
+</li>

@@ -1,0 +1,151 @@
+---
+/**
+ * Site footer: a pastel gradient panel with the logo, a short blurb and the
+ * email on the left, three link columns on the right, the copyright and legal
+ * links below, and the brand name as a giant wordmark clipped by the panel's
+ * bottom edge. Below 810px everything stacks and centres.
+ *
+ * Styling is Tailwind utilities only; colours and fonts read the theme tokens
+ * with a fallback.
+ * - SectionMotion.tsx (React island): the blocks fade and rise in as the footer
+ *   scrolls into view, one after another (the wordmark stays put).
+ * Logo.astro draws the mark, Wordmark.astro the giant name; content.ts holds the sample copy.
+ */
+import Logo from './Logo.astro';
+import SectionMotion from './SectionMotion';
+import Wordmark from './Wordmark.astro';
+import { reveal } from './reveal';
+import {
+  defaultBlurb,
+  defaultColumns,
+  defaultCopyright,
+  defaultEmail,
+  defaultLegal,
+  type Link,
+  type LinkColumn,
+} from './content';
+
+export interface Props {
+  /** Optional id on the root element. */
+  id?: string;
+  /** Brand name next to the logo mark. */
+  brand?: string;
+  /** Where the logo links to. */
+  homeHref?: string;
+  /** Short line under the logo. */
+  blurb?: string;
+  /** Contact email under the blurb; empty hides it. */
+  email?: string;
+  /** Link columns (one to three; three on the source). */
+  columns?: LinkColumn[];
+  /** Copyright line. */
+  copyright?: string;
+  /** Legal links on the right of the copyright line; an empty list hides them. */
+  legal?: Link[];
+  /** Text of the giant wordmark; empty hides it. Defaults to the brand. */
+  wordmark?: string;
+  /** Extra classes on the root element (layout only). */
+  class?: string;
+}
+
+const {
+  id,
+  brand = 'Botly',
+  homeHref = '/',
+  blurb = defaultBlurb,
+  email = defaultEmail,
+  columns = defaultColumns,
+  copyright = defaultCopyright,
+  legal = defaultLegal,
+  wordmark = brand,
+  class: className,
+} = Astro.props;
+
+const focusRing = 'focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-(--color-accent,#4f46e5)';
+const linkClass = `text-base leading-[1.7] tracking-[-0.3px] text-(--color-ink-muted,#484d67) no-underline transition-colors duration-200 hover:text-(--color-ink,#090c1c) ${focusRing}`;
+---
+
+<footer
+  class:list={[
+    'bg-(--color-bg,#ffffff) px-5 py-5 font-(family-name:--font-sans,ui-sans-serif,system-ui,sans-serif) text-(--color-ink,#090c1c) max-[809.98px]:px-2.5',
+    className,
+  ]}
+  data-section="botly-site-footer"
+  id={id}
+>
+  <div
+    class="overflow-hidden rounded-[96px] bg-[linear-gradient(-47deg,var(--color-panel-from,#fdece6)_0%,var(--color-panel-to,#f9e9fd)_100%)] px-[30px] pt-20 min-[1200px]:px-[108px] max-[809.98px]:rounded-[30px] max-[809.98px]:px-5 max-[809.98px]:pt-[30px] max-[809.98px]:text-center"
+  >
+    <div class="mx-auto max-w-[1184px]">
+      <div class="flex justify-between gap-10 max-[1199.98px]:flex-col max-[1199.98px]:gap-12 max-[809.98px]:items-center max-[809.98px]:gap-[30px]">
+        <div class:list={['max-w-[332px] max-[809.98px]:max-w-[330px]', reveal.rise]} data-enter data-stagger="footer">
+          <a class:list={['inline-flex h-14 items-center no-underline', focusRing]} href={homeHref} aria-label={`${brand} home`}>
+            <Logo brand={brand} size={39.5} /><!-- 56px box: the blurb sits 68px below the logo's top, as on the source -->
+
+          </a>
+          <p class="mt-3 mb-0 text-base leading-[1.7] tracking-[-0.3px] text-(--color-ink-muted,#484d67)">{blurb}</p>
+          {
+            email && (
+              <a
+                class:list={['mt-3 inline-block text-base leading-[1.7] font-medium tracking-[-0.3px] text-(--color-ink,#090c1c) no-underline hover:text-(--color-accent,#4f46e5)', focusRing]}
+                href={`mailto:${email}`}
+              >
+                {email}
+              </a>
+            )
+          }
+        </div>
+        <div class="flex gap-[118px] max-[1199.98px]:justify-between max-[1199.98px]:gap-10 max-[809.98px]:flex-col max-[809.98px]:gap-[30px]">
+          {
+            columns.map((column) => (
+              <nav class:list={['min-w-0', reveal.rise]} aria-label={column.title} data-enter data-stagger="footer">
+                <p class="m-0 text-[1.125rem] leading-[1.7] font-medium tracking-[-0.3px] text-(--color-ink,#090c1c)">{column.title}</p>
+                <ul class="m-0 mt-[15px] grid list-none gap-3 p-0" role="list">
+                  {column.links.map((link) => (
+                    <li>
+                      <a class={linkClass} href={link.href}>
+                        {link.label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            ))
+          }
+        </div>
+      </div>
+      <div
+        class:list={[
+          'mt-[105px] flex items-center justify-between gap-6 max-[809.98px]:mt-[31px] max-[809.98px]:flex-col max-[809.98px]:gap-[18px]',
+          reveal.rise,
+        ]}
+        data-enter
+        data-stagger="footer"
+      >
+        <p class="m-0 text-base leading-[1.7] tracking-[-0.3px] text-(--color-ink-muted,#484d67)">{copyright}</p>
+        {
+          legal.length > 0 && (
+            <ul class="m-0 flex list-none flex-wrap justify-center gap-x-5 gap-y-2 p-0" role="list">
+              {legal.map((link) => (
+                <li>
+                  <a class={linkClass} href={link.href}>
+                    {link.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )
+        }
+      </div>
+      <!-- The wordmark has no scroll reveal: at the very end of the page it can stay below the reveal line. -->
+      {
+        wordmark && (
+          <div class="mt-[105px] max-[809.98px]:mt-[34px]">
+            <Wordmark text={wordmark} />
+          </div>
+        )
+      }
+    </div>
+  </div>
+  <SectionMotion client:idle />
+</footer>

@@ -1,0 +1,149 @@
+---
+/**
+ * Solution rows: a gradient badge and a two-line title over four grey row
+ * cards. Each row has a title, a paragraph and three check points on one side
+ * and a product mockup (built in markup) on the other; the sides alternate
+ * (rows 2 and 4 put the mockup first, also on phones).
+ *
+ * Styling is Tailwind utilities only; colours and fonts read the theme tokens
+ * with a fallback.
+ * Island: SectionMotion.tsx fades the heading and each row in and up 50px as
+ * they scroll into view. Without JavaScript, or with reduced motion, all sits
+ * in place.
+ */
+import SectionMotion from './SectionMotion';
+import MockPosts from './MockPosts.astro';
+import MockEmail from './MockEmail.astro';
+import MockClients from './MockClients.astro';
+import MockTask from './MockTask.astro';
+import { enter } from './motion';
+import { defaultRows, defaultMockups, type Row, type RowMockups } from './content';
+
+export interface Props {
+  /** Optional id on the root element. */
+  id?: string;
+  /** Heading element for the title. */
+  headingLevel?: 'h1' | 'h2';
+  /** Gradient badge above the title; empty hides it. */
+  badge?: string;
+  /** Title, one item per line on desktop. */
+  title?: string[];
+  /** Rows in order; every second row puts its mockup first. */
+  rows?: Row[];
+  /** Labels and numbers inside the mockups. */
+  mockups?: RowMockups;
+  /** Avatar photo URLs: three for the post pill, three for the client rows, three for the task card. */
+  avatars?: string[];
+  /** Extra classes on the root element (layout only). */
+  class?: string;
+}
+
+const {
+  id,
+  headingLevel = 'h2',
+  badge = defaultRows.badge,
+  title = defaultRows.title,
+  rows = defaultRows.rows,
+  mockups = defaultMockups,
+  avatars = [],
+  class: className,
+} = Astro.props;
+
+const Heading = headingLevel;
+const SubHeading = headingLevel === 'h1' ? 'h2' : 'h3';
+---
+
+<section
+  class:list={[
+    'px-5 pt-[65px] font-(family-name:--font-sans,ui-sans-serif,system-ui,sans-serif) text-(--color-ink,#090c1c) max-[809px]:pt-[30px]',
+    className,
+  ]}
+  data-section="botly-solution-rows"
+  id={id}
+>
+  <div class="mx-auto w-full max-w-(--container-site,76.5rem)">
+    <div class="text-center">
+      {
+        badge && (
+          <p
+            class:list={[
+              'm-0 inline-flex h-[39px] items-center rounded-[32px] bg-[linear-gradient(297deg,var(--color-chip-from,#eef3fc),var(--color-chip-to,#ffecf3))] px-5 text-[16px] leading-[27.2px] font-medium tracking-[-0.3px]',
+              enter.rise,
+            ]}
+            data-enter
+            data-stagger="head"
+          >
+            {badge}
+          </p>
+        )
+      }
+      <Heading
+        class:list={[
+          'm-0 mt-8 font-(family-name:--font-display,ui-sans-serif,system-ui,sans-serif) text-[48px] leading-[62.4px] font-medium tracking-[-2.2px] max-[809px]:text-[36px] max-[809px]:leading-[46.8px]',
+          enter.rise,
+        ]}
+        data-enter
+        data-stagger="head"
+      >
+        {
+          title.map((line, i) => (
+            <>
+              <span class="min-[810px]:block">{line}</span>
+              {i < title.length - 1 && ' '}
+            </>
+          ))
+        }
+      </Heading>
+    </div>
+
+    <ul class="m-0 mt-[88px] flex list-none flex-col gap-6 p-0 max-[809px]:mt-[60px]">
+      {
+        rows.map((row, i) => {
+          const media = (
+            <div class="flex aspect-[443/314] w-[443px] max-w-full shrink-0 items-center justify-center max-[809px]:w-full">
+              {row.mockup === 'posts' && <MockPosts data={mockups.posts} avatars={avatars.slice(0, 3)} />}
+              {row.mockup === 'revenue' && (
+                <div class="w-[95.3%]">
+                  <MockEmail data={mockups.email} />
+                </div>
+              )}
+              {row.mockup === 'clients' && <MockClients data={mockups.clients} avatars={avatars.slice(3, 6)} />}
+              {row.mockup === 'task' && <MockTask data={mockups.task} avatars={avatars.slice(6, 9)} />}
+            </div>
+          );
+          return (
+            <li
+              class:list={[
+                'flex items-center justify-between gap-10 rounded-(--radius-card,1rem) bg-(--color-surface,#f4f5f8) px-[72px] py-24 max-[809px]:flex-col max-[809px]:items-stretch max-[809px]:px-[15px] max-[809px]:py-[30px]',
+                enter.rise,
+              ]}
+              data-enter
+              data-item="feature"
+            >
+              {i % 2 === 1 && media}
+              <div class="w-[486px] max-w-full">
+                <SubHeading class="m-0 font-(family-name:--font-display,ui-sans-serif,system-ui,sans-serif) text-[36px] leading-[46.8px] font-medium tracking-[-1.5px]">
+                  {row.title}
+                </SubHeading>
+                <p class="m-0 mt-4 text-[18px] leading-[30.6px] tracking-[-0.3px] text-(--color-ink-muted,#484d67)">{row.text}</p>
+                <ul class="m-0 mt-[56px] flex list-none flex-col gap-3 p-0 max-[809px]:mt-10">
+                  {row.points.map((point) => (
+                    <li class="flex gap-[9px] text-[16px] leading-[27.2px] tracking-[-0.3px] text-(--color-ink-muted,#484d67)">
+                      <svg class="mt-[5.6px] size-4 shrink-0" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="8" cy="8" r="7" />
+                        <path d="m5 8.2 2 2 4-4.2" />
+                      </svg>
+                      {point}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              {i % 2 === 0 && media}
+            </li>
+          );
+        })
+      }
+    </ul>
+  </div>
+  <SectionMotion client:idle />
+</section>

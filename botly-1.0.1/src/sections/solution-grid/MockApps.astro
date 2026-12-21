@@ -1,0 +1,45 @@
+---
+/**
+ * Integrations mockup (344 × 640 canvas): a header with an add icon, then one
+ * row per app with its mark, name, a short line and an on/off toggle (drawn,
+ * not interactive).
+ */
+import MockFrame from './MockFrame.astro';
+import AppGlyph from './AppGlyph.astro';
+import type { GridMockups } from './content';
+
+export interface Props {
+  data: GridMockups['apps'];
+}
+
+const { data } = Astro.props;
+---
+
+<MockFrame width={344} height={640} class="rounded-(--radius-card,1rem) bg-white">
+  <p class="absolute top-27 left-16 m-0 text-[calc(var(--spacing)*18)] font-medium">{data.title}</p>
+  <svg class="absolute top-36 right-24 size-16" viewBox="0 0 16 16" fill="none" stroke="#10132d" stroke-width="1.8" stroke-linecap="round">
+    <path d="M8 1v14M1 8h14" />
+  </svg>
+  <div class="absolute top-69 left-16 h-px w-304 bg-(--color-line,#eaedf0)"></div>
+  <ul class="absolute top-90 left-19 m-0 flex w-299 list-none flex-col gap-37 p-0">
+    {
+      data.items.map((item) => (
+        <li class="flex h-42 items-center" data-item="app">
+          <AppGlyph name={item.app} class="size-42 shrink-0" />
+          <span class="ml-19 flex flex-col">
+            <span class="font-medium">{item.name}</span>
+            <span class="text-[calc(var(--spacing)*14)] text-(--color-ink-soft,#7c8094)">{item.text}</span>
+          </span>
+          <span
+            class:list={[
+              'ml-auto flex h-22 w-36 items-center rounded-full px-2.5',
+              item.on ? 'justify-end bg-[#4caf50]' : 'justify-start bg-[#eceef2]',
+            ]}
+          >
+            <span class:list={['block size-17 rounded-full', item.on ? 'bg-[#e6f6e7]' : 'bg-[#474b66]']} />
+          </span>
+        </li>
+      ))
+    }
+  </ul>
+</MockFrame>

@@ -1,0 +1,56 @@
+---
+/**
+ * One testimonial card (420×234 at every width): avatar, name and role, the
+ * brand mark on the right, a thin divider, then the quote. The marquee renders
+ * each row twice; only the readable list passes `original`, so
+ * `data-item="testimonial"` counts every card once.
+ */
+import Brand from './Brand.astro';
+import type { Testimonial } from './content';
+
+export interface Props {
+  item: Testimonial;
+  /** True in the top row's readable list (counts the card once for the content audit). */
+  original?: boolean;
+  /** Load the avatar right away (readable lists) instead of lazily (the aria-hidden copies). */
+  eager?: boolean;
+}
+
+const { item, original = false, eager = false } = Astro.props;
+
+/** Card size and the gap after it; the marquee loop length is built from them. */
+const card = 'w-[420px] flex-none mr-6';
+---
+
+<li
+  class:list={['flex flex-col rounded-(--radius-card,1rem) bg-(--color-surface-2,#f8f9fb) p-6', card]}
+  data-item={original ? 'testimonial' : undefined}
+>
+  <figure class="m-0 flex flex-col">
+    <figcaption class="flex items-start gap-4">
+      {
+        item.photo ? (
+          <img
+            class="size-16 flex-none rounded-full bg-(--color-line,#eaedf0) object-cover"
+            src={item.photo}
+            alt={item.photoAlt ?? ''}
+            width="64"
+            height="64"
+            loading={eager ? 'eager' : 'lazy'}
+            decoding="async"
+          />
+        ) : (
+          <span class="size-16 flex-none rounded-full bg-(--color-line,#eaedf0)" aria-hidden="true" />
+        )
+      }
+      <span class="flex min-w-0 flex-1 flex-col gap-[3px] pt-[3px] text-[1rem] leading-[1.7]">
+        <span class="font-medium text-(--color-ink,#090c1c)">{item.name}</span>
+        <span class="text-(--color-ink-muted,#484d67)">{item.role}</span>
+      </span>
+      <Brand brand={item.brand} />
+    </figcaption>
+    <blockquote class="m-0 mt-5 border-t border-t-(--color-line,#eaedf0) pt-5 text-[1rem] leading-[1.7] text-(--color-ink-muted,#484d67)">
+      <p class="m-0">{item.quote}</p>
+    </blockquote>
+  </figure>
+</li>

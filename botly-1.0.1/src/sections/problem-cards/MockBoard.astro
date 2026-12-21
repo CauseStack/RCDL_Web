@@ -1,0 +1,48 @@
+---
+/**
+ * Mockup card 3 (392 × 464 canvas): a three-column task board (to do, running,
+ * complete), one task card each with an app mark, avatars, title and date.
+ */
+import MockFrame from './MockFrame.astro';
+import AppGlyph from './AppGlyph.astro';
+import AvatarStack from './AvatarStack.astro';
+import type { ProblemMockups } from './content';
+
+export interface Props {
+  data: ProblemMockups['board'];
+  /** Avatar photo URLs (three per task, reused in order). */
+  avatars?: string[];
+}
+
+const { data, avatars = [] } = Astro.props;
+---
+
+<MockFrame width={392} height={464} class="rounded-(--radius-card,1rem) bg-white">
+  <ul class="absolute top-27 left-32 m-0 flex w-328 list-none flex-col gap-19 p-0">
+    {
+      data.columns.map((column, i) => (
+        <li data-item="task">
+          <span class="block font-medium">{column.label}</span>
+          <span
+            class:list={[
+              'mt-9 flex h-91 flex-col justify-between rounded-[calc(var(--spacing)*12)] px-16 pt-16 pb-14',
+              i === data.active
+                ? 'bg-[linear-gradient(110deg,#fbeff0,#f4e8fb)]'
+                : 'bg-(--color-surface,#f4f5f8)',
+            ]}
+          >
+            <span class="flex items-center gap-8">
+              <AppGlyph name={column.task.app} class="size-20 shrink-0" />
+              <span class="flex-1 text-(--color-ink-muted,#484d67)">{column.task.appName}</span>
+              <AvatarStack photos={avatars.slice(i * 3, i * 3 + 3).length ? avatars.slice(i * 3, i * 3 + 3) : avatars} item="size-23 -ml-6 first:ml-0" />
+            </span>
+            <span class="flex items-center justify-between text-(--color-ink-muted,#484d67)">
+              <span>{column.task.title}</span>
+              <span>{column.task.date}</span>
+            </span>
+          </span>
+        </li>
+      ))
+    }
+  </ul>
+</MockFrame>

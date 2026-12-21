@@ -1,0 +1,27 @@
+---
+/**
+ * Frame for a product mockup drawn on a fixed canvas (width × height in canvas
+ * pixels). The frame is a size container, and the canvas sets Tailwind's
+ * --spacing to one canvas pixel (100cqw / width), so `w-332`, `p-24`,
+ * `top-125` … inside the slot are canvas pixels and the mockup scales with the
+ * frame like an image. Font sizes and radii use calc(var(--spacing) * n).
+ */
+export interface Props {
+  /** Canvas size in canvas pixels. */
+  width: number;
+  height: number;
+  /** Frame classes (background, radius). */
+  class?: string;
+}
+
+const { width, height, class: className } = Astro.props;
+---
+
+<div class:list={['@container relative w-full overflow-hidden', className]} style={{ aspectRatio: `${width} / ${height}` }} aria-hidden="true">
+  <div
+    class="absolute inset-0 text-left font-(family-name:--font-sans,ui-sans-serif,system-ui,sans-serif) text-[calc(var(--spacing)*16)] leading-[1.4] tracking-normal text-(--color-ink,#090c1c)"
+    style={{ '--spacing': `calc(100cqw / ${width})` }}
+  >
+    <slot />
+  </div>
+</div>

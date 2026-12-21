@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.astro/
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+.aymu/sandboxes/
+.aymu/previews/
+.aymu/reports/
+.aymu/source-shots/
+.aymu/demo-build/
+.aymu/compare/**/*.png

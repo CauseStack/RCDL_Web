@@ -1,0 +1,45 @@
+---
+/**
+ * The giant wordmark at the foot of the panel: the brand name in heavy Geist,
+ * sized to span the full 1184-unit width, with only the top half of the letters
+ * showing (the panel's edge clips the rest). The SVG scales with its box.
+ */
+export interface Props {
+  text: string;
+  class?: string;
+}
+
+const { text, class: className } = Astro.props;
+
+/** Drawing width (the panel's inner width at 1440px). */
+const WIDTH = 1184;
+/** Font size that makes "Botly" in Geist 700 span WIDTH (its ink is 2.503em wide). */
+const FONT_SIZE = 473;
+/** Height of the visible band: 60% of the letters’ cap height (0.71em). */
+const BAND = 200;
+/** Baseline: the cap height below the top of the band. */
+const BASELINE = 336;
+/** Left side bearing of "B" at FONT_SIZE, so the ink starts at x = 0. */
+const BEARING = -35;
+/** Advance width of the text at FONT_SIZE; textLength keeps the width with a fallback font. */
+const ADVANCE = 1229;
+const gradientId = `botly-ft-wm-${Math.random().toString(36).slice(2, 8)}`;
+---
+
+<svg class:list={['block h-auto w-full', className]} viewBox={`0 0 ${WIDTH} ${BAND}`} aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id={gradientId} x1="0" y1="0" x2="0" y2={BASELINE} gradientUnits="userSpaceOnUse">
+      <stop offset="0" class="[stop-color:var(--color-btn-from,#4c5064)]"></stop>
+      <stop offset="1" class="[stop-color:var(--color-btn-to,#07080e)]"></stop>
+    </linearGradient>
+  </defs>
+  <text
+    x={BEARING}
+    y={BASELINE}
+    textLength={ADVANCE}
+    lengthAdjust="spacingAndGlyphs"
+    fill={`url(#${gradientId})`}
+    class="font-(family-name:--font-display,ui-sans-serif,system-ui,sans-serif) font-bold"
+    font-size={FONT_SIZE}>{text}</text
+  >
+</svg>

@@ -1,0 +1,12 @@
+---
+// Blog index. Posts: src/content/blog.ts.
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import BlogFeatured from '../../sections/blog-featured/BlogFeatured.astro';
+import BlogGrid from '../../sections/blog-grid/BlogGrid.astro';
+import { blogFeatured, blogGrid } from '../../content/blog';
+---
+
+<SiteLayout title="Blog" description="Marketing automation notes, guides and tips from the Botly team.">
+  <BlogFeatured {...blogFeatured} />
+  <BlogGrid {...blogGrid} />
+</SiteLayout>

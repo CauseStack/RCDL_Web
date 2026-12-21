@@ -1,0 +1,134 @@
+---
+/**
+ * FAQ accordion: a centred gradient badge and a two-line title over a column of
+ * tinted question cards (808px wide). Each card's button shows a plus that
+ * turns into a minus, and the answer opens with a smooth height animation.
+ * One card is open at a time; the first opens by default. Without JavaScript
+ * every answer stays visible.
+ *
+ * Styling is Tailwind utilities only; colours and fonts read the theme tokens
+ * with a fallback.
+ * - Accordion.tsx (React island, client:load): opens one card at a time.
+ * - SectionMotion.tsx (React island): the heading and the cards fade and rise in.
+ * content.ts holds the item type and the sample copy.
+ */
+import Accordion from './Accordion';
+import SectionMotion from './SectionMotion';
+import { reveal } from './reveal';
+import { defaultBadge, defaultItems, defaultTitle, type FaqItem } from './content';
+
+export interface Props {
+  /** Optional id on the root element. */
+  id?: string;
+  /** Heading element for the title. */
+  headingLevel?: 'h1' | 'h2';
+  /** Small gradient badge above the title; empty hides it. */
+  badge?: string;
+  /** Title, one string per line. */
+  title?: string[];
+  /** Questions and answers. */
+  items?: FaqItem[];
+  /** Index of the card open on load; -1 opens none. */
+  openIndex?: number;
+  /** Extra classes on the root element (layout only). */
+  class?: string;
+}
+
+const {
+  id,
+  headingLevel = 'h2',
+  badge = defaultBadge,
+  title = defaultTitle,
+  items = defaultItems,
+  openIndex = 0,
+  class: className,
+} = Astro.props;
+
+const Heading = headingLevel;
+const uid = `botly-faq-${Math.random().toString(36).slice(2, 8)}`;
+---
+
+<section
+  class:list={[
+    'bg-(--color-bg,#ffffff) px-5 pt-[65px] pb-[120px] font-(family-name:--font-sans,ui-sans-serif,system-ui,sans-serif) text-(--color-ink,#090c1c) max-[809.98px]:pt-[30px] max-[809.98px]:pb-[60px]',
+    className,
+  ]}
+  data-section="botly-faq-accordion"
+  data-open-index={openIndex}
+  id={id}
+>
+  <div class="mx-auto max-w-[808px]">
+    <header class="grid justify-items-center text-center">
+      {
+        badge && (
+          <p
+            class:list={[
+              'm-0 rounded-[32px] bg-[linear-gradient(297deg,var(--color-chip-from,#eef3fc)_0%,var(--color-chip-to,#ffecf3)_100%)] px-5 py-1.5 text-base leading-[1.7] font-medium tracking-[-0.3px]',
+              reveal.rise,
+            ]}
+            data-enter
+            data-stagger="head"
+          >
+            {badge}
+          </p>
+        )
+      }
+      <Heading
+        class:list={[
+          'm-0 mt-8 font-(family-name:--font-display,ui-sans-serif,system-ui,sans-serif) text-[3rem] leading-[1.3] font-medium tracking-[-2.2px] max-[809.98px]:text-[2.25rem]',
+          reveal.rise,
+        ]}
+        data-enter
+        data-stagger="head"
+      >
+        {title.map((line, i) => (i ? [<br />, line] : line))}
+      </Heading>
+    </header>
+    <ul class="m-0 mt-20 grid list-none gap-[18px] p-0 max-[809.98px]:mt-[30px]" role="list">
+      {
+        items.map((item, i) => (
+          <li class:list={['rounded-(--radius-card,1rem) bg-(--color-surface-2,#f8f9fb)', reveal.rise]} data-enter data-stagger="rows">
+            <h3 class="m-0">
+              <button
+                type="button"
+                class="group flex w-full cursor-pointer items-start gap-8 rounded-(--radius-card,1rem) border-none bg-transparent p-6 text-left [font-family:inherit] text-[1.25rem] leading-[1.7] font-medium tracking-[-0.3px] text-[#333333] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--color-accent,#4f46e5)"
+                aria-expanded="true"
+                aria-controls={`${uid}-${i}`}
+                id={`${uid}-b${i}`}
+                data-faq-btn
+              >
+                <svg class="mt-[9px] size-4 shrink-0" viewBox="0 0 16 16" aria-hidden="true">
+                  <path d="M2 8h12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+                  <path
+                    class="origin-center [transition:scale_0.35s_cubic-bezier(0.22,1,0.36,1)] group-aria-expanded:scale-y-0 motion-reduce:transition-none"
+                    d="M8 2v12"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                  />
+                </svg>
+                <span>{item.question}</span>
+              </button>
+            </h3>
+            <div
+              class="grid grid-rows-[0fr] [transition:grid-template-rows_0.45s_cubic-bezier(0.22,1,0.36,1)] data-[expanded=true]:grid-rows-[1fr] motion-reduce:transition-none"
+              id={`${uid}-${i}`}
+              role="region"
+              aria-labelledby={`${uid}-b${i}`}
+              data-expanded="true"
+              data-faq-panel
+            >
+              <div class="min-h-0 overflow-hidden">
+                <p class="m-0 pr-[15px] pb-[37px] pl-[70px] text-base leading-[1.7] tracking-[-0.3px] text-(--color-ink-muted,#484d67)">{item.answer}</p>
+              </div>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+  <!-- client:load: the accordion sets which cards are open, so it runs as the page loads. -->
+  <Accordion client:load />
+  <SectionMotion client:idle />
+</section>

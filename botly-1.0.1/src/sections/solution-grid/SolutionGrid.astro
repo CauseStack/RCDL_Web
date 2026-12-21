@@ -1,0 +1,139 @@
+---
+/**
+ * Solution grid: a gradient badge and a two-line title over a bento of four
+ * grey cards, each a product mockup (built in markup) above a title and a
+ * line of text: email channel shares, a lead post task, a wide CRM card with
+ * a chart and client rows, and a tall integrations list with toggles.
+ *
+ * Styling is Tailwind utilities only; colours and fonts read the theme tokens
+ * with a fallback.
+ * Island: SectionMotion.tsx reveals the heading and the two small cards (fade
+ * and rise 50px) and fades in the two large cards as they scroll into view.
+ * Without JavaScript, or with reduced motion, all sits in place.
+ */
+import SectionMotion from './SectionMotion';
+import MockEmail from './MockEmail.astro';
+import MockLead from './MockLead.astro';
+import MockCrm from './MockCrm.astro';
+import MockApps from './MockApps.astro';
+import { enter } from './motion';
+import { defaultGrid, defaultMockups, type CardCopy, type GridMockups } from './content';
+
+export interface Props {
+  /** Optional id on the root element. */
+  id?: string;
+  /** Heading element for the title. */
+  headingLevel?: 'h1' | 'h2';
+  /** Gradient badge above the title; empty hides it. */
+  badge?: string;
+  /** Title, one item per line on desktop. */
+  title?: string[];
+  /** Four card titles and texts, in order: email, lead, CRM, social. */
+  cards?: CardCopy[];
+  /** Labels and numbers inside the four mockups. */
+  mockups?: GridMockups;
+  /** Avatar photo URLs: three for the lead pill, four for the client pill, three for the client rows. */
+  avatars?: string[];
+  /** Extra classes on the root element (layout only). */
+  class?: string;
+}
+
+const {
+  id,
+  headingLevel = 'h2',
+  badge = defaultGrid.badge,
+  title = defaultGrid.title,
+  cards = defaultGrid.cards,
+  mockups = defaultMockups,
+  avatars = [],
+  class: className,
+} = Astro.props;
+
+const Heading = headingLevel;
+const SubHeading = headingLevel === 'h1' ? 'h2' : 'h3';
+
+/** Where each card sits in the bento (desktop), in card order. */
+const placement = [
+  'mx-0.5 mt-3.5',
+  'mx-0.5 mt-3.5',
+  'col-span-2 mt-6',
+  'col-start-3 row-span-2 row-start-1',
+];
+const reveals = [enter.rise, enter.rise, enter.fade, enter.fade];
+---
+
+<section
+  class:list={[
+    'px-5 pt-[130px] pb-[65px] font-(family-name:--font-sans,ui-sans-serif,system-ui,sans-serif) text-(--color-ink,#090c1c) max-[809px]:pt-[60px] max-[809px]:pb-0',
+    className,
+  ]}
+  data-section="botly-solution-grid"
+  id={id}
+>
+  <div class="mx-auto w-full max-w-(--container-site,76.5rem)">
+    <div class="text-center">
+      {
+        badge && (
+          <p
+            class:list={[
+              'm-0 inline-flex h-[39px] items-center rounded-[32px] bg-[linear-gradient(297deg,var(--color-chip-from,#eef3fc),var(--color-chip-to,#ffecf3))] px-5 text-[16px] leading-[27.2px] font-medium tracking-[-0.3px]',
+              enter.rise,
+            ]}
+            data-enter
+            data-stagger="head"
+          >
+            {badge}
+          </p>
+        )
+      }
+      <Heading
+        class:list={[
+          'm-0 mt-8 font-(family-name:--font-display,ui-sans-serif,system-ui,sans-serif) text-[48px] leading-[62.4px] font-medium tracking-[-2.2px] max-[809px]:text-[36px] max-[809px]:leading-[46.8px]',
+          enter.rise,
+        ]}
+        data-enter
+        data-stagger="head"
+      >
+        {
+          title.map((line, i) => (
+            <>
+              <span class="min-[810px]:block">{line}</span>
+              {i < title.length - 1 && ' '}
+            </>
+          ))
+        }
+      </Heading>
+    </div>
+
+    <ul class="m-0 mt-[117px] grid list-none grid-cols-3 gap-x-6 p-0 max-[809px]:mt-[60px] max-[809px]:grid-cols-1 max-[809px]:gap-[23px]">
+      {
+        cards.slice(0, 4).map((card, i) => (
+          <li
+            class:list={[
+              'rounded-(--radius-card,1rem) bg-(--color-surface,#f4f5f8) px-6 pt-8 pb-8 max-[809px]:col-span-1 max-[809px]:col-start-auto max-[809px]:row-span-1 max-[809px]:row-start-auto max-[809px]:mx-0 max-[809px]:mt-0',
+              placement[i],
+              reveals[i],
+            ]}
+            data-enter
+            data-stagger="cards"
+            data-item="feature"
+          >
+            {i === 0 && <MockEmail data={mockups.email} />}
+            {i === 1 && (
+              <div class="py-[1.47%]">
+                <MockLead data={mockups.lead} avatars={avatars.slice(0, 3)} />
+              </div>
+            )}
+            {i === 2 && <MockCrm data={mockups.crm} avatars={avatars.slice(3)} />}
+            {i === 3 && <MockApps data={mockups.apps} />}
+            <SubHeading class="m-0 mt-6 font-(family-name:--font-display,ui-sans-serif,system-ui,sans-serif) text-[24px] leading-[36px] font-medium tracking-[-1px]">
+              {card.title}
+            </SubHeading>
+            <p class="m-0 mt-2 text-[16px] leading-[27.2px] tracking-[-0.3px] text-(--color-ink-muted,#484d67)">{card.text}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+  <SectionMotion client:idle />
+</section>

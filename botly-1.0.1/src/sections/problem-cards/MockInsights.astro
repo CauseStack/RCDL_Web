@@ -1,0 +1,39 @@
+---
+/**
+ * Mockup card 1 (392 × 464 canvas): a visitor-trend line chart on a grey
+ * panel, and two social follower counts below it.
+ */
+import MockFrame from './MockFrame.astro';
+import LineChart from './LineChart.astro';
+import AppGlyph from './AppGlyph.astro';
+import type { ProblemMockups } from './content';
+
+export interface Props {
+  data: ProblemMockups['insights'];
+}
+
+const { data } = Astro.props;
+---
+
+<MockFrame width={392} height={464} class="rounded-(--radius-card,1rem) bg-white">
+  <div class="absolute top-30 left-30 h-327 w-332 rounded-[calc(var(--spacing)*16)] bg-(--color-surface,#f4f5f8) px-24 pt-35">
+    <p class="m-0 text-[calc(var(--spacing)*20)] leading-[1.4] font-semibold tracking-[-0.01em]">{data.title}</p>
+    <p class="m-0 mt-4 text-(--color-ink-soft,#7c8094)">{data.text}</p>
+    <LineChart months={data.months} tone="pink" width={332} height={167} plotHeight={132} inset={34} class="absolute top-125 left-0 w-332" />
+  </div>
+  <ul class="absolute top-383 left-30 m-0 flex list-none gap-17 p-0">
+    {
+      data.socials.map((social) => (
+        <li class="flex w-156 items-center gap-12" data-item="social">
+          <span class="grid size-48 shrink-0 place-items-center rounded-full bg-[linear-gradient(135deg,#fde8ef,#eef0fc)]">
+            <AppGlyph name={social.app} class="size-28" />
+          </span>
+          <span class="flex flex-col">
+            <span class="font-medium">{social.name}</span>
+            <span class="text-[calc(var(--spacing)*14)] text-(--color-ink-soft,#7c8094)">{social.value}</span>
+          </span>
+        </li>
+      ))
+    }
+  </ul>
+</MockFrame>

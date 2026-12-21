@@ -1,0 +1,73 @@
+---
+/**
+ * Line chart: dashed grid lines, a soft wave and month labels, drawn as one
+ * SVG in the mockup's own pixels (viewBox), so it scales with the mockup.
+ * `tone="blue"` fades a blue line out to the right; `tone="pink"` is a pale
+ * pink line.
+ */
+import { WAVE, smoothPath, uid } from './chart';
+
+export interface Props {
+  /** Month labels, one under each grid line. */
+  months: string[];
+  /** Line colour. */
+  tone?: 'blue' | 'pink';
+  /** Size of the drawing in mockup pixels. */
+  width: number;
+  height: number;
+  /** Height of the plot (grid lines) in mockup pixels; the labels sit below it. */
+  plotHeight: number;
+  /** Label size in mockup pixels. */
+  labelSize?: number;
+  /** Centre of the first and last grid line from the left and right edges, in mockup pixels. */
+  inset?: number;
+  class?: string;
+}
+
+const { months, tone = 'blue', width, height, plotHeight, labelSize = 16, inset = 10, class: className } = Astro.props;
+
+/** Keeps the round line caps inside the plot box. */
+const CAP = 4;
+const plotWidth = width - inset * 2;
+const step = plotWidth / Math.max(1, months.length - 1);
+const path = smoothPath(WAVE.map(([x, y]) => [inset + x * plotWidth, CAP + y * (plotHeight - CAP * 2)] as const));
+const id = uid('wave');
+---
+
+<svg class={className} viewBox={`0 0 ${width} ${height}`} aria-hidden="true">
+  <defs>
+    {
+      tone === 'blue' ? (
+        <linearGradient id={id} x1="0" x2="1" y1="0" y2="0">
+          <stop offset="0" stop-color="#6c76f1" />
+          <stop offset="0.55" stop-color="#9aa1f6" />
+          <stop offset="0.93" stop-color="#9aa1f6" stop-opacity="0" />
+        </linearGradient>
+      ) : (
+        <linearGradient id={id} x1="0" x2="1" y1="0" y2="0">
+          <stop offset="0" stop-color="#fbe2ee" />
+          <stop offset="1" stop-color="#fce8ee" />
+        </linearGradient>
+      )
+    }
+  </defs>
+  {
+    months.map((_, i) => (
+      <line x1={inset + i * step} x2={inset + i * step} y1="0" y2={plotHeight} stroke="#d3d5dc" stroke-width="1" stroke-dasharray="4 4" />
+    ))
+  }
+  <path d={path} fill="none" stroke={`url(#${id})`} stroke-width={tone === 'blue' ? 4 : 5} stroke-linecap="round" />
+  {
+    months.map((month, i) => (
+      <text
+        x={inset + i * step}
+        y={height - labelSize * 0.25}
+        text-anchor="middle"
+        font-size={labelSize}
+        class="fill-(--color-ink-muted,#484d67) font-(family-name:--font-sans,ui-sans-serif,system-ui,sans-serif)"
+      >
+        {month}
+      </text>
+    ))
+  }
+</svg>

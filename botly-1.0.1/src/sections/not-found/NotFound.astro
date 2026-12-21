@@ -1,0 +1,120 @@
+---
+/**
+ * 404 section: a centred illustration, an "Error 404" label with an arrow, a
+ * large title, a short text and a dark pill button back home.
+ *
+ * Styling is Tailwind utilities only; colours and fonts read the theme tokens
+ * with a fallback.
+ * - SectionMotion.tsx (React island, client:load): the illustration, label,
+ *   title, text and button rise in one after another as the page opens.
+ * LostBot.astro is the original illustration; content.ts holds the sample copy.
+ */
+import LostBot from './LostBot.astro';
+import SectionMotion from './SectionMotion';
+import { reveal } from './reveal';
+import { defaultCta, defaultLabel, defaultText, defaultTitle, type Link } from './content';
+
+export interface Props {
+  /** Optional id on the root element. */
+  id?: string;
+  /** Heading element for the title (h1 on the 404 page). */
+  headingLevel?: 'h1' | 'h2';
+  /** Small gradient label above the title; empty hides it. */
+  label?: string;
+  /** The title. */
+  title?: string;
+  /** Text under the title. */
+  text?: string;
+  /** The dark button; null hides it. */
+  cta?: Link | null;
+  /** Show the illustration. */
+  illustration?: boolean;
+  /** Extra classes on the root element (layout only). */
+  class?: string;
+}
+
+const {
+  id,
+  headingLevel = 'h1',
+  label = defaultLabel,
+  title = defaultTitle,
+  text = defaultText,
+  cta = defaultCta,
+  illustration = true,
+  class: className,
+} = Astro.props;
+
+const Heading = headingLevel;
+---
+
+<section
+  class:list={[
+    'bg-(--color-bg,#ffffff) px-5 py-[130px] text-center font-(family-name:--font-sans,ui-sans-serif,system-ui,sans-serif) text-(--color-ink,#090c1c) max-[809.98px]:pt-[26px] max-[809.98px]:pb-[60px]',
+    className,
+  ]}
+  data-section="botly-not-found"
+  id={id}
+>
+  <div class="mx-auto grid max-w-(--container-site,76.5rem) justify-items-center">
+    {
+      illustration && (
+        <div class:list={['size-[400px] max-[809.98px]:h-[273px] max-[809.98px]:w-full', reveal.zoom]} data-enter data-stagger="404">
+          <LostBot class="block size-full" />
+        </div>
+      )
+    }
+    {
+      label && (
+        <p
+          class:list={[
+            'm-0 inline-flex items-center gap-2 rounded-[32px] bg-[linear-gradient(-55deg,var(--color-chip-from,#eef3fc)_0%,var(--color-chip-to,#ffecf3)_100%)] px-6 py-1.5 text-[1.125rem] leading-[1.7] font-medium tracking-[-0.3px]',
+            reveal.rise,
+          ]}
+          data-enter
+          data-stagger="404"
+        >
+          {label}
+          <svg class="size-4" viewBox="0 0 16 16" aria-hidden="true">
+            <path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </p>
+      )
+    }
+    <Heading
+      class:list={[
+        'm-0 mt-6 font-(family-name:--font-display,ui-sans-serif,system-ui,sans-serif) text-[4.5rem] leading-[1.15] font-medium tracking-[-2.5px] max-[809.98px]:text-[2.25rem]',
+        reveal.rise,
+      ]}
+      data-enter
+      data-stagger="404"
+    >
+      {title}
+    </Heading>
+    <p
+      class:list={['m-0 mt-[15px] max-w-[636px] text-base leading-[1.7] tracking-[-0.3px] text-(--color-ink-muted,#484d67) max-[809.98px]:mt-4', reveal.rise]}
+      data-enter
+      data-stagger="404"
+    >
+      {text}
+    </p>
+    {
+      cta && (
+        <a
+          class:list={[
+            'group/cta mt-[41px] inline-flex h-[54px] items-center overflow-hidden rounded-[28px] bg-[linear-gradient(180deg,var(--color-btn-from,#4c5064)_0%,var(--color-btn-to,#07080e)_100%)] px-8 text-base leading-[1.7] font-medium tracking-[-0.3px] text-white no-underline focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-(--color-accent,#4f46e5) max-[809.98px]:mt-[30px]',
+            reveal.rise,
+          ]}
+          href={cta.href}
+          data-enter
+          data-stagger="404"
+        >
+          <span class="grid h-[1.7em] overflow-hidden">
+            <span class="transition-transform duration-[450ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/cta:-translate-y-full motion-reduce:transition-none">{cta.label}</span>
+            <span class="transition-transform duration-[450ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/cta:-translate-y-full motion-reduce:transition-none" aria-hidden="true">{cta.label}</span>
+          </span>
+        </a>
+      )
+    }
+  </div>
+  <SectionMotion client:load />
+</section>

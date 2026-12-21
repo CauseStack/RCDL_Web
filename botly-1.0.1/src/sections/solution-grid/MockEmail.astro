@@ -1,0 +1,58 @@
+---
+/**
+ * Email mockup (344 × 220 canvas): channel revenue with a total, and one
+ * progress bar per channel (email, push, text) with its share.
+ */
+import MockFrame from './MockFrame.astro';
+import type { GridMockups } from './content';
+
+export interface Props {
+  data: GridMockups['email'];
+}
+
+const { data } = Astro.props;
+---
+
+<MockFrame width={344} height={220} class="rounded-(--radius-card,1rem) bg-white">
+  <div class="absolute top-24 left-25 flex w-293 items-baseline justify-between">
+    <span class="text-(--color-ink-muted,#484d67)">{data.label}</span>
+    <span class="text-[calc(var(--spacing)*18)] font-semibold">{data.total}</span>
+  </div>
+  <div class="absolute top-56 left-25 h-px w-293 bg-(--color-line,#eaedf0)"></div>
+  <ul class="absolute top-66 left-25 m-0 flex w-293 list-none flex-col gap-19 p-0">
+    {
+      data.channels.map((channel) => (
+        <li class="flex h-32 items-center" data-item="channel">
+          <svg class="size-22 shrink-0" viewBox="0 0 24 24" fill="none" stroke="#7385f6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            {channel.icon === 'mail' && (
+              <>
+                <rect x="2.5" y="4.5" width="19" height="15" rx="3" />
+                <path d="m3.5 7 8.5 6 8.5-6" />
+              </>
+            )}
+            {channel.icon === 'push' && (
+              <>
+                <path d="M5 3.5h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-6l-4.5 3.5v-3.5H5a2 2 0 0 1-2-2v-10a2 2 0 0 1 2-2z" />
+                <path d="M9 9h.01M15 9h.01M8.5 12.5c1.8 1.6 5.2 1.6 7 0" />
+              </>
+            )}
+            {channel.icon === 'sms' && (
+              <>
+                <path d="M14 3.5H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h1.5v3.5l4.5-3.5h8a2 2 0 0 0 2-2v-4" />
+                <circle cx="19" cy="5" r="2.5" />
+              </>
+            )}
+          </svg>
+          <span class="ml-11 w-65 shrink-0">{channel.label}</span>
+          <span class="relative h-12 w-150 shrink-0 overflow-hidden rounded-full bg-[linear-gradient(90deg,#fdf0f4,#f8effc)]">
+            <span
+              class="absolute inset-y-0 left-0 w-(--share) rounded-full bg-[linear-gradient(90deg,#f6b6c6,#eab0f8)]"
+              style={{ '--share': `${channel.value}%` }}
+            />
+          </span>
+          <span class="ml-auto text-(--color-ink-muted,#484d67)">{channel.value}%</span>
+        </li>
+      ))
+    }
+  </ul>
+</MockFrame>

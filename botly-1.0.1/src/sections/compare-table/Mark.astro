@@ -1,0 +1,26 @@
+---
+/**
+ * A check (circle with a tick, 20px) or a cross (24px) line icon in the ink
+ * colour, with a visually hidden word for screen readers.
+ */
+export interface Props {
+  included: boolean;
+  labels: { included: string; excluded: string };
+}
+
+const { included, labels } = Astro.props;
+---
+
+{
+  included ? (
+    <svg class="inline-block size-5 align-middle" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+      <circle cx="10" cy="10" r="8.25" stroke="currentColor" stroke-width="1.25" />
+      <path d="M6.75 10.25l2.25 2.25 4.25-4.5" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" />
+    </svg>
+  ) : (
+    <svg class="inline-block size-6 align-middle" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="M7.5 7.5l9 9M16.5 7.5l-9 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+    </svg>
+  )
+}
+<span class="sr-only">{included ? labels.included : labels.excluded}</span>

@@ -1,0 +1,81 @@
+---
+/**
+ * Integration pills: a soft pastel panel with a centred title and app pills
+ * (round glyph + name), two centred rows on desktop and one pill per row on
+ * phones. The pills are white on the panel (separated by tone, no outline).
+ *
+ * Styling is Tailwind utilities only; colours and fonts read the theme tokens
+ * with a fallback, so the section also works in a project without them.
+ * SectionMotion.tsx (React island, client:idle) fades the title and the pills
+ * up one after another as they scroll into view; reveal.ts holds the classes.
+ */
+import AppGlyph from './AppGlyph.astro';
+import SectionMotion from './SectionMotion';
+import { reveal } from './reveal';
+import { sampleApps, sampleTitle, type IntegrationApp } from './content';
+
+export interface Props {
+  /** Optional id on the root element, for in-page links. */
+  id?: string;
+  /** Heading element for the title. */
+  headingLevel?: 'h2' | 'h3';
+  /** Panel title. */
+  title?: string;
+  /** App pills, in order. */
+  apps?: IntegrationApp[];
+  /** How many pills go on the first desktop row (the rest wrap to the second). */
+  firstRow?: number;
+  /** Extra classes on the root element (layout only). */
+  class?: string;
+}
+
+const { id, headingLevel = 'h2', title = sampleTitle, apps = sampleApps, firstRow = 5, class: className } = Astro.props;
+
+const Heading = headingLevel;
+/** The pills split into the two centred desktop rows (phones stack every pill). */
+const rows = [apps.slice(0, firstRow), apps.slice(firstRow)].filter((row) => row.length > 0);
+---
+
+<section
+  class:list={[
+    'px-3.5 font-(family-name:--font-sans,ui-sans-serif,system-ui,sans-serif) tracking-[-0.3px] text-(--color-ink,#090c1c) max-[809px]:px-2',
+    className,
+  ]}
+  data-section="botly-integration-pills"
+  id={id}
+>
+  <!-- Pastel panel: full width minus a small inset, the pills sit on it in white. -->
+  <div class="rounded-[96px] bg-[linear-gradient(-47deg,var(--color-panel-from,#fdece6),var(--color-panel-to,#f9e9fd))] pt-[130px] pb-[119px] max-[809px]:rounded-[30px] max-[809px]:pt-[60px] max-[809px]:pb-[60px]">
+    <div class="mx-auto w-[min(var(--container-site,76.5rem),calc(100%_-_2.5rem))]">
+      <Heading
+        class:list={[
+          'm-0 text-center font-(family-name:--font-display,ui-sans-serif,system-ui,sans-serif) text-[3rem] leading-[1.3] font-medium tracking-[-1px] text-balance max-[809px]:text-[2.25rem]',
+          reveal.rise,
+        ]}
+        data-enter
+      >
+        {title}
+      </Heading>
+      <div class="mt-[81px] flex flex-col items-center gap-5 max-[809px]:mt-10">
+        {
+          rows.map((row) => (
+            <ul class="m-0 flex list-none flex-wrap justify-center gap-5 p-0 max-[809px]:flex-col max-[809px]:items-center">
+              {row.map((app) => (
+                <li
+                  class:list={['flex h-24 items-center gap-4 rounded-[56px] bg-(--color-bg,#ffffff) pr-9 pl-5', reveal.rise]}
+                  data-item="logo"
+                  data-enter
+                  data-stagger="pills"
+                >
+                  <AppGlyph name={app.glyph} />
+                  <span class="text-[1.25rem] leading-[1.7]">{app.name}</span>
+                </li>
+              ))}
+            </ul>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+  <SectionMotion client:idle />
+</section>

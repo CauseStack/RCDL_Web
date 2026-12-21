@@ -1,0 +1,5 @@
+# This file makes the template its own pnpm root, so it is never resolved
+# into an enclosing monorepo workspace. pnpm 11 reads build settings only here.
+allowBuilds:
+  esbuild: true
+  sharp: false

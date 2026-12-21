@@ -1,0 +1,10 @@
+---
+// 404 page. Copy: src/content/not-found.ts.
+import SiteLayout from '../layouts/SiteLayout.astro';
+import NotFound from '../sections/not-found/NotFound.astro';
+import { notFound } from '../content/not-found';
+---
+
+<SiteLayout title="Page not found" description="The page you were looking for could not be found." noindex>
+  <NotFound {...notFound} />
+</SiteLayout>

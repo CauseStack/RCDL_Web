@@ -1,0 +1,133 @@
+---
+/**
+ * Dashboard hero: a soft pastel panel with a white badge, a two-line title, a
+ * lead paragraph and two pill buttons, then a product dashboard mockup (built
+ * in markup) that overlaps the bottom of the panel.
+ *
+ * Styling is Tailwind utilities only; colours and fonts read the theme tokens
+ * with a fallback.
+ * Islands: SectionMotion.tsx fades the copy in and up one item after another
+ * on load; DashboardLift.tsx lifts the dashboard 50px into place once half of
+ * it is in view. Without JavaScript, or with reduced motion, all sits in place.
+ */
+import SectionMotion from './SectionMotion';
+import DashboardLift from './DashboardLift';
+import Dashboard from './Dashboard.astro';
+import PillButton from './PillButton.astro';
+import { enter, lift } from './motion';
+import { defaultHero, type Action } from './content';
+import { defaultDashboard, type DashboardData } from './dashboard-data';
+
+export interface Props {
+  /** Optional id on the root element. */
+  id?: string;
+  /** Heading element for the title (h1 on the home page). */
+  headingLevel?: 'h1' | 'h2';
+  /** White badge above the title; empty hides it. */
+  badge?: string;
+  /** Title, one item per line on desktop. */
+  title?: string[];
+  /** Lead paragraph under the title. */
+  text?: string;
+  /** Dark pill button; null hides it. */
+  primary?: Action | null;
+  /** White pill button; null hides it. */
+  secondary?: Action | null;
+  /** Labels and numbers inside the dashboard mockup. */
+  dashboard?: DashboardData;
+  /** Avatar photo URLs for the mockup's campaign board; without them it shows neutral slots. */
+  avatars?: string[];
+  /** Extra classes on the root element (layout only). */
+  class?: string;
+}
+
+const {
+  id,
+  headingLevel = 'h1',
+  badge = defaultHero.badge,
+  title = defaultHero.title,
+  text = defaultHero.text,
+  primary = defaultHero.primary,
+  secondary = defaultHero.secondary,
+  dashboard = defaultDashboard,
+  avatars,
+  class: className,
+} = Astro.props;
+
+const Heading = headingLevel;
+---
+
+<section
+  class:list={[
+    'relative pt-[30px] pb-[117px] font-(family-name:--font-sans,ui-sans-serif,system-ui,sans-serif) text-(--color-ink,#090c1c) max-[809px]:pt-2 max-[809px]:pb-[60px]',
+    className,
+  ]}
+  data-section="botly-hero-dashboard"
+  id={id}
+>
+  <!-- Pastel panel behind the copy; the dashboard overlaps its bottom edge. -->
+  <div
+    class="absolute top-[30px] left-5 h-[900px] w-[97%] rounded-(--radius-panel,6rem) bg-[linear-gradient(-47deg,var(--color-panel-from,#fdece6),var(--color-panel-to,#f9e9fd))] max-[809px]:inset-x-2 max-[809px]:top-2 max-[809px]:h-[800px] max-[809px]:w-auto max-[809px]:rounded-[30px]"
+    aria-hidden="true"
+  >
+  </div>
+
+  <div class="relative mx-auto w-full max-w-(--container-site,76.5rem) px-5 pt-[87px] text-center max-[809px]:pt-[39px] min-[1264px]:px-0">
+    {
+      badge && (
+        <p
+          class:list={['m-0 inline-flex h-[39px] items-center rounded-[32px] bg-white px-5 text-[16px] leading-[27.2px] font-medium tracking-[-0.3px]', enter.rise]}
+          data-enter
+          data-stagger="copy"
+        >
+          {badge}
+        </p>
+      )
+    }
+    <Heading
+      class:list={[
+        'm-0 mt-8 font-(family-name:--font-display,ui-sans-serif,system-ui,sans-serif) text-[64px] leading-[76.8px] font-medium tracking-[-4px] max-[809px]:text-[36px] max-[809px]:leading-[43.2px] max-[809px]:tracking-[-2px]',
+        enter.rise,
+      ]}
+      data-enter
+      data-stagger="copy"
+    >
+      {
+        title.map((line, i) => (
+          <>
+            <span class="min-[810px]:block">{line}</span>
+            {i < title.length - 1 && ' '}
+          </>
+        ))
+      }
+    </Heading>
+    {
+      text && (
+        <p
+          class:list={['m-0 mx-auto mt-[15px] max-w-[723px] text-[20px] leading-[34px] tracking-[-0.3px] text-(--color-ink-muted,#484d67)', enter.rise]}
+          data-enter
+          data-stagger="copy"
+        >
+          {text}
+        </p>
+      )
+    }
+    {
+      (primary || secondary) && (
+        <div
+          class:list={['mt-[30px] flex items-center justify-center gap-4 max-[809px]:flex-col', enter.rise]}
+          data-enter
+          data-stagger="copy"
+        >
+          {primary && <PillButton href={primary.href} label={primary.label} tone="dark" />}
+          {secondary && <PillButton href={secondary.href} label={secondary.label} tone="light" />}
+        </div>
+      )
+    }
+    <div class:list={['mt-24 max-[809px]:mt-[60px]', lift]} data-lift>
+      <Dashboard data={dashboard} avatars={avatars} />
+    </div>
+  </div>
+  <SectionMotion client:load />
+  <DashboardLift client:load />
+</section>

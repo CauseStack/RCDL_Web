@@ -1,0 +1,28 @@
+---
+// One page per study in src/content/case-studies.ts.
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import CaseHero from '../../sections/case-hero/CaseHero.astro';
+import ArticleProse from '../../sections/article-prose/ArticleProse.astro';
+import IntegrationPills from '../../sections/integration-pills/IntegrationPills.astro';
+import TestimonialMarquee from '../../sections/testimonial-marquee/TestimonialMarquee.astro';
+import InsightCards from '../../sections/insight-cards/InsightCards.astro';
+import { caseStudies, type CaseStudy } from '../../content/case-studies';
+import { caseBody, caseHero } from '../../content/case-studies';
+import { integrations } from '../../content/shared';
+import { testimonials } from '../../content/home';
+import { insights } from '../../content/home';
+
+export function getStaticPaths() {
+  return caseStudies.map((item) => ({ params: { slug: item.slug }, props: { item } }));
+}
+
+const { item } = Astro.props as { item: CaseStudy };
+---
+
+<SiteLayout title={item.titleLines.join(' ')} description={item.excerpt} type="article">
+  <CaseHero {...caseHero(item)} />
+  <ArticleProse {...caseBody(item)} />
+  <IntegrationPills {...integrations} />
+  <TestimonialMarquee {...testimonials} />
+  <InsightCards {...insights} />
+</SiteLayout>

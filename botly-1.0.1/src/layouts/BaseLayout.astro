@@ -1,0 +1,47 @@
+---
+/**
+ * Page shell: document head (via SeoHead), skip link and landmarks.
+ * The header and footer are sections too: pass them into the named slots,
+ *   <SiteHeader slot="header" />  ...page sections...  <SiteFooter slot="footer" />
+ */
+import '../styles/global.css';
+import SeoHead from '../components/SeoHead.astro';
+import { site } from '../data/site';
+
+export interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  imageAlt?: string;
+  type?: 'website' | 'article';
+  noindex?: boolean;
+}
+
+const props = Astro.props;
+---
+
+<!doctype html>
+<html lang={site.locale} data-smooth-scroll={String(site.smoothScroll)}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <SeoHead {...props} />
+  </head>
+  <body class="flex min-h-dvh flex-col antialiased">
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-pill focus:bg-accent focus:px-4 focus:py-2 focus:font-semibold focus:text-accent-ink"
+    >
+      Skip to content
+    </a>
+    <slot name="header" />
+    <main id="main" tabindex="-1" class="flex-1 outline-none">
+      <slot />
+    </main>
+    <slot name="footer" />
+    <script>
+      import '../scripts/smooth-scroll';
+    </script>
+  </body>
+</html>

@@ -1,0 +1,43 @@
+---
+/**
+ * Scheduled posts mockup (783 × 495 canvas): a faded post card behind, and a
+ * post card in front with a thumbnail, a two-line title, a tag, the publish
+ * date and a "tagged by" pill with avatars.
+ */
+import MockFrame from './MockFrame.astro';
+import AvatarStack from './AvatarStack.astro';
+import PostThumb from './PostThumb.astro';
+import type { RowMockups } from './content';
+
+export interface Props {
+  data: RowMockups['posts'];
+  avatars?: string[];
+}
+
+const { data, avatars } = Astro.props;
+---
+
+<MockFrame width={783} height={495}>
+  <!-- Card behind (lighter, partly covered). -->
+  <div class="absolute top-19 left-274 h-319 w-499 overflow-hidden rounded-[calc(var(--spacing)*24)] bg-white/60">
+    <span class="absolute top-29 left-29 size-111 rounded-[calc(var(--spacing)*14)] bg-[linear-gradient(160deg,#c86cf0,#8a3ff0_45%,#ffb489_75%,#1fb6f0)]"></span>
+    <p class="absolute top-52 left-166 m-0 text-[calc(var(--spacing)*27)] leading-[1.2] font-medium text-(--color-ink,#090c1c)/80">{data.back}</p>
+    <p class="absolute top-171 right-35 m-0 text-[calc(var(--spacing)*20)] text-(--color-ink,#090c1c)/80">{data.backDate}</p>
+    <span class="absolute top-240 right-30 h-50 w-200 rounded-full bg-[#f5ecfb]"></span>
+  </div>
+  <!-- Card in front. -->
+  <div class="absolute top-113 left-94 h-381 w-595 rounded-[calc(var(--spacing)*24)] bg-white">
+    <PostThumb class="absolute top-35 left-35 size-132 rounded-[calc(var(--spacing)*12)]" />
+    <p class="absolute top-55 left-198 m-0 text-[calc(var(--spacing)*32)] leading-[1.62] font-medium tracking-[-0.02em]">
+      {data.title.map((line) => <span class="block">{line}</span>)}
+    </p>
+    <div class="absolute top-210 right-36 left-35 flex items-baseline justify-between text-[calc(var(--spacing)*22)]">
+      <span>{data.tag}</span>
+      <span class="text-(--color-ink-muted,#484d67)">{data.schedule} <span class="text-(--color-ink,#090c1c)">{data.date}</span></span>
+    </div>
+    <div class="absolute top-286 left-35 flex h-60 w-525 items-center gap-16 rounded-full bg-[linear-gradient(90deg,#f8f0f1,#f6eafb)] px-24">
+      <AvatarStack photos={avatars} item="size-35 -ml-9 first:ml-0" />
+      <span class="truncate text-[calc(var(--spacing)*20)] text-(--color-ink-muted,#484d67)">{data.tagged}</span>
+    </div>
+  </div>
+</MockFrame>

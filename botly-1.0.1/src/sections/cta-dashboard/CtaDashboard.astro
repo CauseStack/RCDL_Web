@@ -1,0 +1,98 @@
+---
+/**
+ * Dashboard call to action: a full-width pastel panel with a large title, a
+ * short paragraph and a dark pill button, and the product dashboard mockup
+ * (built in markup) rising from below and clipped by the panel's bottom edge.
+ *
+ * Styling is Tailwind utilities only; colours and fonts read the theme tokens
+ * with a fallback.
+ * Island: SectionMotion.tsx fades the copy and the dashboard in and up 50px as
+ * they scroll into view. Without JavaScript, or with reduced motion, all sits
+ * in place.
+ */
+import SectionMotion from './SectionMotion';
+import Dashboard from './Dashboard.astro';
+import PillButton from './PillButton.astro';
+import { enter } from './motion';
+import { defaultCta, type Action } from './content';
+import { defaultDashboard, type DashboardData } from './dashboard-data';
+
+export interface Props {
+  /** Optional id on the root element. */
+  id?: string;
+  /** Heading element for the title. */
+  headingLevel?: 'h1' | 'h2';
+  /** Large title. */
+  title?: string;
+  /** Paragraph under the title; empty hides it. */
+  text?: string;
+  /** Dark pill button; null hides it. */
+  action?: Action | null;
+  /** Labels and numbers inside the dashboard mockup. */
+  dashboard?: DashboardData;
+  /** Avatar photo URLs for the mockup's campaign board; without them it shows neutral slots. */
+  avatars?: string[];
+  /** Extra classes on the root element (layout only). */
+  class?: string;
+}
+
+const {
+  id,
+  headingLevel = 'h2',
+  title = defaultCta.title,
+  text = defaultCta.text,
+  action = defaultCta.action,
+  dashboard = defaultDashboard,
+  avatars,
+  class: className,
+} = Astro.props;
+
+const Heading = headingLevel;
+---
+
+<section
+  class:list={[
+    'p-5 text-center font-(family-name:--font-sans,ui-sans-serif,system-ui,sans-serif) text-(--color-ink,#090c1c) max-[809px]:px-2.5',
+    className,
+  ]}
+  data-section="botly-cta-dashboard"
+  id={id}
+>
+  <!-- Pastel panel; the dashboard runs past its bottom edge, which clips it. -->
+  <div
+    class="relative h-[780px] overflow-hidden rounded-(--radius-panel,6rem) bg-[linear-gradient(-47deg,var(--color-panel-from,#fdece6),var(--color-panel-to,#f9e9fd))] px-5 pt-[90px] max-[809px]:h-auto max-[809px]:rounded-[30px] max-[809px]:px-[25px] max-[809px]:pt-[45px]"
+  >
+    <Heading
+      class:list={[
+        'm-0 font-(family-name:--font-display,ui-sans-serif,system-ui,sans-serif) text-[72px] leading-[82.8px] font-medium tracking-[-2.5px] max-[809px]:text-[36px] max-[809px]:leading-[41.4px]',
+        enter.rise,
+      ]}
+      data-enter
+      data-stagger="copy"
+    >
+      {title}
+    </Heading>
+    {
+      text && (
+        <p
+          class:list={['m-0 mx-auto mt-4 max-w-[640px] text-[20px] leading-[34px] tracking-[-0.3px] text-(--color-ink-muted,#484d67)', enter.rise]}
+          data-enter
+          data-stagger="copy"
+        >
+          {text}
+        </p>
+      )
+    }
+    {
+      action && (
+        <div class:list={['mt-8', enter.rise]} data-enter data-stagger="copy">
+          <PillButton href={action.href} label={action.label} tone="dark" />
+        </div>
+      )
+    }
+    <div class:list={['mx-auto mt-[145px] max-w-[1165px] max-[809px]:mt-[33px]', enter.rise]} data-enter data-stagger="copy">
+      <Dashboard data={dashboard} avatars={avatars} />
+    </div>
+  </div>
+  <SectionMotion client:idle />
+</section>

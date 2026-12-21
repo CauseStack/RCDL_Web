@@ -1,0 +1,129 @@
+---
+/**
+ * Pricing plans: a gradient badge, a centred heading, a Monthly/Yearly switch
+ * with an orange savings pill, then three plan cards (PlanCard.astro) in a row,
+ * the featured one on a soft lavender gradient. Cards stack under 810px.
+ *
+ * Styling is Tailwind utilities only; colours, fonts and radii read the theme
+ * tokens with a fallback, so the section also works in a project without them.
+ * Islands:
+ * - BillingToggle.tsx switches the prices between monthly and yearly
+ *   (without JavaScript the monthly prices show and the switch is disabled);
+ * - SectionMotion.tsx fades the heading, switch and cards up as they enter.
+ */
+import BillingToggle from './BillingToggle';
+import PlanCard from './PlanCard.astro';
+import SectionMotion from './SectionMotion';
+import { defaultBilling, defaultEyebrow, defaultFeaturesLabel, defaultPlans, defaultTitle, type BillingLabels, type Plan } from './content';
+import { reveal } from './reveal';
+
+export interface Props {
+  /** Optional id on the root element, for in-page links. */
+  id?: string;
+  /** Heading element: 'h1' on a pricing page (larger page-title size), 'h2' elsewhere. */
+  headingLevel?: 'h1' | 'h2';
+  /** Small badge above the title; empty hides it. */
+  eyebrow?: string;
+  /** Heading, one string per line. */
+  title?: string[];
+  /** Labels of the billing switch, the unit line and the periods. */
+  billing?: BillingLabels;
+  /** Label above each plan's feature list. */
+  featuresLabel?: string;
+  /** The plan cards (three fill the row). */
+  plans?: Plan[];
+  /** Extra classes on the root element (layout only). */
+  class?: string;
+}
+
+const {
+  id,
+  headingLevel = 'h2',
+  eyebrow = defaultEyebrow,
+  title = defaultTitle,
+  billing = defaultBilling,
+  featuresLabel = defaultFeaturesLabel,
+  plans = defaultPlans,
+  class: className,
+} = Astro.props;
+
+const Heading = headingLevel;
+
+/** Title sizes: section heading (h2) or page title (h1, pricing page). */
+const titleSizes = {
+  h2: 'max-w-[36rem] text-[2.25rem] leading-[1.3] tracking-[-2.2px] min-[810px]:text-[3rem]',
+  h1: 'text-[2.5rem] leading-[1.2] tracking-[-1.6px] min-[810px]:text-[4rem] min-[810px]:tracking-[-4px]',
+} as const;
+
+/** "Monthly" / "Yearly" labels beside the switch. */
+const toggleLabel = 'text-[0.875rem] leading-[1.7] font-medium text-[#333333]';
+---
+
+<section
+  class:list={[
+    'group/plans bg-(--color-bg,#ffffff) pt-[60px] pb-0 font-(family-name:--font-sans,ui-sans-serif,system-ui,sans-serif) tracking-[-0.3px] text-(--color-ink,#090c1c) min-[810px]:pt-[130px]',
+    className,
+  ]}
+  data-section="botly-pricing-plans"
+  data-billing="monthly"
+  id={id}
+>
+  <div class="mx-auto max-w-(--container-site,76.5rem) px-5 min-[810px]:px-6 min-[1272px]:px-0">
+    <div class="flex flex-col items-center text-center">
+      {
+        eyebrow && (
+          <p
+            class:list={[
+              'm-0 rounded-[32px] bg-[linear-gradient(297deg,var(--color-chip-from,#eef3fc)_0%,var(--color-chip-to,#ffecf3)_100%)] px-5 py-1.5 text-[1rem] leading-[1.7] font-medium',
+              reveal.rise,
+            ]}
+            data-enter
+          >
+            {eyebrow}
+          </p>
+        )
+      }
+      <Heading
+        class:list={[
+          'mx-auto mt-8 mb-0 font-(family-name:--font-display,ui-sans-serif,system-ui,sans-serif) font-medium',
+          titleSizes[headingLevel],
+          reveal.rise,
+        ]}
+        data-enter
+      >
+        {title.map((line) => <span class="block">{line}</span>)}
+      </Heading>
+
+      <div class:list={['mt-[55px] flex items-center min-[810px]:mt-20', reveal.rise]} data-enter>
+        <span class={toggleLabel}>{billing.monthly}</span>
+        <button
+          type="button"
+          role="switch"
+          aria-checked="true"
+          aria-label={`${billing.monthly} billing`}
+          disabled
+          data-billing-switch
+          class="relative mx-3 h-[23px] w-[47px] flex-none cursor-pointer rounded-[36px] border-none bg-[color-mix(in_srgb,var(--color-accent,#4f46e5)_75%,white)] p-0 [transition:background-color_0.3s_ease] group-data-[billing=yearly]/plans:bg-(--color-ink-muted,#484d67) focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-(--color-accent,#4f46e5) disabled:cursor-default motion-reduce:transition-none"
+        >
+          <span
+            class="absolute top-1 left-1 size-[15px] translate-x-6 rounded-full bg-(--color-bg,#ffffff) [transition:translate_0.3s_cubic-bezier(0.22,1,0.36,1)] group-data-[billing=yearly]/plans:translate-x-0 motion-reduce:transition-none"
+          ></span>
+        </button>
+        <span class={toggleLabel}>{billing.yearly}</span>
+        {
+          billing.badge && (
+            <span class="ml-2.5 inline-flex h-7 items-center rounded-[30px] bg-(--color-accent-2,#ff8600) px-2.5 font-(family-name:--font-display,ui-sans-serif,system-ui,sans-serif) text-[0.875rem] leading-[1.7] font-medium text-(--color-accent-ink,#ffffff)">
+              {billing.badge}
+            </span>
+          )
+        }
+      </div>
+    </div>
+
+    <ul class="m-0 mt-[34px] grid list-none gap-6 p-0 text-left min-[810px]:grid-cols-3" role="list">
+      {plans.map((plan) => <PlanCard plan={plan} featuresLabel={featuresLabel} billing={billing} />)}
+    </ul>
+  </div>
+  <BillingToggle client:idle />
+  <SectionMotion client:idle />
+</section>

@@ -1,0 +1,71 @@
+---
+/**
+ * Colour icons for the three features (original drawings on a 56×56 grid):
+ * an insight panel, a rocket and a megaphone, in pink, blue and violet.
+ */
+import type { FeatureIconName } from './content';
+import { uid } from './chart';
+
+export interface Props {
+  name: FeatureIconName;
+  class?: string;
+}
+
+const { name, class: className } = Astro.props;
+const id = uid('icon');
+---
+
+<svg class={className} viewBox="0 0 56 56" aria-hidden="true">
+  {
+    name === 'insight' && (
+      <>
+        <defs>
+          <linearGradient id={id} x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#ff9aa6" />
+            <stop offset="1" stop-color="#ff4f7b" />
+          </linearGradient>
+        </defs>
+        <rect x="0" y="10" width="56" height="40" rx="7" fill={`url(#${id})`} />
+        <rect x="0" y="6" width="22" height="8" rx="4" fill="#ff8a98" />
+        <circle cx="6" cy="10" r="1.4" fill="#fff" />
+        <circle cx="11" cy="10" r="1.4" fill="#fff" />
+        <circle cx="16" cy="10" r="1.4" fill="#fff" />
+        <path d="M12 38l9-9 7 6 13-13" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+        <circle cx="41" cy="22" r="3.5" fill="#fff" />
+      </>
+    )
+  }
+  {
+    name === 'rocket' && (
+      <>
+        <defs>
+          <linearGradient id={id} x1="0" y1="1" x2="1" y2="0">
+            <stop offset="0" stop-color="#3f8cff" />
+            <stop offset="1" stop-color="#9fd0ff" />
+          </linearGradient>
+        </defs>
+        <path d="M50 4c-12 0-22 6-28 16l-6 10 10 10 10-6c10-6 16-16 16-28z" fill={`url(#${id})`} />
+        <circle cx="35" cy="21" r="5" fill="#fff" />
+        <circle cx="35" cy="21" r="2.6" fill="#3f8cff" />
+        <path d="M18 22l-10 2-6 9 12-1zM34 38l-2 10-9 6 1-12z" fill="#69a9ff" />
+        <path d="M16 36c-4 2-7 6-8 12 6-1 10-4 12-8z" fill="#bfe0ff" />
+      </>
+    )
+  }
+  {
+    name === 'megaphone' && (
+      <>
+        <defs>
+          <linearGradient id={id} x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#c04cf0" />
+            <stop offset="1" stop-color="#f3a6ff" />
+          </linearGradient>
+        </defs>
+        <rect x="0" y="18" width="14" height="16" rx="3" fill="#b43ee8" />
+        <path d="M14 18l20-10v36L14 34z" fill={`url(#${id})`} />
+        <path d="M6 34h7l3 13a3 3 0 0 1-3 3h-1a3 3 0 0 1-3-3z" fill="#d77bf5" />
+        <path d="M42 26h10M40 16l8-5M40 36l8 5" stroke="#e48bfb" stroke-width="3.5" stroke-linecap="round" />
+      </>
+    )
+  }
+</svg>

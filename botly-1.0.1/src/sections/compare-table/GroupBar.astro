@@ -1,0 +1,28 @@
+---
+/**
+ * The tinted bar that opens a feature group: a layers icon and the group name
+ * on a soft peach-to-lavender gradient, 82px tall.
+ */
+export interface Props {
+  name: string;
+  /** Gap between icon and name: 32px in the desktop table, 24px in the stacked mobile lists. */
+  gap?: 'table' | 'list';
+}
+
+const { name, gap = 'table' } = Astro.props;
+
+const gaps = { table: 'gap-8', list: 'gap-6' } as const;
+---
+
+<div
+  class:list={[
+    'flex h-[82px] items-center rounded-(--radius-card,1rem) bg-[linear-gradient(94deg,#f8f4f3_0%,var(--color-panel-to,#f9e9fd)_100%)] px-6 text-left text-[1.25rem] leading-[1.7] font-medium text-(--color-ink,#090c1c)',
+    gaps[gap],
+  ]}
+>
+  <svg class="size-6 flex-none" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+    <path d="M12 4.5l8.5 4.25L12 13 3.5 8.75z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" />
+    <path d="M3.5 12.75L12 17l8.5-4.25" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+  </svg>
+  <span>{name}</span>
+</div>

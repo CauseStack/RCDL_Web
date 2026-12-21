@@ -1,0 +1,50 @@
+---
+/**
+ * CRM mockup (760 × 237 canvas): a pill with client avatars, a search pill,
+ * an add pill and a refresh button on top; a trend chart and three client
+ * rows below.
+ */
+import MockFrame from './MockFrame.astro';
+import AvatarStack from './AvatarStack.astro';
+import LineChart from './LineChart.astro';
+import ClientTable from './ClientTable.astro';
+import type { GridMockups } from './content';
+
+export interface Props {
+  data: GridMockups['crm'];
+  /** Four photos for the client pill, then one per row. */
+  avatars?: string[];
+}
+
+const { data, avatars = [] } = Astro.props;
+const pill = 'absolute top-0 flex h-42 items-center rounded-full bg-[linear-gradient(90deg,#fcf0f3,#f6ecfb)] text-(--color-ink-muted,#484d67)';
+---
+
+<MockFrame width={760} height={237}>
+  <div class:list={[pill, 'left-0 w-281 gap-14 pl-16']}>
+    <AvatarStack photos={avatars.slice(0, 4)} count={4} item="size-23 -ml-6 first:ml-0" />
+    <span>{data.clients}</span>
+  </div>
+  <div class:list={[pill, 'left-297 w-229 gap-12 pl-24']}>
+    <svg class="size-18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+      <circle cx="11" cy="11" r="7.5" />
+      <path d="m21 21-4.6-4.6" />
+    </svg>
+    <span>{data.search}</span>
+  </div>
+  <div class:list={[pill, 'right-50 gap-10 px-20']}>
+    <svg class="size-18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+      <path d="M12 4v16M4 12h16" />
+    </svg>
+    <span>{data.add}</span>
+  </div>
+  <span class="absolute top-0 right-2 grid size-42 place-items-center rounded-full bg-[#fbe9f3]">
+    <svg class="size-20" viewBox="0 0 24 24" fill="none" stroke="#10132d" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M19 9a7.5 7.5 0 0 0-13-2.5L4 9M5 15a7.5 7.5 0 0 0 13 2.5l2-2.5M4 4v5h5M20 20v-5h-5" />
+    </svg>
+  </span>
+  <div class="absolute top-55 left-0 h-182 w-281 rounded-[calc(var(--spacing)*16)] bg-white">
+    <LineChart months={data.months} tone="pink" width={281} height={137} plotHeight={105} labelSize={14} inset={23} class="absolute top-32 left-0 w-281" />
+  </div>
+  <ClientTable rows={data.rows} avatars={avatars.slice(4)} class="absolute top-55 left-297 w-461" />
+</MockFrame>

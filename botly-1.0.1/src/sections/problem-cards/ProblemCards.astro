@@ -1,0 +1,122 @@
+---
+/**
+ * Problem cards: a soft pastel panel with a white badge and a two-line title,
+ * then three columns, each a product mockup card (visitor trend chart, revenue
+ * bars, task board; built in markup) above a colour icon, a title and a
+ * paragraph.
+ *
+ * Styling is Tailwind utilities only; colours and fonts read the theme tokens
+ * with a fallback.
+ * Island: SectionMotion.tsx fades the badge and title in and up 50px, and
+ * fades each column in, as they scroll into view. Without JavaScript, or with
+ * reduced motion, all sits in place.
+ */
+import SectionMotion from './SectionMotion';
+import MockInsights from './MockInsights.astro';
+import MockRevenue from './MockRevenue.astro';
+import MockBoard from './MockBoard.astro';
+import FeatureIcon from './FeatureIcon.astro';
+import { enter } from './motion';
+import { defaultProblem, defaultMockups, type Feature, type ProblemMockups } from './content';
+
+export interface Props {
+  /** Optional id on the root element. */
+  id?: string;
+  /** Heading element for the title. */
+  headingLevel?: 'h1' | 'h2';
+  /** White badge above the title; empty hides it. */
+  badge?: string;
+  /** Title, one item per line on desktop. */
+  title?: string[];
+  /** Three features, one under each mockup card (in order). */
+  features?: Feature[];
+  /** Labels and numbers inside the three mockup cards. */
+  mockups?: ProblemMockups;
+  /** Avatar photo URLs for the task board; without them it shows neutral slots. */
+  avatars?: string[];
+  /** Extra classes on the root element (layout only). */
+  class?: string;
+}
+
+const {
+  id,
+  headingLevel = 'h2',
+  badge = defaultProblem.badge,
+  title = defaultProblem.title,
+  features = defaultProblem.features,
+  mockups = defaultMockups,
+  avatars,
+  class: className,
+} = Astro.props;
+
+const Heading = headingLevel;
+const subHeading = headingLevel === 'h1' ? 'h2' : 'h3';
+const SubHeading = subHeading;
+---
+
+<section
+  class:list={[
+    'px-5 font-(family-name:--font-sans,ui-sans-serif,system-ui,sans-serif) text-(--color-ink,#090c1c) max-[809px]:px-2',
+    className,
+  ]}
+  data-section="botly-problem-cards"
+  id={id}
+>
+  <!-- Pastel panel: full width minus the side gutter. -->
+  <div
+    class="rounded-(--radius-panel,6rem) bg-[linear-gradient(-47deg,var(--color-panel-from,#fdece6),var(--color-panel-to,#f9e9fd))] px-5 pt-[130px] pb-[157px] max-[809px]:rounded-[30px] max-[809px]:px-3 max-[809px]:pt-[60px] max-[809px]:pb-[82px]"
+  >
+    <div class="mx-auto w-full max-w-(--container-site,76.5rem)">
+      <div class="text-center">
+        {
+          badge && (
+            <p
+              class:list={['m-0 inline-flex h-[39px] items-center rounded-[32px] bg-white px-5 text-[16px] leading-[27.2px] font-medium tracking-[-0.3px]', enter.rise]}
+              data-enter
+              data-stagger="head"
+            >
+              {badge}
+            </p>
+          )
+        }
+        <Heading
+          class:list={[
+            'm-0 mt-8 font-(family-name:--font-display,ui-sans-serif,system-ui,sans-serif) text-[64px] leading-[76.8px] font-medium tracking-[-4px] max-[809px]:text-[36px] max-[809px]:leading-[43.2px] max-[809px]:tracking-[-2px]',
+            enter.rise,
+          ]}
+          data-enter
+          data-stagger="head"
+        >
+          {
+            title.map((line, i) => (
+              <>
+                <span class="min-[810px]:block">{line}</span>
+                {i < title.length - 1 && ' '}
+              </>
+            ))
+          }
+        </Heading>
+      </div>
+
+      <ul class="m-0 mt-[117px] grid list-none grid-cols-3 gap-6 p-0 max-[809px]:mt-10 max-[809px]:grid-cols-1 max-[809px]:gap-[89px]">
+        {
+          features.map((feature, i) => (
+            <li class:list={[enter.fade]} data-enter data-stagger="columns" data-item="feature">
+              {i === 0 && <MockInsights data={mockups.insights} />}
+              {i === 1 && <MockRevenue data={mockups.revenue} />}
+              {i === 2 && <MockBoard data={mockups.board} avatars={avatars} />}
+              <FeatureIcon name={feature.icon} class="mt-[55px] block size-14 max-[809px]:mt-14" />
+              <SubHeading class="m-0 mt-8 font-(family-name:--font-display,ui-sans-serif,system-ui,sans-serif) text-[24px] leading-[36px] font-medium tracking-[-1px]">
+                {feature.title}
+              </SubHeading>
+              <p class="m-0 mt-[11px] max-w-[360px] text-[16px] leading-[27.2px] tracking-[-0.3px] text-(--color-ink-muted,#484d67) max-[809px]:max-w-[322px]">
+                {feature.text}
+              </p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+  <SectionMotion client:idle />
+</section>

@@ -1,0 +1,30 @@
+---
+/**
+ * Overlapping round avatars. Without photo URLs each avatar is a neutral
+ * lavender slot (no face); pass full image URLs to show people.
+ */
+export interface Props {
+  /** Photo URLs; missing entries render the neutral slot. */
+  photos?: string[];
+  /** How many avatars to draw. */
+  count?: number;
+  /** Size and overlap classes for each avatar (mockup pixels). */
+  item?: string;
+  class?: string;
+}
+
+const { photos = [], count = 3, item = 'size-24 -ml-6 first:ml-0', class: className } = Astro.props;
+const slots = Array.from({ length: count }, (_, i) => photos[i]);
+---
+
+<span class:list={['flex', className]} aria-hidden="true">
+  {
+    slots.map((src) =>
+      src ? (
+        <img class:list={['block shrink-0 rounded-full bg-[#eadcf4] object-cover', item]} src={src} alt="" width="48" height="48" loading="lazy" decoding="async" />
+      ) : (
+        <span class:list={['block shrink-0 rounded-full bg-[linear-gradient(160deg,#eadcf4,#f6dfe6)]', item]} />
+      )
+    )
+  }
+</span>

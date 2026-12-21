@@ -1,0 +1,59 @@
+/*
+ * Global stylesheet: Tailwind CSS, the design tokens and a small base layer.
+ *
+ * Only pages and layouts rely on this file. Sections in src/sections/ never
+ * need it: they style themselves with scoped styles that read the tokens with
+ * fallbacks, so they also work when copied into another Tailwind v4 project.
+ * Font packages (e.g. @fontsource-variable/<family>) are imported here too.
+ */
+@import "tailwindcss";
+@import "@fontsource-variable/geist";
+@import "@fontsource-variable/inter";
+@import "lenis/dist/lenis.css";
+@import "./theme.css";
+@source not "../../DESIGN.md";
+@source not "../../README.md";
+@source not "../../.aymu";
+@source not "../**/DESIGN.md";
+
+@layer base {
+  html {
+    background-color: var(--color-bg);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    min-height: 100dvh;
+    overflow-x: clip;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background-color: color-mix(in srgb, var(--color-accent) 22%, transparent);
+    color: var(--color-ink);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}

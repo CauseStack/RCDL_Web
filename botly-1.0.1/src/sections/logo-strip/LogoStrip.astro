@@ -1,0 +1,73 @@
+---
+/**
+ * Logo strip: a centred caption over five brand wordmarks in one row
+ * (72px apart). Below 810px the caption wraps and the logos sit in a two-column
+ * grid of 140×64 cells, the last one centred.
+ *
+ * Styling is Tailwind utilities only; colours and fonts read the theme tokens
+ * with a fallback.
+ * - SectionMotion.tsx (React island): the caption and the logos fade and rise
+ *   in one after another as the strip scrolls into view.
+ * BrandMark.astro draws each invented brand (marks.ts); content.ts holds the sample copy.
+ */
+import BrandMark from './BrandMark.astro';
+import SectionMotion from './SectionMotion';
+import { reveal } from './reveal';
+import { defaultCaption, defaultLogos, type BrandLogo } from './content';
+
+export interface Props {
+  /** Optional id on the root element. */
+  id?: string;
+  /** Line above the logos; empty hides it. */
+  caption?: string;
+  /** The brands (five on the source). */
+  logos?: BrandLogo[];
+  /** Extra classes on the root element (layout only). */
+  class?: string;
+}
+
+const { id, caption = defaultCaption, logos = defaultLogos, class: className } = Astro.props;
+---
+
+<section
+  class:list={[
+    'bg-(--color-bg,#ffffff) px-[30px] pb-40 font-(family-name:--font-sans,ui-sans-serif,system-ui,sans-serif) max-[809.98px]:px-5 max-[809.98px]:pb-[30px]',
+    className,
+  ]}
+  data-section="botly-logo-strip"
+  id={id}
+>
+  <div class="mx-auto max-w-(--container-site,76.5rem) text-center">
+    {
+      caption && (
+        <p
+          class:list={['m-0 text-[1.25rem] leading-[1.7] tracking-[-0.3px] text-(--color-ink-muted,#484d67)', reveal.rise]}
+          data-enter
+          data-stagger="logos"
+        >
+          {caption}
+        </p>
+      )
+    }
+    <ul
+      class="m-0 mt-10 flex list-none flex-wrap items-center justify-center gap-[72px] p-0 max-[809.98px]:grid max-[809.98px]:grid-cols-[repeat(2,140px)] max-[809.98px]:gap-6"
+      role="list"
+    >
+      {
+        logos.map((logo) => (
+          <li
+            class:list={[
+              'flex h-16 items-center justify-center max-[809.98px]:w-[140px] max-[809.98px]:last:odd:col-span-2 max-[809.98px]:last:odd:justify-self-center',
+              reveal.rise,
+            ]}
+            data-enter
+            data-stagger="logos"
+          >
+            <BrandMark mark={logo.mark} name={logo.name} class="block h-16 w-auto max-[809.98px]:h-auto max-[809.98px]:max-h-16 max-[809.98px]:max-w-[140px]" />
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+  <SectionMotion client:idle />
+</section>

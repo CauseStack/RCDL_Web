@@ -1,0 +1,22 @@
+---
+/**
+ * Post thumbnail drawn in SVG (no photo): a paper rocket on a sage tile, for
+ * the social post mockups. Size it with a class.
+ */
+export interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+---
+
+<svg class={className} viewBox="0 0 64 64" aria-hidden="true">
+  <rect width="64" height="64" fill="#a9b6b2" />
+  <circle cx="14" cy="52" r="9" fill="#e9eeec" />
+  <circle cx="22" cy="55" r="7" fill="#e9eeec" />
+  <path d="M18 40c6-12 18-20 32-22-2 14-10 26-22 32z" fill="#dfe6ee" />
+  <path d="M18 40l-8 2 6-10 8-1zM28 50l-2 8 10-6 1-8z" fill="#d8323f" />
+  <circle cx="36" cy="32" r="4.5" fill="#2d3a55" />
+  <circle cx="36" cy="32" r="2.2" fill="#8fa3c4" />
+  <path d="M16 44c-3 1-6 4-7 9 5-1 8-4 9-7z" fill="#f5a623" />
+</svg>

@@ -1,0 +1,34 @@
+---
+/**
+ * Mockup card 2 (392 × 464 canvas): a faded channel row peeking in at the top
+ * and a campaign revenue bar chart that runs off the right edge.
+ */
+import MockFrame from './MockFrame.astro';
+import BarChart from './BarChart.astro';
+import AppGlyph from './AppGlyph.astro';
+import type { ProblemMockups } from './content';
+
+export interface Props {
+  data: ProblemMockups['revenue'];
+}
+
+const { data } = Astro.props;
+---
+
+<MockFrame width={392} height={464} class="rounded-(--radius-card,1rem) bg-white">
+  <div class="absolute -top-20 left-40 flex h-93 w-400 items-end gap-16 rounded-[calc(var(--spacing)*20)] bg-(--color-surface-2,#f8f9fb) px-24 pb-13 opacity-60">
+    <span class="grid size-48 shrink-0 place-items-center rounded-full bg-[#eef1f8]">
+      <AppGlyph name={data.channel.app} class="size-28 opacity-70" />
+    </span>
+    <span class="flex flex-col self-center pt-20 text-(--color-ink-soft,#7c8094)">
+      <span class="font-medium">{data.channel.name}</span>
+      <span class="text-[calc(var(--spacing)*14)]">{data.channel.dates}</span>
+    </span>
+    <span class="ml-auto self-center pt-20 pr-40 font-medium text-(--color-ink-soft,#7c8094)">{data.channel.amount}</span>
+  </div>
+  <div class="absolute top-99 left-40 h-332 w-391 rounded-[calc(var(--spacing)*20)] bg-(--color-surface,#f4f5f8) px-24 pt-35">
+    <p class="m-0 text-[calc(var(--spacing)*20)] leading-[1.4] font-semibold tracking-[-0.01em]">{data.title}</p>
+    <p class="m-0 mt-4 text-(--color-ink-soft,#7c8094)">{data.text}</p>
+    <BarChart bars={data.bars} highlight={data.highlight} class="absolute bottom-33 left-10 h-200 w-372 grid-cols-6" />
+  </div>
+</MockFrame>

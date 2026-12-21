@@ -1,0 +1,157 @@
+---
+/**
+ * Testimonial marquee: a gradient badge, a centred two-line heading, then two
+ * full-bleed rows of testimonial cards (TestimonialCard.astro) that scroll
+ * forever in opposite directions, the top row to the right, the bottom row to
+ * the left, at `speed` pixels per second. Each row is a track holding the list
+ * and an aria-hidden copy; hovering a row pauses it. With reduced motion the
+ * rows stop, the copies hide and each row scrolls sideways by hand.
+ *
+ * Styling is Tailwind utilities only; colours, fonts and radii read the theme
+ * tokens with a fallback, so the section also works in a project without them.
+ * The rows run on CSS keyframes (also without JavaScript). Islands:
+ * - MarqueeMotion.tsx pauses the rows while the section is off screen (and
+ *   stops them for automated browsers, so screenshots are stable);
+ * - SectionMotion.tsx fades the badge and heading up as they enter.
+ */
+import MarqueeMotion from './MarqueeMotion';
+import SectionMotion from './SectionMotion';
+import TestimonialCard from './TestimonialCard.astro';
+import { defaultEyebrow, defaultTestimonials, defaultTitle, type Testimonial } from './content';
+import { reveal } from './reveal';
+
+export interface Props {
+  /** Optional id on the root element, for in-page links. */
+  id?: string;
+  /** Heading element for the title. */
+  headingLevel?: 'h1' | 'h2';
+  /** Small badge above the title; empty hides it. */
+  eyebrow?: string;
+  /** Heading, one string per line. */
+  title?: string[];
+  /** The cards. The top row shows them in order, the bottom row starts half way through the list. */
+  testimonials?: Testimonial[];
+  /** Scroll speed of both rows, in pixels per second. */
+  speed?: number;
+  /** Extra classes on the root element (layout only). */
+  class?: string;
+}
+
+const {
+  id,
+  headingLevel = 'h2',
+  eyebrow = defaultEyebrow,
+  title = defaultTitle,
+  testimonials = defaultTestimonials,
+  speed = 25,
+  class: className,
+} = Astro.props;
+
+const Heading = headingLevel;
+
+/** Card width plus the gap after it (TestimonialCard.astro: w-[420px] mr-6), in px. */
+const CARD_STEP = 420 + 24;
+/** Seconds for one full loop: the list's width at `speed` px/s (the source moves 25 px/s). */
+const loopSeconds = (testimonials.length * CARD_STEP) / Math.max(1, speed);
+
+const half = Math.floor(testimonials.length / 2);
+const rows = [
+  { items: testimonials, direction: 'right' as const },
+  { items: [...testimonials.slice(half), ...testimonials.slice(0, half)], direction: 'left' as const },
+];
+
+/** CSS keyframe marquee per direction (the keyframes are in the <style> below). */
+const trackAnimations = {
+  right: 'animate-[botly-testimonial-marquee-right_var(--loop,142s)_linear_infinite]',
+  left: 'animate-[botly-testimonial-marquee-left_var(--loop,142s)_linear_infinite]',
+} as const;
+
+const listClass = 'm-0 flex list-none p-0';
+---
+
+<section
+  class:list={[
+    'group/marquee overflow-hidden bg-(--color-bg,#ffffff) pt-[60px] pb-0 font-(family-name:--font-sans,ui-sans-serif,system-ui,sans-serif) tracking-[-0.3px] text-(--color-ink,#090c1c) min-[810px]:pt-[130px]',
+    className,
+  ]}
+  data-section="botly-testimonial-marquee"
+  id={id}
+  style={`--loop: ${loopSeconds.toFixed(2)}s`}
+>
+  <div class="mx-auto flex max-w-(--container-site,76.5rem) flex-col items-center px-5 text-center min-[810px]:px-6">
+    {
+      eyebrow && (
+        <p
+          class:list={[
+            'm-0 rounded-[32px] bg-[linear-gradient(297deg,var(--color-chip-from,#eef3fc)_0%,var(--color-chip-to,#ffecf3)_100%)] px-5 py-1.5 text-[1rem] leading-[1.7] font-medium',
+            reveal.rise,
+          ]}
+          data-enter
+        >
+          {eyebrow}
+        </p>
+      )
+    }
+    <Heading
+      class:list={[
+        'mx-auto mt-8 mb-0 max-w-[36rem] font-(family-name:--font-display,ui-sans-serif,system-ui,sans-serif) text-[2.25rem] leading-[1.3] font-medium tracking-[-2.2px] min-[810px]:text-[3rem]',
+        reveal.rise,
+      ]}
+      data-enter
+    >
+      {title.map((line) => <span class="block">{line}</span>)}
+    </Heading>
+  </div>
+
+  <div class="mt-[30px] grid gap-[27px] text-left min-[810px]:mt-20">
+    {
+      rows.map((row, rowIndex) => (
+        <div class="group/row overflow-hidden pl-5 motion-reduce:overflow-x-auto min-[810px]:pl-0">
+          <div
+            class:list={[
+              'flex w-max group-hover/row:[animation-play-state:paused] group-data-[marquee=paused]/marquee:[animation-play-state:paused] group-data-[marquee=off]/marquee:animate-none motion-reduce:animate-none',
+              trackAnimations[row.direction],
+            ]}
+          >
+            <ul class={listClass} role="list">
+              {row.items.map((item) => (
+                <TestimonialCard item={item} original={rowIndex === 0} eager />
+              ))}
+            </ul>
+            <ul class:list={[listClass, 'motion-reduce:hidden']} role="list" aria-hidden="true">
+              {row.items.map((item) => (
+                <TestimonialCard item={item} />
+              ))}
+            </ul>
+          </div>
+        </div>
+      ))
+    }
+  </div>
+  <MarqueeMotion client:idle />
+  <SectionMotion client:idle />
+</section>
+
+<style>
+  /* Keyframes for the CSS marquee (the animate-[…] utilities above name them).
+     They live here so the section needs no setup in another project. Each track
+     holds the list twice, so moving it by half its width loops seamlessly. The
+     right-moving row starts half way, so both rows show their first card at
+     the left edge at rest. */
+  @keyframes botly-testimonial-marquee-right {
+    from {
+      transform: translateX(-50%);
+    }
+    to {
+      transform: translateX(0);
+    }
+  }
+  @keyframes botly-testimonial-marquee-left {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+</style>
