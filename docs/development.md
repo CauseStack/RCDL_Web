@@ -82,6 +82,9 @@ anyone-with-the-link Viewer access (with optional `GOOGLE_API_KEY` fallback).
 Private builds use `pnpm build:private` and require `GOOGLE_ACCESS_TOKEN` or
 Google service-account JSON/file credentials shared on the spreadsheet.
 
+Use [release verification](release-verification.md) for the final sheet,
+generated snapshot, static build and frontend review.
+
 When changing a sheet contract:
 
 1. Update `publishing/content-schema.json`.

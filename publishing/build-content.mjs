@@ -60,18 +60,64 @@ const publicFields = {
 
 const sanitize = (tab, rows) => rows
   .filter(active)
-  .map(row => Object.fromEntries((publicFields[tab] ?? []).map(field => [field, row[field] ?? ''])))
+  .filter(row => tab !== 'Photos' || row.permission_confirmed === 'TRUE')
+  .filter(row => tab !== 'ProductPhotos' || row.permission_confirmed === 'TRUE')
+  .map(row => {
+    const sanitized = Object.fromEntries((publicFields[tab] ?? []).map(field => [field, row[field] ?? '']))
+    if (tab === 'Products' && row.credit_approved !== 'TRUE') sanitized.producer_credit = ''
+    if (tab === 'Contributions' && row.credit_approved !== 'TRUE') sanitized.public_credit = ''
+    return sanitized
+  })
 
 for (const [tab, rows] of Object.entries(tabs)) {
   const idField = schema.headers[tab][0]
   const ids = rows.map(row => row[idField]).filter(Boolean)
   const duplicates = ids.filter((id, index) => ids.findIndex(candidate => candidate.toLowerCase() === id.toLowerCase()) !== index)
   if (duplicates.length) throw new Error(`${tab}: duplicate ${idField} values: ${[...new Set(duplicates)].join(', ')}`)
+
+  for (const row of rows) {
+    if (row.status && !schema.choices.status.includes(row.status)) {
+      throw new Error(`${tab}: unsupported status "${row.status}"`)
+    }
+    if (row.visible && !schema.choices.visible.includes(row.visible)) {
+      throw new Error(`${tab}: visible must be TRUE or FALSE`)
+    }
+    if (row.permission_confirmed && !schema.choices.permission_confirmed.includes(row.permission_confirmed)) {
+      throw new Error(`${tab}: permission_confirmed must be TRUE or FALSE`)
+    }
+    if (row.credit_approved && !schema.choices.credit_approved.includes(row.credit_approved)) {
+      throw new Error(`${tab}: credit_approved must be TRUE or FALSE`)
+    }
+  }
 }
 
 const publicTabs = Object.fromEntries(
   Object.entries(tabs).map(([tab, rows]) => [tab, sanitize(tab, rows)])
 )
+
+const slugPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
+for (const event of publicTabs.Events ?? []) {
+  if (!slugPattern.test(event.slug)) throw new Error(`Events/${event.event_id}: slug must be lowercase kebab-case`)
+}
+for (const product of publicTabs.Products ?? []) {
+  if (!slugPattern.test(product.slug)) throw new Error(`Products/${product.product_id}: slug must be lowercase kebab-case`)
+}
+
+const eventIds = new Set((publicTabs.Events ?? []).map(row => row.event_id))
+const productIds = new Set((publicTabs.Products ?? []).map(row => row.product_id))
+for (const tab of ['Photos', 'Contributions', 'Updates', 'Needs']) {
+  for (const row of publicTabs[tab] ?? []) {
+    if (row.event_id && !eventIds.has(row.event_id)) {
+      throw new Error(`${tab}: unknown public event_id ${row.event_id}`)
+    }
+  }
+}
+for (const row of publicTabs.ProductPhotos ?? []) {
+  if (row.product_id && !productIds.has(row.product_id)) {
+    throw new Error(`ProductPhotos: unknown public product_id ${row.product_id}`)
+  }
+}
+
 const siteRows = publicTabs.Site ?? []
 if (siteRows.length !== 1) {
   throw new Error(`Site: expected exactly one approved visible row, found ${siteRows.length}`)

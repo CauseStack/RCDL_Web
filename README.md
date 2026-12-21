@@ -27,3 +27,7 @@ The build reads every tab directly from Google and generates `src/generated/cont
 
 Use the [Google Sheets build checklist](docs/google-sheets-checklist.md) for tab
 names, sharing, URL and token requirements.
+Use [Google Drive and Sheets operations](docs/google-drive-and-sheets.md) for the
+recommended folder layout and ongoing sheet update/rollback process.
+Use [release verification](docs/release-verification.md) for the final sheet,
+build, route and frontend checks.
