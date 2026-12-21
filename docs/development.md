@@ -1,15 +1,20 @@
 # Development
 
-This repository separates RCDL project files from the supplied Astro template.
+The repository root is the Astro application. RCDL project files live alongside the
+application rather than in a nested template project.
 
 ## Repository map
 
 - `assets/` - approved shared brand assets.
-- `botly-1.0.1/` - preserved Botly Astro template, including its license and credits.
+- `astro.config.mjs`, `tsconfig.json`, `pnpm-lock.yaml` - root Astro configuration
+  and dependencies.
+- `public/` - root public assets.
+- `src/` - Astro application source plus RCDL content-selection code.
 - `docs/` - project planning and contributor guidance.
 - `publishing/` - content schema, sheet templates and the publisher build-request script.
-- `src/` - RCDL build and content-selection code.
 - `test/` - RCDL Node.js content tests.
+- `TEMPLATE-README.md`, `TEMPLATE-DESIGN.md`, `LICENSES.md`,
+  `PHOTO-CREDITS.md` - preserved template documentation and legal/credit records.
 
 ## Prerequisites
 
@@ -18,33 +23,26 @@ This repository separates RCDL project files from the supplied Astro template.
 
 ## Common commands
 
-Run RCDL tests from the repository root:
+Run all RCDL tests from the repository root:
 
 ```sh
 pnpm test
 ```
 
-Run or build the preserved Astro template:
+Run Astro locally or validate/build the application:
 
 ```sh
 pnpm dev
+pnpm check
 pnpm build
 ```
 
-The root scripts delegate template commands to `botly-1.0.1/`. Astro dependencies and their lockfile remain in that directory.
-
-Template-only commands can also be run directly:
-
-```sh
-cd botly-1.0.1
-pnpm install --frozen-lockfile
-pnpm run dev
-pnpm run build
-```
+There is no nested template directory or `--dir` wrapper command.
 
 ## Content changes
 
-Production content is maintained in Google Sheets. Repository CSVs are templates; changing or committing repository CSVs does not update a live sheet.
+Production content is maintained in Google Sheets. Repository CSVs are templates;
+changing or committing repository CSVs does not update a live sheet.
 
 When changing a sheet contract:
 
@@ -54,4 +52,6 @@ When changing a sheet contract:
 4. Validate headers and values against the schema.
 5. Run `pnpm test`.
 
-Do not commit populated exports, credentials, private source media or deployment secrets. Keep product enquiries separate from donations and verify catalog behavior with the RCDL test suite.
+Do not commit populated exports, credentials, private source media or deployment
+secrets. Keep product enquiries separate from donations and verify catalog behavior
+with the RCDL test suite.

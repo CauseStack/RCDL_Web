@@ -2,7 +2,7 @@
 
 Read [the website plan](docs/website-plan.md) first. Work on one agreed step at a time. Update that plan in place when a decision changes. Keep the README short and avoid parallel plans, generated exports and temporary directories in Git.
 
-Keep the village name and proposed motto editable in Site.csv. Read them at build time. Use the supplied logo in `assets/rcdl_logo.jpeg`. Preserve the Astro template in `botly-1.0.1/`, including its license and credits. Its README covers the template only. Run Astro commands there and RCDL content tests at the repository root. Keep product enquiries separate from donations and exclude product records from impact totals. Verify catalog selection with `node --test`.
+Keep the village name and proposed motto editable in Site.csv. Read them at build time. Use the supplied logo in `assets/rcdl_logo.jpeg`. Astro is the repository root application. Preserve the supplied Botly template's license, credits and template documentation; its README covers the template only. Run Astro commands and RCDL content tests from the repository root. Keep product enquiries separate from donations and exclude product records from impact totals. Verify catalog selection with `node --test`.
 
 Use [the content schema](publishing/content-schema.json) for exact sheet names, fields and choices. Keep the [CSV files](publishing/sheets/), schema and plan aligned. Each schema tab has one UTF-8 CSV named exactly after it. Preserve header order, blank fields and draft visibility. Check every CSV against the schema after changes. Keep editor guidance in the plan and avoid duplicate spreadsheet formats.
 

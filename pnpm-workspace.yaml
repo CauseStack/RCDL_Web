@@ -1,0 +1,4 @@
+# Repository-root pnpm settings. pnpm 11 reads build settings from this file.
+allowBuilds:
+  esbuild: true
+  sharp: false

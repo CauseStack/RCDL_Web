@@ -8,7 +8,7 @@ This proposed motto connects two parts of life in Ravi Chettu Dibba Lanka. Farme
 
 **Owner-supplied branding** — The supplied logo is [rcdl_logo.jpeg](../assets/rcdl_logo.jpeg). Confirm any additional variants before wiring them into Astro. Keep original farm and event photographs in restricted Drive storage.
 
-**Current stage** — The CSV contract and product selection logic are available. The publishing script has simulated tests only. The supplied [Botly Astro template](../botly-1.0.1/) is preserved with its own pnpm lockfile and remains locally buildable. Its demonstration pages still contain sample content. Adapt the templates for RCDL before publishing. Google import, RCDL pages, image processing and live deployment remain pending. Repository-wide RCDL tests run from the root; template commands are documented in the [development guide](development.md).
+**Current stage** — The CSV contract and product selection logic are available. The publishing script has simulated tests only. The supplied Botly Astro application is flattened into the repository root and remains locally buildable. Its demonstration pages still contain sample content. Adapt the templates for RCDL before publishing. Google import, RCDL pages, image processing and live deployment remain pending. Repository-wide RCDL tests and Astro commands run from the root; setup is documented in the [development guide](development.md).
 
 **Next decision** — Confirm the motto and the public contact for product enquiries. Pilot one real product and one event with permission before launch. All supplied rows are hidden drafts.
 

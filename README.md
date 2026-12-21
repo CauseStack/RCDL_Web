@@ -11,7 +11,8 @@ The website will showcase village farm products and document the nonprofit’s e
 - [Content schema](publishing/content-schema.json) - sheet names, fields and choices.
 - [Sheet templates](publishing/sheets/) - one CSV for each private spreadsheet tab.
 - [Supplied logo](assets/rcdl_logo.jpeg).
+- [Botly template README](TEMPLATE-README.md), [license](LICENSES.md) and [photo credits](PHOTO-CREDITS.md).
 
-The [Botly Astro template](botly-1.0.1/) is preserved with its own package, lockfile, license and credits. Run RCDL tests with `pnpm test` from the repository root. Template commands are available through `pnpm dev` and `pnpm build`.
+The repository root is the Astro application. Run RCDL tests with `pnpm test` and Astro commands such as `pnpm dev`, `pnpm check` and `pnpm build` from the repository root.
 
 Follow the [Google Sheets setup](docs/website-plan.md#one-time-setup) before entering content. The [build request script](publishing/request-build.gs) belongs only in a separate publisher-only spreadsheet. Keep live data, original media and credentials outside Git.

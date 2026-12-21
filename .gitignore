@@ -4,6 +4,8 @@ dist/
 .astro/
 .env*
 !.env.example
+*.log
+.DS_Store
 *.inspect.ndjson
 *.zip
 *.pem
