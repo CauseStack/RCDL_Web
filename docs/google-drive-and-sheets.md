@@ -1,6 +1,6 @@
 # Google Drive and Sheets operations guide
 
-For the single CSV and local preview, use the [village demo instructions](../README.md#village-demo). The multi-tab instructions below are for separate editorial sheets.
+Use one spreadsheet with 20 named tabs. The [local preview](../README.md#one-spreadsheet-with-20-tabs) reads the same structure from separate CSVs.
 
 
 This guide separates production publishing, source media and private evidence.

@@ -1,1 +1,13 @@
 photo_id,event_id,display_order,drive_file_id,alt_text,caption,permission_confirmed,status,visible
+archive00,E001,1,1znNtUyyRsQ1Zs9zxcuWafxgCQ3Qh1Z0n,People beside boats on the riverbank,Cyclone Montha food relief · 1,FALSE,approved,TRUE
+archive01,E001,2,1cas1xDGR06k0L2wBdDsEWcQsE0WCHFsr,Relief boxes handed over outdoors,Cyclone Montha food relief · 2,FALSE,approved,TRUE
+archive10,E002,1,1Lrh_Y1wuhgqYkkoJanjYoLlMGd7jbgNA,People gathered in a village hall during the donation programme,Weighing machine donations · 1,FALSE,approved,TRUE
+archive11,E002,2,1WY8Fv3rckOCdszq65xxkPpyafZyXAWwv,Equipment and supplies beside the village hall,Weighing machine donations · 2,FALSE,approved,TRUE
+archive20,E003,1,1mZgpjSxibabjZmyrPAVp77ZeRxrRFjeZ,Offerings on banana leaves beside a lit lamp,Vinayaka Chavithi · Pooja · 1,FALSE,approved,TRUE
+archive21,E003,2,15r8D1ULFdoRRlLF6Q1e44LwmTwIZTS4r,Fruit and plates arranged before the shrine,Vinayaka Chavithi · Pooja · 2,FALSE,approved,TRUE
+archive30,E004,1,1TbhDFAiRxSxg45jmNgazyJ0C-rdIvaFs,People walking beside banana fields,Vinayaka Chavithi · Nimarjanam · 1,FALSE,approved,TRUE
+archive31,E004,2,1BHPdRGm2TS7rvBysjEGykwpzczEoRZpI,Children gathering in the covered pavilion,Vinayaka Chavithi · Nimarjanam · 2,FALSE,approved,TRUE
+archive40,E005,1,1I7-TQdjDdSak0eSHdEKzSaRvYKlnFRvz,A group gathered around a decorated table,Children’s Day · 1,FALSE,approved,TRUE
+archive41,E005,2,1YNIoYOTx9NK_fPvavJzFSYZ6Aw178VwD,Balloons and decorations at the celebration,Children’s Day · 2,FALSE,approved,TRUE
+archive50,E006,1,1AhK9LQd7lUgvpu6G1JnuE1x9K5SBBH36,Colourful fireworks arranged on a mat,Deepavali · 1,FALSE,approved,TRUE
+archive51,E006,2,1qo1ieCKtIec9qhd3rKNbEwkdgXDWx4Q-,Families gathered outdoors for Deepavali,Deepavali · 2,FALSE,approved,TRUE

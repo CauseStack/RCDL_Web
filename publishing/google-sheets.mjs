@@ -118,7 +118,8 @@ const getPrivateAccessToken = async ({ accessToken, credentialsJson, credentials
 }
 
 const apiValuesToCsv = (values, expected) => values.map(row => {
-  const padded = [...row]
+  if (row.length > expected.length) throw Error('Unexpected extra columns in spreadsheet')
+    const padded = [...row]
   while (padded.length < expected.length) padded.push('')
   return padded.slice(0, expected.length).map(value => {
     const text = String(value ?? '')
@@ -146,7 +147,7 @@ const fetchPrivateTabCsv = async ({ id, tab, expected, auth }) => {
 const fetchPublicTabCsv = async ({ id, tab, apiKey, expected }) => {
   const gvizUrl =
     `https://docs.google.com/spreadsheets/d/${encodeURIComponent(id)}/gviz/tq` +
-    `?tqx=out:csv&sheet=${encodeURIComponent(tab)}`
+    `?tqx=out:csv&headers=1&sheet=${encodeURIComponent(tab)}`
   let response = await fetch(gvizUrl)
   if (response.ok) {
     const text = await response.text()
@@ -184,11 +185,13 @@ export const loadGoogleSheetTabs = async ({
   serviceAccountJson,
   serviceAccountFile,
 }) => {
-  const id = getSheetId(url)
+  const id = mode === "sample" ? null : getSheetId(url)
   const tabs = {}
   for (const tab of tabNames) {
     const expected = headers[tab]
-    const text = mode === 'private'
+    const text = mode === 'sample'
+      ? await readFile(new URL('./sheets/'+tab+'.csv',import.meta.url),'utf8')
+      : mode === 'private'
       ? await fetchPrivateTabCsv({
           id,
           tab,
@@ -202,37 +205,12 @@ export const loadGoogleSheetTabs = async ({
         returnedHeaders.some((header, index) => header !== expected[index])) {
       throw new Error(`${tab}: sheet headers do not match publishing/content-schema.json`)
     }
-    tabs[tab] = csvRecords(text, tab)
+    tabs[tab] = csvRecords(text, tab).map(row => {
+      for (const field of ['visible','credit_approved','permission_confirmed']) {
+        if (row[field]) row[field] = row[field].toUpperCase()
+      }
+      return row
+    })
   }
   return tabs
-}
-
-// A single imported CSV uses one table discriminator per row.
-export function splitContent(text, headers) {
-  const fields = parseCsv(text)[0] ?? []
-  if (fields[0] !== 'table' || new Set(fields).size !== fields.length)
-    throw Error('Import village.csv into the first tab without changing headers')
-  const result = Object.fromEntries(Object.keys(headers).map(key => [key, []]))
-  for (const name of new Set(Object.values(headers).flat()))
-    if (!fields.includes(name)) throw Error('Missing CSV column: '+name)
-  for (const row of csvRecords(text, 'Content')) {
-    if (!Object.hasOwn(headers,row.table)) throw Error('Unknown table: '+row.table)
-    result[row.table].push(Object.fromEntries(headers[row.table].map(k=>[k,row[k]])))
-  }
-  return result
-}
-
-export async function loadContent(options) {
-  if (options.mode === 'sample')
-    return splitContent(await readFile(new URL('./village.csv',import.meta.url),'utf8'),options.headers)
-  if (options.mode === 'public') {
-    const id=getSheetId(options.url)
-    const gid=options.url.match(/[#?&]gid=(\d+)/)?.[1]
-    const response=await fetch('https://docs.google.com/spreadsheets/d/'+id+'/export?format=csv'+(gid?'&gid='+gid:''))
-    if (response.ok) {
-      const csv=await response.text()
-      if (parseCsv(csv)[0]?.[0]==='table') return splitContent(csv,options.headers)
-    }
-  }
-  return loadGoogleSheetTabs(options)
 }

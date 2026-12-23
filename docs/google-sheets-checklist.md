@@ -1,6 +1,6 @@
 # Google Sheets build checklist
 
-For the single CSV and local preview, use the [village demo instructions](../README.md#village-demo). The multi-tab instructions below are for separate editorial sheets.
+Use one spreadsheet with 20 named tabs. The [local preview](../README.md#one-spreadsheet-with-20-tabs) reads the same structure from separate CSVs.
 
 
 Use this when moving the repository CSV exports into Google Sheets.
@@ -23,9 +23,11 @@ Recommended: create one workbook instead of uploading 20 CSV files separately:
 - [ ] Confirm the converted spreadsheet has all 20 tabs with the exact names
   below. The workbook generator preserves those names and header rows.
 
+The converter adds filterable headers, frozen IDs and dropdowns. After Google conversion check that the rules survived. Replace the TRUE/FALSE dropdowns in visible, permission_confirmed and credit_approved with standard checkboxes if desired. Preserve each value, especially the FALSE permissions on event photos. Protect headers, IDs, approval fields and payment links in Sheets.
+
 Manual alternative:
 
-- [ ] Export/import each file in `publishing/sheets/` into a new Google tab.
+- [ ] Import each file as plain text (disable automatic number, date and formula conversion) in `publishing/sheets/` into a new Google tab.
 - [ ] Name every tab exactly as the filename (for example `Site`, `Products`,
   `ProductPhotos`); capitalization and spaces matter.
 - [ ] Keep the exact first header row from the CSV.

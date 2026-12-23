@@ -1,1 +1,4 @@
 photo_id,product_id,display_order,drive_file_id,alt_text,caption,permission_confirmed,status,visible
+IMG4,P001,1,sample:rice,Paddy field with palm trees,Reference image · Paddy field with palm trees,TRUE,approved,TRUE
+IMG5,P002,1,sample:nuts,Groundnuts in their shells,Reference image · Groundnuts in their shells,TRUE,approved,TRUE
+IMG6,P003,1,sample:tools,Illustration of a hoe and sickle beside a paddy field,Reference image · Illustration of a hoe and sickle beside a paddy field,TRUE,approved,TRUE

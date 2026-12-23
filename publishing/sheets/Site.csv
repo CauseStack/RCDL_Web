@@ -1,2 +1,2 @@
 site_id,public_name,village_name,motto,timezone,locale,email,donate_url,donate_label,privacy_url,status,visible
-main,RCDL,Ravi Chettu Dibba Lanka,Together we grow. Together we give.,Asia/Kolkata,en,hello@rcdl.example,https://example.org/donate,Donate,https://example.org/privacy,approved,TRUE
+main,Rythu Seva Samithi,Ravi Chettu Dibba Lanka,Together we grow. Together we give.,Asia/Kolkata,en,hello@rcdl.example,/support/#money,Donate,/about/#privacy,approved,TRUE

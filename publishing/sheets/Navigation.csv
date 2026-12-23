@@ -1,6 +1,8 @@
 link_id,area,display_order,label,destination_url,status,visible
-nav_work,header,10,Our work,/#work,approved,TRUE
+nav_work,header,10,Our work,/events/,approved,TRUE
 nav_products,header,20,Village products,/products/,approved,TRUE
 nav_support,header,30,Support,/support/,approved,TRUE
 nav_about,header,40,About,/about/,approved,TRUE
 nav_support_footer,footer,10,Support,/support/,approved,TRUE
+Gallery,both,50,Gallery,/gallery/,approved,TRUE
+Reports,both,51,Reports,/reports/,approved,TRUE

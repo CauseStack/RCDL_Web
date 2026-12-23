@@ -1,7 +1,7 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { loadContent } from './google-sheets.mjs'
+import { loadGoogleSheetTabs } from './google-sheets.mjs'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const schemaPath = path.join(root, 'publishing', 'content-schema.json')
@@ -13,7 +13,7 @@ const mode = modeArgIndex >= 0 ? process.argv[modeArgIndex + 1] :
   process.env.RCDL_SHEET_MODE || 'public'
 
 if (!['public', 'private','sample'].includes(mode)) {
-  throw new Error(`RCDL_SHEET_MODE must be public or private; received ${mode}`)
+  throw new Error(`RCDL_SHEET_MODE must be sample, public or private; received ${mode}`)
 }
 
 if (!sheetUrl && mode !== 'sample') {
@@ -23,7 +23,7 @@ if (!sheetUrl && mode !== 'sample') {
 const schema = JSON.parse(await readFile(schemaPath, 'utf8'))
 if (schema.version !== 3) throw new Error(`Unsupported content schema version ${schema.version}`)
 
-const tabs = await loadContent({
+const tabs = await loadGoogleSheetTabs({
   url: sheetUrl,
   tabNames: Object.keys(schema.headers),
   headers: schema.headers,

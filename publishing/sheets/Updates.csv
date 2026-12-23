@@ -1,4 +1,2 @@
 update_id,event_id,update_date,impact_summary,status,visible
-U001,E001,2026-06-02,The learning space remains available for supervised community use.,approved,TRUE
-U002,E002,2026-04-30,The farmers' group finalized a maintenance schedule.,approved,TRUE
-U003,E003,2026-04-01,Referral information was distributed and follow-up support identified.,approved,TRUE
+U01,E001,2025,The relief photo archive includes the river crossing and distribution of supplies.,approved,TRUE

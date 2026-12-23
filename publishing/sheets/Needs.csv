@@ -1,4 +1,4 @@
 need_id,event_id,title,type,description,destination_url,review_by,display_order,status,visible
-N001,E001,Learning equipment,equipment,Support approved additions to the shared learning area.,/support/,2027-12-31,10,approved,TRUE
+N001,,Learning equipment,equipment,Support approved additions to the shared learning area.,/support/,2027-12-31,10,approved,TRUE
 N002,,Community transport support,wish,A current need for verified community transport coordination.,/support/,2027-12-31,20,approved,TRUE
 N003,,Project fund,money,Contribute to reviewed and current RCDL projects.,/support/,2027-12-31,30,approved,TRUE

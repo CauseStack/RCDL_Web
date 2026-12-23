@@ -1,6 +1,6 @@
 # Ravi Chettu Dibba Lanka website plan
 
-For the single CSV and local preview, use the [village demo instructions](../README.md#village-demo). The multi-tab instructions below are for separate editorial sheets.
+Use one spreadsheet with 20 named tabs. The [local preview](../README.md#one-spreadsheet-with-20-tabs) reads the same structure from separate CSVs.
 
 
 > Together we grow. Together we give.
@@ -18,7 +18,7 @@ Goals 2 (Zero Hunger) and 13 (Climate Action), with clear non-endorsement wordin
 
 **Current stage** — The upload/export CSV contract, schema and build-time Google Sheets importer are available. The supplied Astro application is flattened into the repository root. RCDL pages consume the generated spreadsheet snapshot; production Google import, image processing and live deployment still require final credentials and media setup. Repository-wide RCDL tests and Astro commands run from the root; setup is documented in the [development guide](development.md).
 
-**Next decision** — Confirm the motto and the public contact for product enquiries. Pilot one real product and one event with permission before launch. All supplied rows are hidden drafts.
+**Next decision** — Confirm the motto and the public contact for product enquiries. Pilot one real product and one event with permission before launch. The demo includes visible sample rows. Verify or hide them before publishing. Event photos remain unconfirmed for public use.
 
 [Visitor experience](#visitor-experience) · [Architecture](#architecture) · [CSV and Google Sheets](#csv-and-google-sheets) · [Publishing](#staff-publishing-and-operations) · [Costs](#budget-and-alternatives) · [Implementation](#implementation-sequence-and-acceptance)
 
@@ -75,7 +75,7 @@ The [CSV files](../publishing/sheets/) are upload/export templates for creating 
 2. Check headers for all 20 tabs against [schema version 3](../publishing/content-schema.json). Keep IDs and slugs as plain text. Freeze the first row and first column. Use filter views. CSV preserves values only, so configure the following rules in Sheets for all data rows.
 3. Use the schema’s `choices` for dropdowns and the unique section names in `pages` for each page’s section dropdown. Use standard TRUE/FALSE checkboxes for visible, permission_confirmed and credit_approved. Require positive whole numbers for ranks and limits, and nonnegative whole numbers for counts. Apply date and time formats as described below.
 4. Protect headers, existing IDs, approval fields, permissions, destinations and Site. Restrict production edits to trusted publishers. Collect volunteer drafts separately and copy only reviewed values. Keep consent records, private donor data and evidence outside build access.
-5. Verify Home has ten section rows and Metrics has three entries. Confirm every imported draft is hidden. Use a private test copy to check one pinned event, one automatic slot, a zero count and a product whose review date has passed before connecting production.
+5. Verify Home has ten section rows and Metrics has three entries. Check visibility and keep unconfirmed photos private. Use a private test copy to check one pinned event, one automatic slot, a zero count and a product whose review date has passed before connecting production.
 
 ### Maintaining the schema
 

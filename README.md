@@ -1,15 +1,12 @@
 # RCDL website for Ravi Chettu Dibba Lanka
 
-## Village demo
+## One spreadsheet with 20 tabs
 
-Run **pnpm dev:sample** for local editing or **pnpm build:sample** followed by **pnpm preview**. These commands do not need a Google account. The sample uses fictional numbers and disables payments. Do not publish it as evidence of real work.
+Use [the CSV folder](publishing/sheets/) to create one spreadsheet. Each filename without its extension is a separate tab name. Keep row 1 and all columns in order. Import as plain text to preserve IDs, dates and year-only entries. For optional Excel conversion and validation see the [setup checklist](docs/google-sheets-checklist.md).
 
-1. Open [village.csv](https://drive.google.com/file/d/1VtvzoTFVc7lM_xvyqI2PiR35HfdE6NRP/view) in Google Sheets or import it into a new spreadsheet. Use comma separation and turn off automatic conversion of dates and numbers. Keep the table column and header names intact.
-2. For sample data only, allow anyone with the link to view the spreadsheet. Paste its normal Google Sheets URL into RCDL_SHEET_URL in the root .env file. Run **pnpm build:public** then **pnpm preview**. Rebuild after edits. The first tab or the tab selected by gid is read at build time.
-3. The [Drive project](https://drive.google.com/drive/folders/1lDvqIViM9KzGvlyfK-_kM-qMFGMmsZXj) contains the CSV, seven illustrations and restricted review copies from Pooja, weighing machine donations and Deepavali. [Website media](https://drive.google.com/drive/folders/1rVyE1jU-NJWHbS8zXPC055QNKE9nSl_1) contains the seal, header, product references and six event albums. The local sample build includes private review copies from .build/event-media when present. Never deploy sample output. A public Sheets build skips private rows until image permission is confirmed and Drive access is configured. Do not share the archive folder publicly.
+Set RCDL_SHEET_URL in the local .env file once. Run **pnpm build:public** for public sample data or **pnpm build:private** with credentials for restricted sheets. Run **pnpm preview** after the build. Each build reads all tabs by name, regardless of the selected tab. Public sheets expose even hidden fields to readers.
 
-The single CSV is the public demo option. The individual CSVs and private build instructions below apply to the separate 20-tab workflow. Never put confidential fields in a publicly shared sheet. The supplied .example contact marks the demo. Replace all fictional content and verify every destination before production.
-
+For offline review only, **pnpm dev:sample** and **pnpm build:sample** read the same 20 CSVs. [Website media](https://drive.google.com/drive/folders/1rVyE1jU-NJWHbS8zXPC055QNKE9nSl_1) includes the event albums. Local review images are excluded from live builds until permission is confirmed and access is available. Do not deploy the sample. Verify all figures, contacts and links before launch.
 
 > Together we grow. Together we give.
 

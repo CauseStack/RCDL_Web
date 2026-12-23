@@ -1,7 +1,7 @@
 block_id,section,display_order,item_id,heading,body,button_label,destination_url,item_limit,status,visible
 S_1,intro,10,,Support RCDL,Choose a verified way to help current community needs.,,,,approved,TRUE
-S_2,money,20,,Give money,Use the official verified donation route.,Donate,https://example.org/donate,,approved,TRUE
+S_2,money,20,,Give money,Ask the team how contributions are used. Payments are disabled in this demo.,Contact the team,/about/#contact,,approved,TRUE
 S_3,equipment,30,,Give equipment,Offer equipment for an approved current need.,Contact RCDL,/about/,,approved,TRUE
-S_4,wish,40,,Fulfil a wish,Support an identified wish where the organization confirms fit.,View needs,/#work,,approved,TRUE
+S_4,wish,40,,Fulfil a wish,Support an identified wish where the organization confirms fit.,View needs,#needs,,approved,TRUE
 S_5,volunteer,50,,Volunteer,Ask which current activities need community help.,Contact RCDL,/about/,,approved,TRUE
 S_6,needs,60,,Current needs,,,,3,approved,TRUE
