@@ -206,3 +206,33 @@ export const loadGoogleSheetTabs = async ({
   }
   return tabs
 }
+
+// A single imported CSV uses one table discriminator per row.
+export function splitContent(text, headers) {
+  const fields = parseCsv(text)[0] ?? []
+  if (fields[0] !== 'table' || new Set(fields).size !== fields.length)
+    throw Error('Import village.csv into the first tab without changing headers')
+  const result = Object.fromEntries(Object.keys(headers).map(key => [key, []]))
+  for (const name of new Set(Object.values(headers).flat()))
+    if (!fields.includes(name)) throw Error('Missing CSV column: '+name)
+  for (const row of csvRecords(text, 'Content')) {
+    if (!Object.hasOwn(headers,row.table)) throw Error('Unknown table: '+row.table)
+    result[row.table].push(Object.fromEntries(headers[row.table].map(k=>[k,row[k]])))
+  }
+  return result
+}
+
+export async function loadContent(options) {
+  if (options.mode === 'sample')
+    return splitContent(await readFile(new URL('./village.csv',import.meta.url),'utf8'),options.headers)
+  if (options.mode === 'public') {
+    const id=getSheetId(options.url)
+    const gid=options.url.match(/[#?&]gid=(\d+)/)?.[1]
+    const response=await fetch('https://docs.google.com/spreadsheets/d/'+id+'/export?format=csv'+(gid?'&gid='+gid:''))
+    if (response.ok) {
+      const csv=await response.text()
+      if (parseCsv(csv)[0]?.[0]==='table') return splitContent(csv,options.headers)
+    }
+  }
+  return loadGoogleSheetTabs(options)
+}

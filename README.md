@@ -1,5 +1,16 @@
 # RCDL website for Ravi Chettu Dibba Lanka
 
+## Village demo
+
+Run **pnpm dev:sample** for local editing or **pnpm build:sample** followed by **pnpm preview**. These commands do not need a Google account. The sample uses fictional numbers and disables payments. Do not publish it as evidence of real work.
+
+1. Open [village.csv](https://drive.google.com/file/d/1VtvzoTFVc7lM_xvyqI2PiR35HfdE6NRP/view) in Google Sheets or import it into a new spreadsheet. Use comma separation and turn off automatic conversion of dates and numbers. Keep the table column and header names intact.
+2. For sample data only, allow anyone with the link to view the spreadsheet. Paste its normal Google Sheets URL into RCDL_SHEET_URL in the root .env file. Run **pnpm build:public** then **pnpm preview**. Rebuild after edits. The first tab or the tab selected by gid is read at build time.
+3. The [Drive project](https://drive.google.com/drive/folders/1lDvqIViM9KzGvlyfK-_kM-qMFGMmsZXj) contains the CSV, seven illustrations and restricted review copies from Pooja, weighing machine donations and Deepavali. [Website media](https://drive.google.com/drive/folders/1rVyE1jU-NJWHbS8zXPC055QNKE9nSl_1) contains the seal, header, product references and six event albums. The local sample build includes private review copies from .build/event-media when present. Never deploy sample output. A public Sheets build skips private rows until image permission is confirmed and Drive access is configured. Do not share the archive folder publicly.
+
+The single CSV is the public demo option. The individual CSVs and private build instructions below apply to the separate 20-tab workflow. Never put confidential fields in a publicly shared sheet. The supplied .example contact marks the demo. Replace all fictional content and verify every destination before production.
+
+
 > Together we grow. Together we give.
 
 The website will showcase village farm products and document the nonprofit’s events, donations and impact. Product enquiries and donations follow separate paths.
@@ -14,6 +25,10 @@ The website will showcase village farm products and document the nonprofit’s e
 - [Botly template README](TEMPLATE-README.md), [license](LICENSES.md) and [photo credits](PHOTO-CREDITS.md).
 
 The repository root is the Astro application. Run RCDL tests with `pnpm test` and Astro commands such as `pnpm dev`, `pnpm check` and `pnpm build` from the repository root.
+
+Follow [the Astro build guide](docs/astro-build-guide.md) for Windows/Linux
+project-local Node/pnpm installation, dependencies, public/private builds,
+preview and opening the finished site.
 
 The interface uses a light “Original” theme and an accessible dark theme, with agriculture/island-inspired greens, sand and water tones. Footer SDG tiles reference Goals 2 (Zero Hunger) and 13 (Climate Action) as alignment cues, not endorsements.
 

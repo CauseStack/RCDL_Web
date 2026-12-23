@@ -1,5 +1,8 @@
 # Ravi Chettu Dibba Lanka website plan
 
+For the single CSV and local preview, use the [village demo instructions](../README.md#village-demo). The multi-tab instructions below are for separate editorial sheets.
+
+
 > Together we grow. Together we give.
 
 This proposed motto connects two parts of life in Ravi Chettu Dibba Lanka. Farmers can show what they grow and make. The nonprofit can show what supporters helped accomplish, how donations were used and what the village needs next.

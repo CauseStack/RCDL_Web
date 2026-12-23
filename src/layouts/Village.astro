@@ -1,0 +1,93 @@
+---
+import snapshot from '../generated/content.json'
+import logo from '../../assets/rcdl_logo.jpeg'
+import '../styles/village.css'
+type Row=Record<string,string>
+const data=snapshot.public as Record<string,Row[]>
+const site=snapshot.site
+const {page,item}=Astro.props as {page:string,item?:Row}
+const demo=site.email.endsWith('.example')
+const blocks=data[page]||[]
+const title=item?.name||item?.title||blocks[0]?.heading||'Page not found'
+const event=page==='EventDetail'
+const photos=(r:Row)=>r.product_id?data.ProductPhotos.filter(x=>x.product_id===r.product_id):data.Photos.filter(x=>x.event_id===r.event_id)
+const link=(r:Row)=>(r.product_id?'/products/':'/events/')+r.slug+'/'
+const slots=blocks.filter(b=>['featured','card'].includes(b.section))
+const remaining=data.Events.filter(e=>!slots.some(b=>b.item_id===e.event_id))
+const picks=new Map(slots.map(b=>[b,data.Events.find(e=>e.event_id===b.item_id)||remaining.shift()]))
+function rows(b:Row):Row[]{
+ const choices:Record<string,Row[]>={
+  featured:picks.get(b)?[picks.get(b)!]:[],
+  card:slots.filter(x=>x.section==='card').map(x=>picks.get(x)).filter(Boolean) as Row[],
+  archive:data.Events,catalog:data.Products,products:data.Products,metrics:data.Metrics,
+  photos:item?photos(item):data.Photos,needs:data.Needs,documents:data.Documents,reports:data.Documents,
+  contributions:data.Contributions.filter(x=>x.event_id===item?.event_id),
+  updates:data.Updates.filter(x=>!item||x.event_id===item.event_id)
+ }
+ const list=choices[b.section]||[]
+ return list.filter(r=>!b.item_id||['card','featured'].includes(b.section)||[r.product_id,r.metric_id,r.need_id,r.update_id,r.photo_id,r.document_id].includes(b.item_id)).slice(0,Number(b.item_limit)||list.length)
+}
+const nav=data.Navigation
+---
+<!doctype html>
+<html lang={site.locale}>
+<head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
+<link rel="icon" href="/brand/seal.webp" /><meta property="og:image" content={new URL("/brand/sunrise.webp",Astro.url).href}/><title>{title} | {site.village_name}</title>
+{demo&&<meta name="robots" content="noindex"/>}
+<script is:inline>
+ try {document.documentElement.dataset.theme=localStorage.getItem('rcdl-theme')|| (matchMedia('(prefers-color-scheme: dark)').matches?'dark':'original')}catch{}
+</script>
+</head>
+<body>
+{demo&&<aside>Private preview · Sample figures and listings · Payments disabled</aside>}
+<header><a class="brand" href="/"><img src={logo.src} width="76" height="76" alt="Rythu Seva Samithi seal"/>{site.public_name}</a>
+<nav>{nav.filter(r=>r.area!=='footer').map(r=><a href={r.destination_url} aria-current={Astro.url.pathname===r.destination_url?'page':undefined}>{r.label}</a>)}</nav>
+<button id="theme" aria-label="Toggle light and dark mode"><span class="moon">☾ Dark</span><span class="sun">☀ Light</span></button>
+<a class="pill" href={site.donate_url}>{site.donate_label}</a></header>
+<main>
+{!blocks.length&&<section><h1>Page not found</h1><a href="/">Back to the village</a></section>}
+{blocks.map(b=>{
+ const k=b.section, list=rows(b)
+ if(k==='card'&&b!==blocks.find(x=>x.section==='card'))return null
+ if(['products','metrics','featured','updates','photos','needs','contributions','reports','documents','card'].includes(k)&&!list.length)return null
+ if(['intro','story','overview'].includes(k)){
+ const hero=item?photos(item)[0]:undefined
+ return <section class:list={['intro',{split:hero,panorama:page==='Home'}]}><div>
+ <strong>{site.village_name}</strong>
+ <h1>{page==='Home'?site.motto:title}</h1>
+ <p>{item?.summary||b.body}</p>
+ {item&&<><strong>{event?[item.public_place,item.event_date,item.local_time].filter(Boolean).join(' · '):[item.category.replaceAll('_',' '),item.season,item.producer_credit].filter(Boolean).join(' · ')}</strong><p>{item.description}</p>{item.impact_value&&<b>{item.impact_value} {item.impact_unit}</b>}</>}
+ {b.button_label&&<a class="pill" href={b.destination_url}>{b.button_label}</a>}
+ {page==='Home'&&<a class="second" href="/products/">Village products →</a>}
+ </div>{page==='Home'&&<img class="sunrise" fetchpriority="high" src="/brand/sunrise.webp" width="2000" height="667" alt="Illustration inspired by the Samithi seal, with farmers and boats at sunrise"/>}{hero&&<img src={hero.src} alt={hero.alt_text}/>}</section>
+ }
+ return <section id={k==='featured'?'work':k}>
+ <h2>{k==='card'?'More village stories':b.heading}</h2>
+ {b.body&&<p>{b.body}</p>}
+ <div class:list={['grid',{one:k==='featured'}]}>
+ {list.map(r=>{
+ if(['card','featured','archive','products','catalog'].includes(k)){
+ const img=photos(r)[0]
+ return <a class="tile" href={link(r)}>{img&&<img loading="lazy" src={img.src} alt={img.alt_text}/>}<div><strong>{r.event_date||r.season}</strong><h3>{r.title||r.name} ↗</h3><p>{r.summary}</p></div></a>
+ }
+ if(k==='metrics')return <article><em>{r.mode==='event_count'?data.Events.length:r.value}</em>{r.label}</article>
+ if(k==='photos')return <figure><a href={r.src}><img loading="lazy" src={r.src} alt={r.alt_text}/></a><figcaption>{r.caption}</figcaption></figure>
+ return <article><strong>{r.update_date||r.type||r.report_year}</strong><h3>{r.title||r.public_credit}</h3><p>{r.impact_summary||r.description||r.public_description}</p>
+ {r.destination_url&&<a href={r.destination_url}>{r.report_year?'Read report':'How to help'} →</a>}
+ {r.update_date&&!item&&<a href={link(data.Events.find(x=>x.event_id===r.event_id)!)}>Read story →</a>}</article>
+ })}
+ </div>
+ {(k==='enquiry'||k==='contact')&&demo?<p>Demo only. Contact and product enquiries are disabled.</p>:b.button_label&&b.destination_url&&<a class="pill" href={k==='enquiry'?'mailto:'+site.email+'?subject='+encodeURIComponent(title):b.destination_url}>{b.button_label}</a>}
+ </section>
+})}
+</main>
+<footer><img src="/brand/seal.webp" width="74" height="74" alt="Rythu Seva Samithi"/><b>{site.village_name}</b><nav><a href="/">Home</a>{nav.filter(r=>r.area!=='header').map(r=><a href={r.destination_url}>{r.label}</a>)}</nav><small>{site.motto}</small></footer>
+<script is:inline>
+ document.getElementById('theme').onclick=()=>{
+ const d=document.documentElement.dataset
+ d.theme=d.theme==='dark'?'original':'dark'
+ try{localStorage.setItem('rcdl-theme',d.theme)}catch{}
+ }
+</script>
+</body></html>

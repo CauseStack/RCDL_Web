@@ -1,44 +1,6 @@
 ---
-import SiteLayout from '../../layouts/SiteLayout.astro';
-import content from '../../generated/content.json';
-
-export function getStaticPaths() {
-  return (content.public.Products ?? []).map(product => ({ params: { slug: product.slug }, props: { product } }));
-}
-
-const { product } = Astro.props;
-interface PublicProductPhoto {
-  product_id: string;
-  caption: string;
-  alt_text: string;
-}
-const photos = ((content.public.ProductPhotos ?? []) as PublicProductPhoto[]).filter(photo => photo.product_id === product.product_id);
+import Village from '../../layouts/Village.astro'
+import content from '../../generated/content.json'
+export function getStaticPaths(){return content.public.Products.map(item=>({params:{slug:item.slug},props:{item}}))}
 ---
-
-<SiteLayout title={product.name} description={product.summary}>
-  <article class="mx-auto max-w-[900px] px-5 py-20">
-    <a href="/products/" class="text-sm font-semibold">← Village products</a>
-    <p class="mt-8 text-sm uppercase tracking-[0.15em] text-(--color-ink-muted,#4d625b)">{product.category.replace('_', ' ')}</p>
-    <h1 class="mt-4 text-5xl font-medium">{product.name}</h1>
-    <p class="mt-6 text-xl text-(--color-ink-muted,#4d625b)">{product.summary}</p>
-    <div class="mt-10 rounded-[28px] bg-(--color-surface,#f4f5f8) p-8">
-      <h2 class="text-2xl">Description</h2>
-      <p class="mt-4 leading-7">{product.description}</p>
-      {product.season && <p class="mt-5"><strong>Typical season:</strong> {product.season}</p>}
-    </div>
-    {photos.length > 0 && (
-      <section class="mt-12">
-        <h2 class="text-3xl">Photos</h2>
-        <div class="mt-5 grid gap-5 md:grid-cols-2">
-          {photos.map(photo => (
-            <figure>
-              <div class="aspect-[4/3] rounded-[20px] bg-(--color-surface,#f4f5f8)"></div>
-              <figcaption class="mt-3">{photo.caption || photo.alt_text}</figcaption>
-            </figure>
-          ))}
-        </div>
-      </section>
-    )}
-    <a href={`mailto:${content.site.email}?subject=${encodeURIComponent(product.name)}`} class="mt-12 inline-flex rounded-full bg-(--color-accent,#287a52) px-6 py-3 font-semibold text-(--color-accent-ink,#fff) no-underline">Ask RCDL about this product</a>
-  </article>
-</SiteLayout>
+<Village page="ProductDetail" item={Astro.props.item} />

@@ -47,3 +47,7 @@ available for any of them. Replace the photos (`src/data/photos.ts`) before you 
 | Case-study art (`chatBubble`) | photo-1637592156141-d41fb6234e71 | [A blue square with a white speech bubble](https://unsplash.com/photos/a-blue-square-with-a-white-speech-bubble-G7QBIdawIDo) | [@rubaitulazad](https://unsplash.com/@rubaitulazad) |
 | Case-study art (`cloudBall`) | photo-1706696951930-6bc6258767b0 | [A yellow ball sitting on top of a blue cloud](https://unsplash.com/photos/a-yellow-ball-sitting-on-top-of-a-blue-cloud-1asMUxHYdfs) | [@farhat099](https://unsplash.com/@farhat099) |
 | Case-study art (`balls`) | photo-1706588465813-bd9939a3b73e | [A group of different colored balls and a doughnut](https://unsplash.com/photos/a-group-of-different-colored-balls-and-a-doughnut-4YXF3ju1vC0) | [@isavelev](https://unsplash.com/@isavelev) |
+
+## RCDL
+
+The owner supplied the Rythu Seva Samithi seal and 2025 event photos. The homepage panorama and farm tools image are AI illustrations. Product references on Unsplash show [paddy fields](https://unsplash.com/photos/MsQqVwnF8Pw) and [groundnuts](https://unsplash.com/photos/ZPfd3ZobOc0). They do not document a specific village farm.

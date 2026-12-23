@@ -1,9 +1,14 @@
 # Google Sheets build checklist
 
+For the single CSV and local preview, use the [village demo instructions](../README.md#village-demo). The multi-tab instructions below are for separate editorial sheets.
+
+
 Use this when moving the repository CSV exports into Google Sheets.
 
 For the recommended Drive ownership/media layout and ongoing sheet change
 workflow, read [Google Drive and Sheets operations](google-drive-and-sheets.md).
+For Node/pnpm installation, project dependencies and Astro build/preview
+commands, read [the Astro build guide](astro-build-guide.md).
 
 ## 1. Create the spreadsheet
 

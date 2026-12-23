@@ -1,5 +1,8 @@
 # Google Drive and Sheets operations guide
 
+For the single CSV and local preview, use the [village demo instructions](../README.md#village-demo). The multi-tab instructions below are for separate editorial sheets.
+
+
 This guide separates production publishing, source media and private evidence.
 It describes the intended owner workflow; credentials should stay in build
 secret storage, not in Drive folders shared with editors.
