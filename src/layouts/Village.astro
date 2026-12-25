@@ -1,4 +1,5 @@
 ---
+import { homeStories } from '../content/home-cards.mjs'
 import snapshot from '../generated/content.json'
 import logo from '../../assets/rcdl_logo.jpeg'
 import '../styles/village.css'
@@ -12,20 +13,18 @@ const title=item?.name||item?.title||blocks[0]?.heading||'Page not found'
 const event=page==='EventDetail'
 const photos=(r:Row)=>r.product_id?data.ProductPhotos.filter(x=>x.product_id===r.product_id):data.Photos.filter(x=>x.event_id===r.event_id)
 const link=(r:Row)=>(r.product_id?'/products/':'/events/')+r.slug+'/'
-const slots=blocks.filter(b=>['featured','card'].includes(b.section))
-const remaining=data.Events.filter(e=>!slots.some(b=>b.item_id===e.event_id))
-const picks=new Map(slots.map(b=>[b,data.Events.find(e=>e.event_id===b.item_id)||remaining.shift()]))
+const stories=homeStories(blocks,data.Events)
 function rows(b:Row):Row[]{
+ // Each card row represents one slot. The first row cannot cap the whole group.
+ if (b.section==='card'||b.section==='featured') return stories.get(b) ?? []
  const choices:Record<string,Row[]>={
-  featured:picks.get(b)?[picks.get(b)!]:[],
-  card:slots.filter(x=>x.section==='card').map(x=>picks.get(x)).filter(Boolean) as Row[],
   archive:data.Events,catalog:data.Products,products:data.Products,metrics:data.Metrics,
   photos:item?photos(item):data.Photos,needs:data.Needs,documents:data.Documents,reports:data.Documents,
   contributions:data.Contributions.filter(x=>x.event_id===item?.event_id),
   updates:data.Updates.filter(x=>!item||x.event_id===item.event_id)
  }
  const list=choices[b.section]||[]
- return list.filter(r=>!b.item_id||['card','featured'].includes(b.section)||[r.product_id,r.metric_id,r.need_id,r.update_id,r.photo_id,r.document_id].includes(b.item_id)).slice(0,Number(b.item_limit)||list.length)
+ return list.filter(r=>!b.item_id||[r.product_id,r.metric_id,r.need_id,r.update_id,r.photo_id,r.document_id].includes(b.item_id)).slice(0,Number(b.item_limit)||list.length)
 }
 const nav=data.Navigation
 ---
@@ -49,7 +48,7 @@ const nav=data.Navigation
 {!blocks.length&&<section><h1>Page not found</h1><a href="/">Back to the village</a></section>}
 {blocks.map(b=>{
  const k=b.section, list=rows(b)
- if(k==='card'&&b!==blocks.find(x=>x.section==='card'))return null
+
  if(['products','metrics','featured','updates','photos','needs','contributions','reports','documents','card'].includes(k)&&!list.length)return null
  if(['intro','story','overview'].includes(k)){
  const hero=item?photos(item)[0]:undefined
@@ -64,7 +63,7 @@ const nav=data.Navigation
  }
  return <section id={k==='featured'?'work':k}>
  <h2>{k==='card'?'More village stories':b.heading}</h2>
- {b.body&&<p>{b.body}</p>}
+ {k!=='card'&&b.body&&<p>{b.body}</p>}
  <div class:list={['grid',{one:k==='featured'}]}>
  {list.map(r=>{
  if(['card','featured','archive','products','catalog'].includes(k)){
@@ -78,7 +77,7 @@ const nav=data.Navigation
  {r.update_date&&!item&&<a href={link(data.Events.find(x=>x.event_id===r.event_id)!)}>Read story →</a>}</article>
  })}
  </div>
- {(k==='enquiry'||k==='contact')&&demo?<p>Demo only. Contact and product enquiries are disabled.</p>:b.button_label&&b.destination_url&&<a class="pill" href={k==='enquiry'?'mailto:'+site.email+'?subject='+encodeURIComponent(title):b.destination_url}>{b.button_label}</a>}
+ {(k==='enquiry'||k==='contact')&&demo?<p>Demo only. Contact and product enquiries are disabled.</p>:k!=='card'&&b.button_label&&b.destination_url&&<a class="pill" href={k==='enquiry'?'mailto:'+site.email+'?subject='+encodeURIComponent(title):b.destination_url}>{b.button_label}</a>}
  </section>
 })}
 </main>

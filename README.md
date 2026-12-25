@@ -35,7 +35,7 @@ Follow the [Google Sheets setup](docs/website-plan.md#one-time-setup) before ent
 - Private: authorize/share with a service account or access token and run `pnpm build:private`.
 - Default `pnpm build`/`pnpm dev` use `RCDL_SHEET_MODE` from `.env` (public when not set).
 
-The build reads every tab directly from Google and generates `src/generated/content.json`; it does not read Google in the browser or fall back to repository CSV files. The [build request script](publishing/request-build.gs) belongs only in a separate publisher-only spreadsheet. Keep live data, original media and credentials outside Git.
+The build reads every tab directly from Google and generates `src/generated/content.json`; it does not read Google in the browser or fall back to repository CSV files. Only designated publishers should use the [manual Vercel hook](docs/website-plan.md#manual-vercel-publishing). Keep live data, original media and credentials outside Git.
 
 Use the [Google Sheets build checklist](docs/google-sheets-checklist.md) for tab
 names, sharing, URL and token requirements.
