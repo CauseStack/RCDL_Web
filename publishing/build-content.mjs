@@ -1,3 +1,4 @@
+import { checkLinks } from '../src/content/event-links.mjs'
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -82,6 +83,13 @@ const sanitize = (tab, rows) => rows
 
 for (const [tab, rows] of Object.entries(tabs)) {
   const idField = schema.headers[tab][0]
+  for (const [index,row] of rows.entries()) {
+    for(const key of Object.keys(row)) {
+      if (key.endsWith('_id') || ['status','visible','credit_approved','permission_confirmed','section'].includes(key))
+        row[key] = row[key].trim()
+    }
+    if(active(row) && !row[idField]) throw Error(tab+' row '+(index+2)+': missing '+idField)
+  }
   const ids = rows.map(row => row[idField]).filter(Boolean)
   const duplicates = ids.filter((id, index) => ids.findIndex(candidate => candidate.toLowerCase() === id.toLowerCase()) !== index)
   if (duplicates.length) throw new Error(`${tab}: duplicate ${idField} values: ${[...new Set(duplicates)].join(', ')}`)
@@ -114,20 +122,7 @@ for (const product of publicTabs.Products ?? []) {
   if (!slugPattern.test(product.slug)) throw new Error(`Products/${product.product_id}: slug must be lowercase kebab-case`)
 }
 
-const eventIds = new Set((publicTabs.Events ?? []).map(row => row.event_id))
-const productIds = new Set((publicTabs.Products ?? []).map(row => row.product_id))
-for (const tab of ['Photos', 'Contributions', 'Updates', 'Needs']) {
-  for (const row of publicTabs[tab] ?? []) {
-    if (row.event_id && !tabs.Events.some(e=>e.event_id===row.event_id)) {
-      throw new Error(`${tab}: unknown public event_id ${row.event_id}`)
-    }
-  }
-}
-for (const row of publicTabs.ProductPhotos ?? []) {
-  if (row.product_id && !productIds.has(row.product_id)) {
-    throw new Error(`ProductPhotos: unknown public product_id ${row.product_id}`)
-  }
-}
+checkLinks(tabs, publicTabs)
 
 const siteRows = publicTabs.Site ?? []
 if (siteRows.length !== 1) {
@@ -137,7 +132,6 @@ if (siteRows.length !== 1) {
 const sanitizedSite = siteRows[0]
 
 // Resolve approved images only. Private originals are never placed in public/.
-for(const tab of ['Contributions','Updates']) publicTabs[tab]=publicTabs[tab].filter(x=>eventIds.has(x.event_id))
 const today = new Intl.DateTimeFormat('sv-SE',{timeZone:sanitizedSite.timezone}).format(new Date())
 publicTabs.Products=publicTabs.Products.filter(p=>p.review_by>=today)
 publicTabs.Needs=publicTabs.Needs.filter(n=>n.review_by>=today)

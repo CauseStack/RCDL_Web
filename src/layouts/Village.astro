@@ -1,4 +1,5 @@
 ---
+import { contributionRows } from '../content/event-links.mjs'
 import { homeStories } from '../content/home-cards.mjs'
 import snapshot from '../generated/content.json'
 import logo from '../../assets/rcdl_logo.jpeg'
@@ -9,7 +10,7 @@ const site=snapshot.site
 const {page,item}=Astro.props as {page:string,item?:Row}
 const demo=site.email.endsWith('.example')
 const blocks=data[page]||[]
-const title=item?.name||item?.title||blocks[0]?.heading||'Page not found'
+const title=item?.name||item?.title||blocks.find(b=>b.section==='intro')?.heading||blocks[0]?.heading||'Page not found'
 const event=page==='EventDetail'
 const photos=(r:Row)=>r.product_id?data.ProductPhotos.filter(x=>x.product_id===r.product_id):data.Photos.filter(x=>x.event_id===r.event_id)
 const link=(r:Row)=>(r.product_id?'/products/':'/events/')+r.slug+'/'
@@ -17,10 +18,10 @@ const stories=homeStories(blocks,data.Events)
 function rows(b:Row):Row[]{
  // Each card row represents one slot. The first row cannot cap the whole group.
  if (b.section==='card'||b.section==='featured') return stories.get(b) ?? []
+ if (b.section==='contributions') return contributionRows(data.Contributions,item?.event_id,b)
  const choices:Record<string,Row[]>={
   archive:data.Events,catalog:data.Products,products:data.Products,metrics:data.Metrics,
   photos:item?photos(item):data.Photos,needs:data.Needs,documents:data.Documents,reports:data.Documents,
-  contributions:data.Contributions.filter(x=>x.event_id===item?.event_id),
   updates:data.Updates.filter(x=>!item||x.event_id===item.event_id)
  }
  const list=choices[b.section]||[]
@@ -56,7 +57,7 @@ const nav=data.Navigation
  <strong>{site.village_name}</strong>
  <h1>{page==='Home'?site.motto:title}</h1>
  <p>{item?.summary||b.body}</p>
- {item&&<><strong>{event?[item.public_place,item.event_date,item.local_time].filter(Boolean).join(' · '):[item.category.replaceAll('_',' '),item.season,item.producer_credit].filter(Boolean).join(' · ')}</strong><p>{item.description}</p>{item.impact_value&&<b>{item.impact_value} {item.impact_unit}</b>}</>}
+ {item&&<><strong>{event?[item.public_place,item.event_date,item.local_time].filter(Boolean).join(' · '):[item.category.replaceAll('_',' '),item.season,item.producer_credit].filter(Boolean).join(' · ')}</strong>{b.heading&&<h2>{b.heading}</h2>}{b.body&&<p>{b.body}</p>}<p>{item.description}</p>{item.impact_value&&<b>{item.impact_value} {item.impact_unit}</b>}</>}
  {b.button_label&&<a class="pill" href={b.destination_url}>{b.button_label}</a>}
  {page==='Home'&&<a class="second" href="/products/">Village products →</a>}
  </div>{page==='Home'&&<img class="sunrise" fetchpriority="high" src="/brand/sunrise.webp" width="2000" height="667" alt="Illustration inspired by the Samithi seal, with farmers and boats at sunrise"/>}{hero&&<img src={hero.src} alt={hero.alt_text}/>}</section>
@@ -70,6 +71,11 @@ const nav=data.Navigation
  const img=photos(r)[0]
  return <a class="tile" href={link(r)}>{img&&<img loading="lazy" src={img.src} alt={img.alt_text}/>}<div><strong>{r.event_date||r.season}</strong><h3>{r.title||r.name} ↗</h3><p>{r.summary}</p></div></a>
  }
+ if(k==='contributions')return <article>
+   <strong>{r.type}</strong>
+   {r.public_credit&&<h3>{r.public_credit}</h3>}
+   <p>{r.public_description}</p>
+ </article>
  if(k==='metrics')return <article><em>{r.mode==='event_count'?data.Events.length:r.value}</em>{r.label}</article>
  if(k==='photos')return <figure><a href={r.src}><img loading="lazy" src={r.src} alt={r.alt_text}/></a><figcaption>{r.caption}</figcaption></figure>
  return <article><strong>{r.update_date||r.type||r.report_year}</strong><h3>{r.title||r.public_credit}</h3><p>{r.impact_summary||r.description||r.public_description}</p>
